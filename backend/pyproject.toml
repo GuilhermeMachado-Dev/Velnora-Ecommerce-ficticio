@@ -1,0 +1,29 @@
+[project]
+name = "bacchi-ecommerce-backend"
+version = "0.1.0"
+description = "Backend FastAPI + SQLAlchemy Async + Vendedor Consultivo IA (LangChain + Gemini Flash)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "alembic>=1.14.0",
+    "asyncpg>=0.30.0",
+    "aiosqlite>=0.20.0",
+    "greenlet>=3.1.1",
+    "redis>=5.2.0",
+    "httpx>=0.28.0",
+    "python-dotenv>=1.0.1",
+    "langchain>=0.3.14",
+    "langchain-core>=0.3.28",
+    "langchain-google-genai>=2.0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
