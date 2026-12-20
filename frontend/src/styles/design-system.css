@@ -1,0 +1,428 @@
+@import "./fonts.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   BACCHI × HANZO DESIGN SYSTEM — Obsidian Black & Scorpion Crimson Tokens
+   Adapted from Hanzo DS (Inter Display + Instrument Serif Italic, 8px rings,
+   4% fixed film grain, diagonal light sweeps, tilted process cards, glass UI)
+   ============================================================================ */
+:root {
+  --bg-field: #070709;
+  --bg-elevated: #111115;
+  --bg-elevated-2: #18181f;
+  --bg-dark-frame: #0d0d11;
+  --bg-glass: rgba(15, 15, 19, 0.8);
+  --bg-glass-strong: rgba(11, 11, 15, 0.9);
+
+  --accent-crimson: #ee0b1f;
+  --accent-crimson-bright: #ff2438;
+  --accent-crimson-deep: #7a0712;
+  --accent-crimson-glow: rgba(238, 11, 31, 0.24);
+  --status-live: #16c60c;
+
+  --text-primary: #f6f6f7;
+  --text-secondary: rgba(246, 246, 247, 0.54);
+  --text-muted: rgba(246, 246, 247, 0.34);
+
+  --ring-subtle: rgba(255, 255, 255, 0.055);
+  --ring-hover: rgba(238, 11, 31, 0.22);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --divider: rgba(255, 255, 255, 0.16);
+
+  --font-display: "Inter Display", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-hanzo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-appear: cubic-bezier(0.44, 0, 0.56, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-field);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-field);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    font-feature-settings: "salt" on, "cv02" on;
+  }
+
+  ::selection {
+    background: var(--accent-crimson);
+    color: #050507;
+  }
+}
+
+/* ============================================================================
+   HANZO ATMOSPHERE LAYERS: Diagonal Gradient, Light Sweeps & 4% Film Grain
+   ============================================================================ */
+.hanzo-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hanzo-page-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(85% 65% at 88% 4%, rgba(238, 11, 31, 0.15) 0%, rgba(122, 7, 18, 0.05) 38%, transparent 72%),
+    radial-gradient(60% 50% at 10% 18%, rgba(255, 255, 255, 0.04) 0%, transparent 65%),
+    linear-gradient(180deg, #0b0b0f 0%, #070709 45%, #050507 100%);
+}
+
+.hanzo-light-ray {
+  position: absolute;
+  width: 68vmax;
+  height: 18vmax;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.035) 28%,
+    rgba(238, 11, 31, 0.09) 52%,
+    rgba(255, 255, 255, 0.025) 74%,
+    transparent 100%
+  );
+  filter: blur(48px);
+  transform-origin: center;
+  opacity: 0.72;
+  animation: hanzo-ray-drift 18s ease-in-out infinite alternate;
+}
+
+.hanzo-light-ray--a {
+  top: -8vmax;
+  right: -12vmax;
+  transform: rotate(-32deg);
+}
+
+.hanzo-light-ray--b {
+  top: 28vh;
+  left: -18vmax;
+  width: 55vmax;
+  opacity: 0.42;
+  transform: rotate(-28deg);
+  animation-delay: -7s;
+  animation-duration: 24s;
+}
+
+.hanzo-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+@keyframes hanzo-ray-drift {
+  0% {
+    transform: rotate(-32deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-27deg) translate3d(-4%, 6%, 0) scale(1.08);
+  }
+}
+
+/* ============================================================================
+   HANZO TYPOGRAPHY PRESETS
+   ============================================================================ */
+.hanzo-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.hanzo-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.hanzo-numeral {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.hanzo-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Split-letter blur-in hero reveal */
+.hanzo-char {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(14px);
+  animation: hanzo-char-in 0.72s var(--ease-hanzo) forwards;
+  animation-delay: calc(var(--char-i, 0) * 32ms + 120ms);
+  will-change: transform, opacity, filter;
+}
+
+@keyframes hanzo-char-in {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+/* Navbar appear slide-in */
+.hanzo-nav-enter {
+  animation: hanzo-nav-slide 0.85s var(--ease-hanzo) both;
+}
+
+@keyframes hanzo-nav-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Word-by-word scroll reveal lead */
+.hanzo-reveal-word {
+  opacity: 0.18;
+  transition: opacity 0.35s ease, color 0.35s ease;
+}
+
+.hanzo-reveal-word.is-lit {
+  opacity: 1;
+}
+
+/* ============================================================================
+   HANZO SURFACES, 8PX RINGS, PILLS, BUTTONS & TILTED CARDS
+   ============================================================================ */
+.hanzo-surface {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 0 0 8px var(--ring-subtle), 12px 18px 34px rgba(0, 0, 0, 0.55);
+}
+
+.hanzo-glass {
+  background-color: var(--bg-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.04), 0 24px 56px rgba(0, 0, 0, 0.65);
+}
+
+.hanzo-pill {
+  border-radius: 999px;
+  background-color: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.04), 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.28s var(--ease-hanzo), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.hanzo-pill:hover {
+  border-color: rgba(238, 11, 31, 0.45);
+  box-shadow: 0 0 0 6px rgba(238, 11, 31, 0.14), 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+
+.hanzo-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px 13px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-crimson) 0%, #c70718 100%);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 7px rgba(238, 11, 31, 0.16), 0 14px 32px rgba(238, 11, 31, 0.28);
+  transition: transform 0.28s var(--ease-hanzo), box-shadow 0.28s ease, background 0.25s ease;
+  cursor: pointer;
+}
+
+.hanzo-btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--accent-crimson-bright) 0%, var(--accent-crimson) 100%);
+  box-shadow: 0 0 0 9px rgba(238, 11, 31, 0.24), 0 18px 40px rgba(238, 11, 31, 0.36);
+}
+
+.hanzo-btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.hanzo-btn-primary .hanzo-btn-arrow {
+  transition: transform 0.28s var(--ease-hanzo);
+}
+
+.hanzo-btn-primary:hover .hanzo-btn-arrow {
+  transform: translate(3px, -2px);
+}
+
+.hanzo-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px 13px 24px;
+  border-radius: 999px;
+  background-color: var(--bg-elevated-2);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.045), 0 12px 26px rgba(0, 0, 0, 0.5);
+  transition: transform 0.28s var(--ease-hanzo), border-color 0.25s ease, box-shadow 0.28s ease;
+  cursor: pointer;
+}
+
+.hanzo-btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(238, 11, 31, 0.5);
+  box-shadow: 0 0 0 8px rgba(238, 11, 31, 0.14), 0 16px 32px rgba(0, 0, 0, 0.58);
+}
+
+/* Signature Hanzo Tilted Process Cards */
+.hanzo-tilted-card {
+  transition: transform 0.5s var(--ease-hanzo), border-color 0.35s ease, box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.hanzo-tilted-1 {
+  transform: rotate(-4deg);
+}
+.hanzo-tilted-2 {
+  transform: rotate(2.6deg);
+}
+.hanzo-tilted-3 {
+  transform: rotate(-2.8deg);
+}
+
+@media (max-width: 900px) {
+  .hanzo-tilted-1,
+  .hanzo-tilted-2,
+  .hanzo-tilted-3 {
+    transform: rotate(0deg);
+  }
+}
+
+.hanzo-tilted-card:hover {
+  transform: rotate(0deg) translateY(-10px);
+  border-color: rgba(238, 11, 31, 0.45);
+  box-shadow: 0 0 0 9px rgba(238, 11, 31, 0.16), 0 28px 56px rgba(0, 0, 0, 0.72);
+}
+
+/* ============================================================================
+   INFINITE EDITORIAL TICKER / MARQUEE INSIDE DARK FRAME
+   ============================================================================ */
+.hanzo-marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: hanzo-marquee 38s linear infinite;
+}
+
+.hanzo-marquee-wrap:hover .hanzo-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes hanzo-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================================================
+   HANZO DRAWN SCRIBBLE PATH ANIMATION
+   ============================================================================ */
+.hanzo-scribble path {
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  transition: stroke-dashoffset 1.35s var(--ease-hanzo);
+}
+
+.hanzo-scribble.is-drawn path {
+  stroke-dashoffset: 0;
+}
+
+/* ============================================================================
+   HANZO PULSE STATUS DOT & SCROLLBARS
+   ============================================================================ */
+.hanzo-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--status-live);
+  box-shadow: 0 0 0 0 rgba(22, 198, 12, 0.6);
+  animation: hanzo-pulse 2.2s infinite;
+}
+
+@keyframes hanzo-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 198, 12, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(22, 198, 12, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 198, 12, 0);
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: #23232c;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-crimson);
+}
+
+/* Custom floating cursor badge for product gallery cards */
+#hanzo-cursor-badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.85);
+  transition: opacity 0.2s ease, transform 0.12s linear;
+}
+
+#hanzo-cursor-badge.is-visible {
+  opacity: 1;
+}
