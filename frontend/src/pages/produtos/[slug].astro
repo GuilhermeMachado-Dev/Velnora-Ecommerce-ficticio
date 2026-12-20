@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VariantSelector from '../../components/islands/VariantSelector';
+import {
+  CATEGORY_LABELS,
+  FALLBACK_IMAGE,
+  formatBRL,
+  getServerApiUrl,
+  type ProductDetail,
+  type ProductListItem,
+} from '../../lib/api';
+
+const { slug } = Astro.params;
+
+let product: ProductDetail | null = null;
+let related: ProductListItem[] = [];
+
+if (slug) {
+  try {
+    const res = await fetch(`${getServerApiUrl()}/api/products/${encodeURIComponent(slug)}`);
+    if (res.ok) {
+      product = await res.json();
+    }
+    const allRes = await fetch(`${getServerApiUrl()}/api/products`);
+    if (allRes.ok) {
+      const all: ProductListItem[] = await allRes.json();
+      related = all.filter((p) => p.slug !== slug).slice(0, 3);
+    }
+  } catch {
+    product = null;
+  }
+}
+
+if (!product) {
+  Astro.response.status = 404;
+}
+---
+
+<BaseLayout
+  title={product ? `${product.name} — BACCHI` : 'Produto não encontrado — BACCHI'}
+  description={product?.description || 'Catálogo BACCHI'}
+>
+  <section class="px-4 py-8 sm:px-8 lg:px-14">
+    <div class="mx-auto max-w-[1380px]">
+      <!-- Breadcrumb Pills -->
+      <nav aria-label="Breadcrumb" class="mb-8 flex flex-wrap items-center gap-2 font-mono text-xs text-white/50">
+        <a href="/" class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-white/75 hover:border-[#ee0b1f] hover:text-white transition">
+          ← Vitrine
+        </a>
+        <span>/</span>
+        {product && (
+          <>
+            <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-white/65">
+              {CATEGORY_LABELS[product.category] || product.category}
+            </span>
+            <span>/</span>
+            <span class="text-white truncate max-w-[260px]">{product.name}</span>
+          </>
+        )}
+      </nav>
+
+      {!product ? (
+        <div class="hanzo-surface rounded-[28px] p-14 text-center space-y-4">
+          <p class="hanzo-eyebrow text-2xl text-[#ff2438]">404</p>
+          <h1 class="hanzo-h2 text-4xl text-white">Peça não encontrada</h1>
+          <p class="text-sm text-white/55">Verifique o link ou explore o catálogo completo do Drop 04.</p>
+          <a href="/#colecao" class="hanzo-btn-primary mt-4">
+            <span>Voltar à Coleção</span>
+            <span class="hanzo-btn-arrow">↗</span>
+          </a>
+        </div>
+      ) : (
+        <>
+          <VariantSelector client:load product={product} />
+
+          {/* Related Products Strip */}
+          {related.length > 0 && (
+            <div class="mt-24">
+              <div class="mb-8 flex items-end justify-between">
+                <div>
+                  <p class="hanzo-eyebrow text-xl text-[#ff2438]">Complete o Visual</p>
+                  <h2 class="hanzo-h2 text-3xl sm:text-4xl text-white">
+                    Peças <span class="text-white/45">relacionadas</span>
+                  </h2>
+                </div>
+                <a href="/#colecao" class="font-mono text-xs uppercase tracking-widest text-white/60 hover:text-[#ff2438] transition">
+                  Ver todas ↗
+                </a>
+              </div>
+
+              <div class="grid grid-cols-1 gap-7 md:grid-cols-3">
+                {related.map((item) => (
+                  <a
+                    href={`/produtos/${item.slug}`}
+                    data-hanzo-cursor="VER PEÇA ↗"
+                    class="group hanzo-surface rounded-[22px] p-3.5 transition hover:-translate-y-1 hover:border-[#ee0b1f]/45"
+                  >
+                    <div class="aspect-[4/3] overflow-hidden rounded-[16px] bg-black">
+                      <img
+                        src={item.primary_image || FALLBACK_IMAGE}
+                        alt={item.name}
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div class="mt-3.5 flex items-end justify-between gap-2 px-1">
+                      <div class="min-w-0">
+                        <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">
+                          {item.category}
+                        </p>
+                        <h3 class="truncate text-base font-medium text-white group-hover:text-[#ff2438] transition">
+                          {item.name}
+                        </h3>
+                      </div>
+                      <span class="hanzo-numeral shrink-0 text-xl text-white">
+                        {formatBRL(item.min_price)}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { openChat, openChatWithPrompt } from '../../stores/chatStore';
+  window.addEventListener('bacchi:open-ai', (e: Event) => {
+    const detail = (e as CustomEvent<{ prompt?: string }>).detail;
+    if (detail?.prompt) openChatWithPrompt(detail.prompt);
+    else openChat();
+  });
+</script>
