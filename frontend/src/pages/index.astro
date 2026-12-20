@@ -1,0 +1,501 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CatalogExplorer from '../components/islands/CatalogExplorer';
+import {
+  FALLBACK_IMAGE,
+  formatBRL,
+  getServerApiUrl,
+  type ProductListItem,
+} from '../lib/api';
+
+let products: ProductListItem[] = [];
+let apiOffline = false;
+
+try {
+  const res = await fetch(`${getServerApiUrl()}/api/products`);
+  if (res.ok) {
+    products = await res.json();
+  } else {
+    apiOffline = true;
+  }
+} catch {
+  apiOffline = true;
+}
+
+const featuredProducts = products.filter((p) => p.featured);
+const marqueeItems = (featuredProducts.length >= 4 ? featuredProducts : products).slice(0, 6);
+const heroPillA = products[0]?.primary_image || FALLBACK_IMAGE;
+const heroPillB = products[6]?.primary_image || products[1]?.primary_image || FALLBACK_IMAGE;
+
+const manifestoWords =
+  'Criamos silhuetas em preto absoluto e detalhes carmesim para quem exige arquitetura têxtil, caimento preciso e atendimento inteligente em tempo real — sem fricção, do primeiro olhar à entrega.'.split(
+    ' '
+  );
+
+const specsRows = [
+  { label: '01 · Algodão Pima & 520gsm', detail: 'Fios longos pré-encolhidos com toque frio e estrutura de longa duração.', tag: 'Têxtil' },
+  { label: '02 · Couro Full-Grain Matte', detail: 'Curtimento vegetal selecionado e ferragens gunmetal escovadas.', tag: 'Ateliê' },
+  { label: '03 · Estoque Atômico por SKU', detail: 'Tamanhos e cores sincronizados em tempo real diretamente no banco SQL.', tag: 'Real-Time' },
+  { label: '04 · Vendedor Consultivo IA', detail: 'Cruza altura, peso e tabela de medidas oficial para zero erro de caimento.', tag: 'Gemini Flash' },
+];
+
+const faqs = [
+  {
+    q: 'Como o Consultor IA recomenda o meu tamanho exato?',
+    a: 'Nosso assistente lê a tabela estruturada de medidas (cm, altura e peso recomendados) direto do banco de dados de cada peça e cruza exclusivamente com SKUs que têm estoque positivo naquele instante.',
+  },
+  {
+    q: 'Qual o desconto no Pix e o valor mínimo para Frete Grátis?',
+    a: 'Pedidos pagos via Pix recebem 5% de desconto automático no checkout. Compras a partir de R$ 299,00 desbloqueiam Frete Grátis PAC para todo o Brasil — acompanhado em tempo real pela barra da sacola.',
+  },
+  {
+    q: 'Como funciona a política de trocas e devoluções?',
+    a: 'Você conta com 30 dias corridos após o recebimento para solicitar troca de tamanho ou devolução sem burocracia. Caso precise, nosso Consultor IA direciona instantaneamente para o WhatsApp de pós-venda.',
+  },
+  {
+    q: 'Os gateways de pagamento e frete desta demo já estão prontos para produção?',
+    a: 'Sim. A arquitetura utiliza interfaces plug-and-play (PaymentProvider e ShippingProvider). Hoje rodam MockPix e MockShipping para demonstração segura com baixa atômica real no estoque; em produção, basta plugar Asaas/Pagar.me e Melhor Envio.',
+  },
+];
+
+// Helper to split word into animated Hanzo blur characters
+const splitChars = (word: string, startIdx: number) =>
+  word.split('').map((ch, idx) => ({ ch, i: startIdx + idx }));
+---
+
+<BaseLayout title="BACCHI — Dark Luxury & Streetwear | Drop 04">
+  <!-- ========================================================================
+       HERO SECTION — Hanzo Status Tab + Split-Letter Display + Inline Media Pills + Marquee Dark Frame
+       ======================================================================== -->
+  <section class="relative px-4 pt-6 pb-20 sm:px-8 lg:px-14">
+    <div class="mx-auto max-w-[1380px]">
+      <!-- Top Status Pill + Brand Badge -->
+      <div class="flex flex-col items-center text-center">
+        <div class="hanzo-pill inline-flex items-center gap-3 px-4 py-2 mb-8">
+          <span class="hanzo-status-dot"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
+            Drop 04 Ao Vivo · Estoque Real &amp; Consultor IA
+          </span>
+        </div>
+
+        <!-- Giant Hanzo Display H1 with Split-Letter Blur + Inline Media Pills -->
+        <h1 class="hanzo-display max-w-[1180px] text-[46px] sm:text-[74px] lg:text-[106px] text-white">
+          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.22em] gap-y-2">
+            <span>
+              {splitChars('Obsidian', 0).map(({ ch, i }) => (
+                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
+              ))}
+            </span>
+
+            <!-- Hanzo Inline Rounded Media Pill #1 -->
+            <a
+              href="/#colecao"
+              aria-label="Ver Jaquetas"
+              class="group relative inline-flex h-[0.76em] w-[1.55em] overflow-hidden rounded-full border-2 border-white/15 align-middle shadow-[0_0_0_6px_rgba(238,11,31,0.18)] transition-transform duration-500 hover:scale-105 hover:border-[#ee0b1f]"
+            >
+              <img
+                src={heroPillA}
+                alt="Editorial BACCHI"
+                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </a>
+
+            <span class="text-white/45">
+              {splitChars('Luxury', 9).map(({ ch, i }) => (
+                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
+              ))}
+            </span>
+          </span>
+
+          <br />
+
+          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.22em] gap-y-2 mt-1">
+            <span class="text-white/45">
+              {splitChars('Street', 15).map(({ ch, i }) => (
+                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
+              ))}
+            </span>
+
+            <!-- Hanzo Inline Rounded Media Pill #2 with Scorpion Red Accent -->
+            <span class="inline-flex h-[0.76em] w-[1.45em] items-center justify-center overflow-hidden rounded-full border-2 border-[#ee0b1f]/60 bg-[#140709] align-middle shadow-[0_0_0_6px_rgba(255,255,255,0.05)]">
+              <img
+                src={heroPillB}
+                alt="Calçados BACCHI"
+                class="h-full w-full object-cover opacity-85"
+              />
+            </span>
+
+            <span>
+              {splitChars('Craft', 21).map(({ ch, i }) => (
+                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
+              ))}
+              <span class="hanzo-char text-[#ee0b1f]" style="--char-i:27">.</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="mt-7 max-w-[56ch] text-base sm:text-lg leading-relaxed text-white/60">
+          Peças autorais em preto absoluto e detalhes vermelho-escorpião. Escolha sua variante em tempo real ou deixe o
+          <strong class="text-white font-medium">Consultor Bacchi IA</strong> indicar seu caimento ideal.
+        </p>
+
+        <!-- Primary CTAs + Hanzo Avatar Stack -->
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a href="#colecao" class="hanzo-btn-primary">
+            <span>Explorar Coleção</span>
+            <span class="hanzo-btn-arrow">↗</span>
+          </a>
+
+          <button
+            type="button"
+            data-open-ai
+            data-open-ai-prompt="Me ajude a escolher uma peça de destaque da coleção BACCHI disponível agora."
+            class="hanzo-btn-secondary"
+          >
+            <span>Perguntar ao Consultor IA</span>
+            <span class="text-[#ff2438]">✦</span>
+          </button>
+        </div>
+
+        <!-- Hanzo Avatar Stack Social Proof -->
+        <div class="mt-8 flex items-center gap-3.5">
+          <div class="flex -space-x-2.5">
+            {[
+              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80',
+              'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80',
+              'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80',
+              'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80',
+            ].map((src) => (
+              <img
+                src={src}
+                alt="Cliente BACCHI"
+                loading="lazy"
+                class="h-9 w-9 rounded-full border-2 border-[#070709] object-cover"
+              />
+            ))}
+          </div>
+          <div class="text-left leading-tight">
+            <div class="flex items-center gap-1 text-xs text-[#ff2438]">
+              ★★★★★ <span class="font-mono text-white/85 ml-1">4.9</span>
+            </div>
+            <p class="font-mono text-[11px] text-white/45">+1.400 clientes vestem BACCHI</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hanzo Dark Media Frame with Infinite Lookbook Marquee/Ticker -->
+      {marqueeItems.length > 0 && (
+        <div class="hanzo-marquee-wrap mt-14 overflow-hidden rounded-[28px] border border-white/10 bg-[#0c0c10] p-4 sm:p-5 shadow-[0_0_0_8px_rgba(255,255,255,0.045),0_30px_70px_rgba(0,0,0,0.75)]">
+          <div class="mb-3.5 flex items-center justify-between px-2">
+            <div class="flex items-center gap-2.5">
+              <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="h-5 w-5 object-contain" />
+              <span class="hanzo-eyebrow text-lg text-white/75">Lookbook em Movimento</span>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-white/40">
+              Passe o mouse para pausar · Clique para abrir
+            </span>
+          </div>
+
+          <div class="overflow-hidden rounded-[20px]">
+            <div class="hanzo-marquee-track">
+              {[...marqueeItems, ...marqueeItems].map((item) => (
+                <a
+                  href={`/produtos/${item.slug}`}
+                  data-hanzo-cursor="EXPLORAR ↗"
+                  class="group relative block h-[270px] w-[240px] sm:h-[320px] sm:w-[290px] shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-[#111116]"
+                >
+                  <img
+                    src={item.primary_image || FALLBACK_IMAGE}
+                    alt={item.name}
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                  <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="font-mono text-[10px] uppercase tracking-widest text-[#ff2438]">
+                        {item.category}
+                      </p>
+                      <p class="truncate text-sm font-medium text-white">{item.name}</p>
+                    </div>
+                    <span class="hanzo-numeral shrink-0 text-base text-white/95">
+                      {formatBRL(item.min_price)}
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       01 · MANIFESTO — Hanzo Word-by-Word Scroll Reveal Lead + Drawn Crimson Scribble
+       ======================================================================== -->
+  <section id="manifesto" class="relative px-4 py-20 sm:px-8 lg:px-14">
+    <div class="relative mx-auto max-w-[1040px] text-center">
+      <p class="hanzo-eyebrow text-2xl text-[#ff2438] mb-5">01 — Manifesto</p>
+
+      <p
+        data-hanzo-word-reveal
+        class="font-display text-[28px] sm:text-[38px] lg:text-[46px] font-normal leading-[1.32] tracking-[-0.04em] text-white"
+      >
+        {manifestoWords.map((word) => (
+          <span class="hanzo-reveal-word">{word}{' '}</span>
+        ))}
+      </p>
+
+      <!-- Exact Hanzo Hand-Drawn Scribble Curve in Scorpion Crimson -->
+      <div class="mt-10 flex justify-center">
+        <svg
+          class="hanzo-scribble h-12 w-48 text-[#ee0b1f]"
+          viewBox="0 0 247 69"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M 10.716 56.236 C 10.716 56.236 38.876 9.087 88.573 3.406 C 138.271 -2.276 172.885 11.384 233.016 57.669"
+            stroke="currentColor"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+          <circle cx="10.586" cy="57.197" r="5.5" fill="currentColor" />
+          <circle cx="232.886" cy="57.197" r="5.5" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       02 · VITRINE INTERATIVA — Hanzo Service Chips + Case Study Product Cards
+       ======================================================================== -->
+  <section id="colecao" class="relative px-4 py-16 sm:px-8 lg:px-14">
+    <div class="mx-auto max-w-[1380px]">
+      <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="hanzo-eyebrow text-2xl text-[#ff2438]">02 — Catálogo Live</p>
+          <h2 class="hanzo-h2 mt-1 text-4xl sm:text-5xl text-white">
+            Drop 04 <span class="text-white/45">Obsidian &amp; Crimson</span>
+          </h2>
+        </div>
+        <p class="max-w-[38ch] text-sm text-white/55">
+          Estoque sincronizado por cor e tamanho. Clique em qualquer peça para trocar variantes e testar tamanhos esgotados.
+        </p>
+      </div>
+
+      {apiOffline ? (
+        <div class="hanzo-surface rounded-[26px] p-10 text-center space-y-3">
+          <p class="hanzo-eyebrow text-xl text-[#ff2438]">Back-end FastAPI desconectado</p>
+          <p class="text-white/75 text-sm">
+            Inicie o servidor FastAPI em <code class="font-mono text-white">http://127.0.0.1:8000</code> para carregar os produtos em tempo real.
+          </p>
+        </div>
+      ) : (
+        <CatalogExplorer client:load initialProducts={products} />
+      )}
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       03 · EXPERIÊNCIA & PROCESSO — Hanzo Iconic Tilted Step Cards + Light-300 Numerals
+       ======================================================================== -->
+  <section id="diferenciais" class="relative px-4 py-24 sm:px-8 lg:px-14">
+    <div class="mx-auto max-w-[1380px]">
+      <div class="mb-14 flex flex-col items-center text-center">
+        <p class="hanzo-eyebrow text-2xl text-[#ff2438]">03 — Experiência BACCHI</p>
+        <h2 class="hanzo-h2 mt-2 text-4xl sm:text-6xl text-white">
+          Do corte <span class="text-white/45">ao checkout</span><span class="text-[#ee0b1f]">.</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10 items-stretch">
+        <!-- Tilted Card 1 -->
+        <article class="hanzo-surface hanzo-tilted-card hanzo-tilted-1 flex min-h-[380px] flex-col justify-between rounded-[24px] p-8">
+          <div class="flex items-start justify-between">
+            <span class="hanzo-numeral text-[76px] leading-none text-white">1</span>
+            <span class="rounded-full border border-[#ee0b1f]/40 bg-[#ee0b1f]/12 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-[#ff3b4c]">
+              Ateliê
+            </span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-medium tracking-tight text-white">Arquitetura Têxtil</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/55">
+              Nylon balístico, couro full-grain e algodão pima 280g–520g selecionados para caimento escultórico e durabilidade real.
+            </p>
+          </div>
+        </article>
+
+        <!-- Tilted Card 2 -->
+        <article class="hanzo-surface hanzo-tilted-card hanzo-tilted-2 flex min-h-[380px] flex-col justify-between rounded-[24px] p-8 border-[#ee0b1f]/35">
+          <div class="flex items-start justify-between">
+            <span class="hanzo-numeral text-[76px] leading-none text-[#ee0b1f]">2</span>
+            <span class="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/80">
+              <span class="hanzo-status-dot"></span>
+              LangChain + Gemini
+            </span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-medium tracking-tight text-white">Vendedor Consultivo IA</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/55">
+              Consulta o banco real de SKUs, lê a tabela oficial de medidas e simula seu frete dentro do chat — sem inventar preços ou estoque.
+            </p>
+            <button
+              type="button"
+              data-open-ai
+              data-open-ai-prompt="Tenho 1,78m e 75kg. Quais jaquetas e camisetas você indica em estoque?"
+              class="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#ff2438] hover:text-white transition cursor-pointer"
+            >
+              Testar Consultor IA ↗
+            </button>
+          </div>
+        </article>
+
+        <!-- Tilted Card 3 -->
+        <article class="hanzo-surface hanzo-tilted-card hanzo-tilted-3 flex min-h-[380px] flex-col justify-between rounded-[24px] p-8">
+          <div class="flex items-start justify-between">
+            <span class="hanzo-numeral text-[76px] leading-none text-white">3</span>
+            <span class="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/75">
+              Zero Fricção
+            </span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-medium tracking-tight text-white">Pix 5% OFF &amp; Baixa Real</h3>
+            <p class="mt-3 text-sm leading-relaxed text-white/55">
+              Autopreenchimento de endereço via ViaCEP, cálculo dinâmico de frete grátis e aprovação Pix com baixa atômica instantânea no estoque.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       04 · ENGENHARIA & PROVA SOCIAL — Hanzo Hairline List + Editorial Testimonial Card
+       ======================================================================== -->
+  <section class="relative px-4 py-20 sm:px-8 lg:px-14">
+    <div class="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+      <!-- Hanzo Hairline Specs List -->
+      <div class="lg:col-span-7">
+        <p class="hanzo-eyebrow text-2xl text-[#ff2438]">04 — Padrão Técnico</p>
+        <h2 class="hanzo-h2 mt-1 mb-8 text-3xl sm:text-5xl text-white">
+          Detalhes construídos <span class="text-white/45">para durar</span>
+        </h2>
+
+        <div class="divide-y divide-white/10 border-y border-white/15">
+          {specsRows.map((row) => (
+            <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-center">
+              <div class="sm:col-span-5 text-base font-medium text-white">{row.label}</div>
+              <div class="sm:col-span-5 text-sm text-white/55">{row.detail}</div>
+              <div class="sm:col-span-2 sm:text-right">
+                <span class="inline-block rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/70">
+                  {row.tag}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Hanzo Testimonial Card with Divider -->
+      <div class="lg:col-span-5">
+        <div class="hanzo-surface rounded-[28px] p-8 sm:p-10 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#ff2438]">
+              ★★★★★ 5.0 / 5.0
+            </span>
+            <img src="/images/bacchi-scorpion.png" alt="" class="h-6 w-6 object-contain opacity-80" />
+          </div>
+
+          <blockquote class="text-xl sm:text-2xl font-normal leading-snug tracking-tight text-white">
+            “A Bomber Scorpio tem um peso e acabamento que eu só via em marcas europeias. Passei minha altura e peso no chat e o tamanho M vestiu como sob medida.”
+          </blockquote>
+
+          <div class="border-t border-white/15 pt-5 flex items-center gap-3.5">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+              alt="Rafael Mendes"
+              loading="lazy"
+              class="h-11 w-11 rounded-full object-cover border border-white/20"
+            />
+            <div>
+              <p class="text-sm font-medium text-white">Rafael Mendes</p>
+              <p class="font-mono text-[11px] text-white/45">Diretor Criativo · São Paulo, SP</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       05 · FAQ DISCLOSURE ACCORDION + FROSTED GLASS AI CONTACT CARD
+       ======================================================================== -->
+  <section id="faq" class="relative px-4 py-20 sm:px-8 lg:px-14">
+    <div class="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+      <!-- Left: Frosted Glass Contact Card (Hanzo Signature) -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <p class="hanzo-eyebrow text-2xl text-[#ff2438]">05 — Dúvidas</p>
+          <h2 class="hanzo-h2 mt-1 text-4xl sm:text-5xl text-white">
+            Perguntas <span class="text-white/45">frequentes</span>
+          </h2>
+        </div>
+
+        <div class="hanzo-glass rounded-[26px] p-7 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#1a0709] border border-[#ee0b1f]/45">
+              <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="h-6 w-6 object-contain" />
+            </span>
+            <div>
+              <p class="text-base font-medium text-white">Ainda em dúvida sobre tamanho?</p>
+              <p class="text-xs text-white/55">Nosso consultor responde em segundos.</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-open-ai
+            data-open-ai-prompt="Quero ajuda para escolher o tamanho certo e simular meu frete."
+            class="hanzo-btn-primary w-full justify-between !py-3 !text-sm"
+          >
+            <span>Abrir Consultor Bacchi IA</span>
+            <span class="hanzo-btn-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Hanzo FAQ Disclosure Accordion -->
+      <div class="lg:col-span-7 space-y-3">
+        {faqs.map((item, idx) => (
+          <details
+            open={idx === 0}
+            class="group hanzo-surface rounded-[22px] px-6 py-5 transition open:border-[#ee0b1f]/45"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base sm:text-lg font-medium tracking-tight text-white">
+              <span>{item.q}</span>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-xl font-light text-[#ee0b1f] transition-transform duration-300 group-open:rotate-45">
+                +
+              </span>
+            </summary>
+            <p class="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/60">
+              {item.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { openChat, openChatWithPrompt } from '../stores/chatStore';
+  window.addEventListener('bacchi:open-ai', (e: Event) => {
+    const detail = (e as CustomEvent<{ prompt?: string }>).detail;
+    if (detail?.prompt) {
+      openChatWithPrompt(detail.prompt);
+    } else {
+      openChat();
+    }
+  });
+</script>

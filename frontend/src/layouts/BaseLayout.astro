@@ -1,0 +1,193 @@
+---
+import '../styles/design-system.css';
+import NavbarActions from '../components/islands/NavbarActions';
+import CartDrawer from '../components/islands/CartDrawer';
+import AiSellerWidget from '../components/islands/AiSellerWidget';
+import Footer from '../components/astro/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'BACCHI — Dark Luxury & Streetwear Contemporâneo',
+  description = 'E-commerce premium BACCHI com controle real de estoque por SKU, checkout ViaCEP e Vendedor Consultivo IA.',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const navLinks = [
+  { href: '/#colecao', label: 'Coleção' },
+  { href: '/#manifesto', label: 'Manifesto' },
+  { href: '/#diferenciais', label: 'Experiência' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/admin', label: 'Admin' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/images/bacchi-scorpion.png" />
+    <title>{title}</title>
+  </head>
+  <body class="relative min-h-screen bg-[#070709] text-[#f6f6f7] antialiased">
+    <!-- Hanzo Atmosphere Layers: Gradient + Light Sweeps + 4% Film Grain -->
+    <div class="hanzo-atmosphere" aria-hidden="true">
+      <div class="hanzo-page-gradient"></div>
+      <div class="hanzo-light-ray hanzo-light-ray--a"></div>
+      <div class="hanzo-light-ray hanzo-light-ray--b"></div>
+    </div>
+    <div class="hanzo-grain" aria-hidden="true"></div>
+
+    <!-- Custom Hanzo Floating Gallery Cursor Badge -->
+    <div
+      id="hanzo-cursor-badge"
+      aria-hidden="true"
+      class="hidden lg:flex items-center gap-1.5 rounded-full bg-[#ee0b1f] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-[0_0_0_6px_rgba(238,11,31,0.22),0_12px_28px_rgba(0,0,0,0.65)]"
+    >
+      <span id="hanzo-cursor-label">VER PEÇA ↗</span>
+    </div>
+
+    <!-- Fixed Hanzo Floating Pill Navbar -->
+    <header class="hanzo-nav-enter fixed inset-x-0 top-0 z-30 px-4 sm:px-8 lg:px-14 pt-4 pointer-events-none">
+      <div class="mx-auto flex max-w-[1380px] items-center justify-between gap-3">
+        <!-- Wordmark Pill with Red Scorpion Logo -->
+        <a
+          href="/"
+          class="hanzo-pill pointer-events-auto flex h-11 items-center gap-2.5 pl-2.5 pr-5 text-white no-underline"
+        >
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#1a0709] border border-[#ee0b1f]/40">
+            <img
+              src="/images/bacchi-scorpion.png"
+              alt="BACCHI Escorpião"
+              class="h-5 w-5 object-contain"
+            />
+          </span>
+          <span class="font-display text-[15px] font-semibold tracking-[-0.03em] text-white">
+            BACCHI
+          </span>
+          <span class="hidden md:inline-block h-1 w-1 rounded-full bg-[#ee0b1f]"></span>
+          <span class="hidden md:inline-block hanzo-eyebrow text-sm text-white/55">Studio</span>
+        </a>
+
+        <!-- Center Floating Pill Links (Desktop) -->
+        <nav
+          aria-label="Navegação principal"
+          class="hidden lg:flex items-center gap-2 pointer-events-auto"
+        >
+          {navLinks.map((item) => {
+            const isActive = item.href === '/admin' ? currentPath === '/admin' : false;
+            return (
+              <a
+                href={item.href}
+                class={`hanzo-pill flex h-11 items-center px-5 text-[14px] tracking-tight no-underline ${
+                  isActive
+                    ? '!bg-[#ee0b1f] !border-[#ff3b4c] text-white font-medium'
+                    : 'text-white/80 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <!-- Right Actions Island (Cart Pill + Hanzo 2-Line Menu) -->
+        <div class="pointer-events-auto">
+          <NavbarActions client:load currentPath={currentPath} />
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-24 sm:pt-28">
+      <slot />
+    </main>
+
+    <!-- Full-Impact Hanzo Dark Footer -->
+    <Footer />
+
+    <!-- Global Interactive Islands -->
+    <CartDrawer client:load />
+    <AiSellerWidget client:load />
+
+    <!-- Lightweight Hanzo Motion Runtime: Scroll Word Reveal, Scribble Draw & Gallery Cursor -->
+    <script is:inline>
+      (() => {
+        // 1. Word-by-word scroll reveal (Hanzo Lead .hanzo-reveal-word)
+        const revealContainer = document.querySelector('[data-hanzo-word-reveal]');
+        if (revealContainer) {
+          const words = Array.from(revealContainer.querySelectorAll('.hanzo-reveal-word'));
+          const updateWords = () => {
+            const rect = revealContainer.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            const start = vh * 0.88;
+            const end = vh * 0.25;
+            const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height * 0.45)));
+            const litCount = Math.floor(progress * (words.length + 1));
+            words.forEach((el, idx) => {
+              if (idx < litCount) el.classList.add('is-lit');
+              else el.classList.remove('is-lit');
+            });
+          };
+          updateWords();
+          window.addEventListener('scroll', updateWords, { passive: true });
+          window.addEventListener('resize', updateWords, { passive: true });
+        }
+
+        // 2. Drawn SVG scribbles (IntersectionObserver)
+        const scribbles = document.querySelectorAll('.hanzo-scribble');
+        if (scribbles.length && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-drawn');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.25 }
+          );
+          scribbles.forEach((s) => io.observe(s));
+        }
+
+        // 3. Custom Hanzo Gallery Cursor Badge (fine pointer only)
+        const badge = document.getElementById('hanzo-cursor-badge');
+        const badgeLabel = document.getElementById('hanzo-cursor-label');
+        if (badge && window.matchMedia('(pointer: fine)').matches) {
+          let active = false;
+          document.addEventListener('pointermove', (e) => {
+            const target = e.target && e.target.closest ? e.target.closest('[data-hanzo-cursor]') : null;
+            if (target) {
+              const label = target.getAttribute('data-hanzo-cursor') || 'EXPLORAR ↗';
+              if (badgeLabel) badgeLabel.textContent = label;
+              badge.style.transform = `translate3d(${e.clientX + 16}px, ${e.clientY + 16}px, 0) scale(1)`;
+              if (!active) {
+                badge.classList.add('is-visible');
+                active = true;
+              }
+            } else if (active) {
+              badge.classList.remove('is-visible');
+              active = false;
+            }
+          });
+        }
+
+        // 4. Global triggers for opening the AI Consultant from static Astro buttons
+        document.addEventListener('click', (e) => {
+          const trigger = e.target && e.target.closest ? e.target.closest('[data-open-ai]') : null;
+          if (trigger) {
+            e.preventDefault();
+            const customPrompt = trigger.getAttribute('data-open-ai-prompt') || '';
+            window.dispatchEvent(new CustomEvent('bacchi:open-ai', { detail: { prompt: customPrompt } }));
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
