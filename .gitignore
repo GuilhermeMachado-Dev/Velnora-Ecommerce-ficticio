@@ -18,13 +18,15 @@ __pycache__/
 *.sqlite
 *.sqlite3
 
-# Node / Astro
+# Node / Astro / Vercel
 node_modules/
 frontend/node_modules/
 dist/
 frontend/dist/
 .astro/
 frontend/.astro/
+.vercel/
+frontend/.vercel/
 npm-debug.log*
 
 # OS & Editors

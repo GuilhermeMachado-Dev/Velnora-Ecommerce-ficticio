@@ -157,16 +157,32 @@ export interface InventoryRow {
 }
 
 export function getPublicApiUrl(): string {
-  return import.meta.env.PUBLIC_API_URL || 'http://127.0.0.1:8000';
+  const configured = import.meta.env.PUBLIC_API_URL;
+  if (configured === '' || configured === 'same-origin') {
+    return '';
+  }
+  if (configured) {
+    return configured.replace(/\/$/, '');
+  }
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    return '';
+  }
+  return 'http://127.0.0.1:8000';
 }
 
 export function getServerApiUrl(): string {
-  return (
-    process.env.INTERNAL_API_URL ||
-    import.meta.env.INTERNAL_API_URL ||
-    import.meta.env.PUBLIC_API_URL ||
-    'http://127.0.0.1:8000'
-  );
+  const internal = process.env.INTERNAL_API_URL || import.meta.env.INTERNAL_API_URL;
+  if (internal) {
+    return internal.replace(/\/$/, '');
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  const pub = import.meta.env.PUBLIC_API_URL;
+  if (pub && pub !== 'same-origin') {
+    return pub.replace(/\/$/, '');
+  }
+  return 'http://127.0.0.1:8000';
 }
 
 export function formatBRL(value: string | number): string {

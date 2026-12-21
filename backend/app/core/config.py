@@ -1,15 +1,38 @@
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
 BACKEND_DIR = Path(__file__).resolve().parents[2]
-STORE_CONFIG_PATH = ROOT_DIR / "store_config.json"
+ROOT_DIR = BACKEND_DIR.parent
+STORE_CONFIG_CANDIDATES = [
+    BACKEND_DIR / "store_config.json",
+    ROOT_DIR / "store_config.json",
+]
+
+
+def _normalize_database_url(raw_url: str) -> str:
+    url = raw_url.strip()
+    if url.startswith("postgres://"):
+        url = "postgresql+asyncpg://" + url.removeprefix("postgres://")
+    elif url.startswith("postgresql://") and "+asyncpg" not in url:
+        url = "postgresql+asyncpg://" + url.removeprefix("postgresql://")
+
+    if url.startswith("postgresql+asyncpg://"):
+        parts = urlsplit(url)
+        query_items = [
+            (k, v)
+            for k, v in parse_qsl(parts.query, keep_blank_values=True)
+            if k.lower() not in {"sslmode", "channel_binding"}
+        ]
+        url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query_items), parts.fragment))
+    return url
 
 
 class Settings(BaseSettings):
@@ -19,7 +42,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    database_url: str = f"sqlite+aiosqlite:///{(BACKEND_DIR / 'bacchi_demo.db').as_posix()}"
+    database_url: str = ""
     redis_url: str = "redis://localhost:6379/0"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
@@ -30,11 +53,28 @@ class Settings(BaseSettings):
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
     @property
+    def is_vercel(self) -> bool:
+        return bool(os.environ.get("VERCEL"))
+
+    @property
     def resolved_database_url(self) -> str:
-        if self.database_url.startswith("sqlite+aiosqlite:///./"):
-            rel_name = self.database_url.removeprefix("sqlite+aiosqlite:///./")
-            return f"sqlite+aiosqlite:///{(BACKEND_DIR / rel_name).as_posix()}"
-        return self.database_url
+        raw = (
+            self.database_url
+            or os.environ.get("POSTGRES_URL", "")
+            or os.environ.get("DATABASE_URL", "")
+        ).strip()
+
+        if raw:
+            if raw.startswith("sqlite+aiosqlite:///./"):
+                if self.is_vercel:
+                    return "sqlite+aiosqlite:////tmp/bacchi_demo.db"
+                rel_name = raw.removeprefix("sqlite+aiosqlite:///./")
+                return f"sqlite+aiosqlite:///{(BACKEND_DIR / rel_name).as_posix()}"
+            return _normalize_database_url(raw)
+
+        if self.is_vercel:
+            return "sqlite+aiosqlite:////tmp/bacchi_demo.db"
+        return f"sqlite+aiosqlite:///{(BACKEND_DIR / 'bacchi_demo.db').as_posix()}"
 
 
 @lru_cache(maxsize=1)
@@ -43,12 +83,13 @@ def get_settings() -> Settings:
 
 
 def load_store_config() -> dict[str, Any]:
-    if STORE_CONFIG_PATH.exists():
-        return json.loads(STORE_CONFIG_PATH.read_text(encoding="utf-8"))
+    for candidate in STORE_CONFIG_CANDIDATES:
+        if candidate.exists():
+            return json.loads(candidate.read_text(encoding="utf-8"))
     return {
         "brand_name": "BACCHI",
         "brand_subtitle": "Bacchi Studio",
-        "tagline": "Dark Luxury & Streetwear Contemporâneo",
+        "tagline": "Dark Luxury & Streetwear Contemporâneo com Atendimento Inteligente",
         "currency": "BRL",
         "rules": {
             "pix_discount_percent": 5,
@@ -58,7 +99,7 @@ def load_store_config() -> dict[str, Any]:
         },
         "ai_seller": {
             "assistant_name": "Consultor Bacchi",
-            "tone": "Elegante, objetivo, prestativo e sem exageros",
+            "tone": "Elegante, objetivo, consultivo, direto e sofisticado — sem exageros ou clichês",
             "whatsapp_fallback": "https://wa.me/5511999999999",
         },
     }
