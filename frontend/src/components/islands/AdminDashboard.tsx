@@ -108,12 +108,12 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
   }, [inventory, search, onlyOutOfStock]);
 
   return (
-    <div class="space-y-8">
+    <div class="space-y-6 sm:space-y-8">
       {/* Header */}
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-3 sm:gap-4">
         <div>
-          <p class="hanzo-eyebrow text-2xl text-[#ff2438]">Painel de Prova em Tempo Real</p>
-          <h1 class="hanzo-h2 mt-1 text-4xl sm:text-5xl text-white">
+          <p class="hanzo-eyebrow text-base sm:text-2xl text-[#ff2438]">Painel de Prova em Tempo Real</p>
+          <h1 class="hanzo-h2 mt-1 text-[28px] sm:text-5xl text-white">
             Mini-Admin <span class="text-white/45">BACCHI</span>
           </h1>
         </div>
@@ -121,7 +121,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
           type="button"
           onClick={refreshAll}
           disabled={refreshing}
-          class="hanzo-btn-secondary !py-2.5 !px-5 !text-xs"
+          class="hanzo-btn-secondary !py-2 !px-4 sm:!py-2.5 sm:!px-5 !text-[11px] sm:!text-xs"
         >
           <span>{refreshing ? 'Sincronizando...' : '↻ Atualizar do Banco SQL'}</span>
         </button>
@@ -134,24 +134,24 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
       )}
 
       {/* KPI Strip with Hanzo Light-300 Numerals */}
-      <div class="grid grid-cols-2 gap-5 lg:grid-cols-4">
-        <div class="hanzo-surface rounded-[22px] p-6">
-          <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">Receita Paga</p>
-          <p class="hanzo-numeral mt-2 text-3xl sm:text-4xl text-white">{formatBRL(totalRevenue)}</p>
+      <div class="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+        <div class="hanzo-surface rounded-[18px] sm:rounded-[22px] p-4 sm:p-6">
+          <p class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/45">Receita Paga</p>
+          <p class="hanzo-numeral mt-1.5 sm:mt-2 text-2xl sm:text-4xl text-white">{formatBRL(totalRevenue)}</p>
         </div>
-        <div class="hanzo-surface rounded-[22px] p-6">
-          <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">Pedidos</p>
-          <p class="hanzo-numeral mt-2 text-3xl sm:text-4xl text-white">
-            {paidOrders.length} <span class="text-lg text-white/40">/ {orders.length}</span>
+        <div class="hanzo-surface rounded-[18px] sm:rounded-[22px] p-4 sm:p-6">
+          <p class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/45">Pedidos</p>
+          <p class="hanzo-numeral mt-1.5 sm:mt-2 text-2xl sm:text-4xl text-white">
+            {paidOrders.length} <span class="text-sm sm:text-lg text-white/40">/ {orders.length}</span>
           </p>
         </div>
-        <div class="hanzo-surface rounded-[22px] p-6">
-          <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">SKUs Cadastrados</p>
-          <p class="hanzo-numeral mt-2 text-3xl sm:text-4xl text-white">{inventory.length}</p>
+        <div class="hanzo-surface rounded-[18px] sm:rounded-[22px] p-4 sm:p-6">
+          <p class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/45">SKUs Cadastrados</p>
+          <p class="hanzo-numeral mt-1.5 sm:mt-2 text-2xl sm:text-4xl text-white">{inventory.length}</p>
         </div>
-        <div class="hanzo-surface rounded-[22px] p-6 border-[#ee0b1f]/35">
-          <p class="font-mono text-[10px] uppercase tracking-widest text-[#ff3b4c]">SKUs Esgotados</p>
-          <p class="hanzo-numeral mt-2 text-3xl sm:text-4xl text-[#ff2438]">{outOfStockCount}</p>
+        <div class="hanzo-surface rounded-[18px] sm:rounded-[22px] p-4 sm:p-6 border-[#ee0b1f]/35">
+          <p class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-[#ff3b4c]">SKUs Esgotados</p>
+          <p class="hanzo-numeral mt-1.5 sm:mt-2 text-2xl sm:text-4xl text-[#ff2438]">{outOfStockCount}</p>
         </div>
       </div>
 
@@ -160,7 +160,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
         <button
           type="button"
           onClick={() => setTab('orders')}
-          class={`rounded-full px-5 py-2.5 text-sm font-medium transition cursor-pointer ${
+          class={`shrink-0 rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
             tab === 'orders'
               ? 'bg-[#ee0b1f] text-white border border-[#ff4757] shadow-[0_8px_20px_rgba(238,11,31,0.3)]'
               : 'border border-white/12 bg-[#111116] text-white/70 hover:text-white'
@@ -171,7 +171,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
         <button
           type="button"
           onClick={() => setTab('inventory')}
-          class={`rounded-full px-5 py-2.5 text-sm font-medium transition cursor-pointer ${
+          class={`shrink-0 rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-medium transition cursor-pointer ${
             tab === 'inventory'
               ? 'bg-[#ee0b1f] text-white border border-[#ff4757] shadow-[0_8px_20px_rgba(238,11,31,0.3)]'
               : 'border border-white/12 bg-[#111116] text-white/70 hover:text-white'
@@ -185,9 +185,9 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
       {tab === 'orders' ? (
         <div class="space-y-4">
           {orders.length === 0 ? (
-            <div class="hanzo-surface rounded-[24px] p-12 text-center space-y-3">
-              <p class="hanzo-eyebrow text-xl text-[#ff2438]">Aguardando primeira compra</p>
-              <p class="text-sm text-white/60">
+            <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-6 sm:p-12 text-center space-y-3">
+              <p class="hanzo-eyebrow text-lg sm:text-xl text-[#ff2438]">Aguardando primeira compra</p>
+              <p class="text-xs sm:text-sm text-white/60">
                 Finalize um pedido no Checkout e clique em “[Demo] Simular Pagamento Aprovado” para ver ele aparecer aqui em tempo real.
               </p>
               <a href="/#colecao" class="hanzo-btn-secondary mt-3 !text-xs">
@@ -196,14 +196,14 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
             </div>
           ) : (
             orders.map((order) => (
-              <div key={order.id} class="hanzo-surface rounded-[24px] p-6 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-                  <div class="flex items-center gap-3">
-                    <span class="font-mono text-base font-semibold text-white">
+              <div key={order.id} class="hanzo-surface rounded-[18px] sm:rounded-[24px] p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b border-white/10 pb-3 sm:pb-4">
+                  <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <span class="font-mono text-sm sm:text-base font-semibold text-white">
                       {order.order_number}
                     </span>
                     <span
-                      class={`rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-widest ${
+                      class={`rounded-full px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest ${
                         order.status === 'paid'
                           ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
                           : 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
@@ -211,19 +211,19 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                     >
                       {order.status === 'paid' ? '✓ Pago' : 'Pendente'}
                     </span>
-                    <span class="font-mono text-xs uppercase text-white/45">
+                    <span class="font-mono text-[10.5px] sm:text-xs uppercase text-white/45">
                       {order.payment_method} · {order.shipping_method}
                     </span>
                   </div>
 
                   <div class="flex items-center gap-3">
-                    <span class="hanzo-numeral text-2xl text-white">{formatBRL(order.total)}</span>
+                    <span class="hanzo-numeral text-xl sm:text-2xl text-white">{formatBRL(order.total)}</span>
                     {order.status === 'pending' && (
                       <button
                         type="button"
                         disabled={savingId === order.id}
                         onClick={() => approvePendingOrder(order.id)}
-                        class="rounded-full bg-[#ee0b1f] px-3.5 py-1.5 font-mono text-[11px] text-white hover:bg-[#ff2438] transition cursor-pointer"
+                        class="rounded-full bg-[#ee0b1f] px-3 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[10.5px] sm:text-[11px] text-white hover:bg-[#ff2438] transition cursor-pointer"
                       >
                         {savingId === order.id ? '...' : 'Simular Aprovação'}
                       </button>
@@ -234,7 +234,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
                   <div class="md:col-span-5 text-xs text-white/65 space-y-1">
                     <p class="text-sm font-medium text-white">{order.customer_name}</p>
-                    <p>{order.customer_email} · {order.customer_phone}</p>
+                    <p class="break-all">{order.customer_email} · {order.customer_phone}</p>
                     <p class="font-mono text-[11px] text-white/45">
                       {order.shipping_address_json?.street}, {order.shipping_address_json?.number} —{' '}
                       {order.shipping_address_json?.city}/{order.shipping_address_json?.state} (CEP{' '}
@@ -246,13 +246,13 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                     {order.items.map((item) => (
                       <div
                         key={item.id}
-                        class="flex items-center justify-between rounded-xl border border-white/10 bg-black/35 px-3.5 py-2 text-xs"
+                        class="flex items-center justify-between rounded-xl border border-white/10 bg-black/35 px-2.5 py-2 sm:px-3.5 text-[11px] sm:text-xs"
                       >
                         <div class="flex items-center gap-2.5 min-w-0">
                           <img
                             src={item.image_url || FALLBACK_IMAGE}
                             alt=""
-                            class="h-9 w-8 rounded-lg object-cover"
+                            class="h-8 w-7 sm:h-9 sm:w-8 shrink-0 rounded-md sm:rounded-lg object-cover"
                           />
                           <div class="min-w-0">
                             <p class="truncate text-white font-medium">{item.product_name}</p>
@@ -274,7 +274,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
         </div>
       ) : (
         /* Tab 2: Live Inventory Control */
-        <div class="hanzo-surface rounded-[24px] p-6 space-y-5">
+        <div class="hanzo-surface rounded-[18px] sm:rounded-[24px] p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <input
               type="text"
@@ -315,7 +315,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                           <img
                             src={row.image_url || FALLBACK_IMAGE}
                             alt=""
-                            class="h-10 w-9 rounded-lg object-cover border border-white/10"
+                            class="h-8 w-7 sm:h-10 sm:w-9 shrink-0 rounded-md sm:rounded-lg object-cover border border-white/10"
                           />
                           <div>
                             <a

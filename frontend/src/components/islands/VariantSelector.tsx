@@ -145,10 +145,10 @@ export default function VariantSelector({ product }: Props) {
   };
 
   return (
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+    <div class="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-start">
       {/* Left: Hanzo Dark Media Frame Gallery */}
-      <div class="lg:col-span-7 space-y-4">
-        <div class="hanzo-surface relative aspect-[4/4.2] w-full overflow-hidden rounded-[28px] bg-[#0b0b0f]">
+      <div class="lg:col-span-7 space-y-3 sm:space-y-4">
+        <div class="hanzo-surface relative aspect-[4/4.2] w-full overflow-hidden rounded-[20px] sm:rounded-[28px] bg-[#0b0b0f]">
           <img
             src={gallery[activeImageIdx] || gallery[0] || FALLBACK_IMAGE}
             alt={`${product.name} — ${selectedColor}`}
@@ -159,12 +159,12 @@ export default function VariantSelector({ product }: Props) {
           />
 
           {/* Top badges */}
-          <div class="absolute left-5 top-5 flex flex-wrap gap-2">
-            <span class="rounded-full bg-black/75 border border-white/15 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white backdrop-blur-md">
+          <div class="absolute left-3 top-3 sm:left-5 sm:top-5 flex flex-wrap gap-1.5 sm:gap-2">
+            <span class="rounded-full bg-black/75 border border-white/15 px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-widest text-white backdrop-blur-md">
               {activeVariant?.sku_code}
             </span>
             {activeVariant && activeVariant.stock_quantity > 0 && activeVariant.stock_quantity <= 4 && (
-              <span class="rounded-full bg-[#ee0b1f] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-white shadow-[0_6px_20px_rgba(238,11,31,0.5)]">
+              <span class="rounded-full bg-[#ee0b1f] px-2.5 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-wider text-white shadow-[0_6px_20px_rgba(238,11,31,0.5)]">
                 Últimas {activeVariant.stock_quantity} un.
               </span>
             )}
@@ -173,13 +173,13 @@ export default function VariantSelector({ product }: Props) {
 
         {/* Thumbnails */}
         {gallery.length > 1 && (
-          <div class="flex gap-3">
+          <div class="flex gap-2 sm:gap-3">
             {gallery.map((imgUrl, idx) => (
               <button
                 key={`${imgUrl}-${idx}`}
                 type="button"
                 onClick={() => setActiveImageIdx(idx)}
-                class={`h-24 w-24 overflow-hidden rounded-2xl border-2 transition cursor-pointer ${
+                class={`h-16 w-16 sm:h-24 sm:w-24 overflow-hidden rounded-xl sm:rounded-2xl border-2 transition cursor-pointer ${
                   activeImageIdx === idx
                     ? 'border-[#ee0b1f] shadow-[0_0_16px_rgba(238,11,31,0.3)]'
                     : 'border-white/10 opacity-60 hover:opacity-100'
@@ -193,42 +193,42 @@ export default function VariantSelector({ product }: Props) {
       </div>
 
       {/* Right: Buy Box & Specs */}
-      <div class="lg:col-span-5 space-y-6">
-        <div class="hanzo-surface rounded-[28px] p-7 sm:p-8 space-y-6">
+      <div class="lg:col-span-5 space-y-5 sm:space-y-6">
+        <div class="hanzo-surface rounded-[22px] sm:rounded-[28px] p-5 sm:p-8 space-y-5 sm:space-y-6">
           <div>
             <div class="flex items-center justify-between gap-3">
-              <span class="hanzo-eyebrow text-xl text-[#ff2438]">{product.brand} Drop 04</span>
-              <span class="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-white/70">
+              <span class="hanzo-eyebrow text-lg sm:text-xl text-[#ff2438]">{product.brand} Drop 04</span>
+              <span class="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/70">
                 <span class="hanzo-status-dot" />
                 Estoque Live
               </span>
             </div>
-            <h1 class="hanzo-h2 mt-2 text-3xl sm:text-4xl text-white">{product.name}</h1>
-            <p class="mt-3 text-sm leading-relaxed text-white/65">{product.description}</p>
+            <h1 class="hanzo-h2 mt-1.5 sm:mt-2 text-2xl sm:text-4xl text-white">{product.name}</h1>
+            <p class="mt-2.5 sm:mt-3 text-xs sm:text-sm leading-relaxed text-white/65">{product.description}</p>
           </div>
 
           {/* Hanzo Light-300 Price Numeral */}
-          <div class="border-y border-white/10 py-5">
-            <div class="flex items-baseline gap-3">
-              <span class="hanzo-numeral text-5xl text-white">{formatBRL(priceNum)}</span>
-              <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 font-mono text-[11px] text-emerald-400">
+          <div class="border-y border-white/10 py-4 sm:py-5">
+            <div class="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+              <span class="hanzo-numeral text-3xl sm:text-5xl text-white">{formatBRL(priceNum)}</span>
+              <span class="rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 sm:py-1 font-mono text-[10px] sm:text-[11px] text-emerald-400">
                 5% OFF no Pix: {formatBRL(pixVal)}
               </span>
             </div>
-            <p class="mt-2 font-mono text-xs text-white/50">
+            <p class="mt-1.5 sm:mt-2 font-mono text-[11px] sm:text-xs text-white/50">
               ou até <strong class="text-white/85">6x de {formatBRL(installmentVal)}</strong> sem juros
             </p>
           </div>
 
           {/* Color Selector */}
           <div>
-            <div class="mb-2.5 flex items-center justify-between">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-white/45">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-widest text-white/45">
                 Cor selecionada
               </span>
-              <span class="text-sm font-medium text-white">{selectedColor}</span>
+              <span class="text-xs sm:text-sm font-medium text-white">{selectedColor}</span>
             </div>
-            <div class="flex flex-wrap gap-2.5">
+            <div class="flex flex-wrap gap-2">
               {colors.map((c) => {
                 const isSelected = c.name === selectedColor;
                 return (
@@ -236,14 +236,14 @@ export default function VariantSelector({ product }: Props) {
                     key={c.name}
                     type="button"
                     onClick={() => handleSelectColor(c.name)}
-                    class={`flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
+                    class={`flex items-center gap-2 rounded-full border px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-medium transition cursor-pointer ${
                       isSelected
                         ? 'border-[#ee0b1f] bg-[#ee0b1f]/15 text-white'
                         : 'border-white/12 bg-white/[0.03] text-white/70 hover:border-white/30'
                     }`}
                   >
                     <span
-                      class="h-4 w-4 rounded-full border border-white/40"
+                      class="h-3 w-3 sm:h-4 sm:w-4 rounded-full border border-white/40"
                       style={{ backgroundColor: c.hex }}
                     />
                     <span>{c.name}</span>
@@ -255,12 +255,12 @@ export default function VariantSelector({ product }: Props) {
 
           {/* Size Selector with Visual Lock for Out-of-Stock SKUs */}
           <div>
-            <div class="mb-2.5 flex items-center justify-between">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-white/45">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-widest text-white/45">
                 Tamanho (SKU Real)
               </span>
               {activeVariant && (
-                <span class="font-mono text-[11px] text-white/60">
+                <span class="font-mono text-[10.5px] sm:text-[11px] text-white/60">
                   {activeVariant.stock_quantity > 0
                     ? `${activeVariant.stock_quantity} disponíveis`
                     : 'Esgotado'}
@@ -278,7 +278,7 @@ export default function VariantSelector({ product }: Props) {
                     disabled={isOut}
                     onClick={() => setSelectedVariantId(v.id)}
                     title={isOut ? `Tamanho ${v.size} esgotado` : `${v.stock_quantity} unidades disponíveis`}
-                    class={`relative flex flex-col items-center justify-center rounded-2xl border py-3 font-mono text-sm transition ${
+                    class={`relative flex flex-col items-center justify-center rounded-xl sm:rounded-2xl border py-2.5 sm:py-3 font-mono text-xs sm:text-sm transition ${
                       isOut
                         ? 'border-white/5 bg-white/[0.02] text-white/25 line-through cursor-not-allowed'
                         : isSelected
@@ -288,7 +288,7 @@ export default function VariantSelector({ product }: Props) {
                   >
                     <span>{v.size}</span>
                     {isOut && (
-                      <span class="mt-0.5 text-[9px] uppercase tracking-wider no-underline text-[#ff2438]/70">
+                      <span class="mt-0.5 text-[8px] sm:text-[9px] uppercase tracking-wider no-underline text-[#ff2438]/70">
                         Esgotado
                       </span>
                     )}
@@ -299,7 +299,7 @@ export default function VariantSelector({ product }: Props) {
           </div>
 
           {/* Primary CTAs */}
-          <div class="space-y-3 pt-1">
+          <div class="space-y-2.5 sm:space-y-3 pt-1">
             <button
               type="button"
               onClick={handleAddToCart}
@@ -313,7 +313,7 @@ export default function VariantSelector({ product }: Props) {
                   ? '✓ Adicionado à Sacola'
                   : 'Adicionar à Sacola'}
               </span>
-              <span class="hanzo-btn-arrow">↗</span>
+              <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
             </button>
 
             <button
@@ -323,16 +323,16 @@ export default function VariantSelector({ product }: Props) {
                   `Qual o tamanho ideal para mim na peça "${product.name}" (slug ${product.slug})? Pode consultar a tabela de medidas?`
                 )
               }
-              class="hanzo-btn-secondary w-full justify-between !text-sm"
+              class="hanzo-btn-secondary w-full justify-between gap-3 text-left !text-xs sm:!text-sm"
             >
               <span>Dúvida no caimento? Consultar IA de Medidas</span>
-              <span class="text-[#ff2438]">✦</span>
+              <span class="shrink-0 text-xs sm:text-sm text-[#ff2438]">✦</span>
             </button>
           </div>
 
           {/* Inline CEP Shipping Simulator */}
-          <div class="border-t border-white/10 pt-5">
-            <p class="mb-2 font-mono text-[11px] uppercase tracking-widest text-white/45">
+          <div class="border-t border-white/10 pt-4 sm:pt-5">
+            <p class="mb-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-widest text-white/45">
               Simular frete & prazo
             </p>
             <form onSubmit={handleQuoteShipping} class="flex gap-2">
@@ -340,14 +340,14 @@ export default function VariantSelector({ product }: Props) {
                 type="text"
                 value={cep}
                 onInput={(e) => setCep((e.currentTarget as HTMLInputElement).value)}
-                placeholder="Digite seu CEP (ex: 01310-100)"
+                placeholder="Seu CEP (ex: 01310-100)"
                 maxLength={9}
-                class="flex-1 rounded-full border border-white/15 bg-black/40 px-4 py-2.5 text-sm text-white placeholder-white/35 outline-none focus:border-[#ee0b1f]/70"
+                class="min-w-0 flex-1 rounded-full border border-white/15 bg-black/40 px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm text-white placeholder-white/35 outline-none focus:border-[#ee0b1f]/70"
               />
               <button
                 type="submit"
                 disabled={shippingLoading}
-                class="rounded-full border border-white/15 bg-white/10 px-5 py-2.5 text-xs font-medium text-white hover:border-[#ee0b1f] hover:bg-[#ee0b1f] transition cursor-pointer"
+                class="rounded-full border border-white/15 bg-white/10 px-4 py-2 sm:px-5 sm:py-2.5 text-xs font-medium text-white hover:border-[#ee0b1f] hover:bg-[#ee0b1f] transition cursor-pointer"
               >
                 {shippingLoading ? '...' : 'Calcular'}
               </button>
@@ -374,9 +374,9 @@ export default function VariantSelector({ product }: Props) {
         </div>
 
         {/* Material & Hairline Size Guide Table */}
-        <div class="hanzo-surface rounded-[24px] p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3">
-            <span class="hanzo-eyebrow text-lg text-white/70">Especificações & Medidas</span>
+        <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-5 sm:p-6 space-y-3.5 sm:space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3">
+            <span class="hanzo-eyebrow text-base sm:text-lg text-white/70">Especificações & Medidas</span>
             <span class="font-mono text-[10px] uppercase tracking-widest text-[#ff2438]">
               {product.size_guide_json?.unit || 'cm'}
             </span>
@@ -390,7 +390,7 @@ export default function VariantSelector({ product }: Props) {
 
           {sizeGuideEntries.length > 0 && (
             <div class="overflow-x-auto pt-1">
-              <table class="w-full text-left font-mono text-[11px]">
+              <table class="w-full text-left font-mono text-[10px] sm:text-[11px]">
                 <thead>
                   <tr class="border-b border-white/15 text-white/45">
                     <th class="py-2 pr-3">Tam</th>

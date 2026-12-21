@@ -137,32 +137,32 @@ export default function AiSellerWidget() {
   }
 
   return (
-    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+    <div class="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
       {/* Chat Panel */}
       {isOpen && (
-        <div class="hanzo-glass mb-4 flex h-[min(620px,calc(100vh-120px))] w-[min(420px,calc(100vw-32px))] flex-col overflow-hidden rounded-[26px]">
+        <div class="hanzo-glass mb-3 sm:mb-4 flex h-[min(540px,calc(100dvh-96px))] sm:h-[min(620px,calc(100vh-120px))] w-[calc(100vw-28px)] sm:w-[410px] flex-col overflow-hidden rounded-[22px] sm:rounded-[26px]">
           {/* Header */}
-          <div class="flex items-center justify-between border-b border-white/10 bg-black/50 px-5 py-4">
-            <div class="flex items-center gap-3">
-              <div class="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#ee0b1f]/40 bg-[#140709]">
-                <img src="/images/bacchi-scorpion.png" alt="Consultor Bacchi" class="h-6 w-6 object-contain" />
+          <div class="flex items-center justify-between border-b border-white/10 bg-black/50 px-4 py-3 sm:px-5 sm:py-4">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+              <div class="relative flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#ee0b1f]/40 bg-[#140709]">
+                <img src="/images/bacchi-scorpion.png" alt="Consultor Bacchi" class="h-4 w-4 sm:h-5 sm:w-5 object-contain" />
                 <span class="hanzo-status-dot absolute -bottom-0.5 -right-0.5 border-2 border-[#0e0e12]" />
               </div>
               <div>
                 <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-semibold tracking-tight text-white">Consultor Bacchi</h3>
-                  <span class="rounded-full bg-[#ee0b1f]/15 border border-[#ee0b1f]/40 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#ff3b4c]">
+                  <h3 class="text-xs sm:text-sm font-semibold tracking-tight text-white">Consultor Bacchi</h3>
+                  <span class="rounded-full bg-[#ee0b1f]/15 border border-[#ee0b1f]/40 px-1.5 py-0.5 font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#ff3b4c]">
                     IA + Live DB
                   </span>
                 </div>
-                <p class="text-[11px] text-white/50">Estoque real · Guia de medidas · Frete</p>
+                <p class="text-[10.5px] sm:text-[11px] text-white/50">Estoque real · Guia de medidas · Frete</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => closeChat()}
               aria-label="Minimizar chat"
-              class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-white/60 hover:bg-white/10 hover:text-white transition cursor-pointer"
+              class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white/5 text-xs text-white/60 hover:bg-white/10 hover:text-white transition cursor-pointer"
             >
               ✕
             </button>
@@ -176,7 +176,7 @@ export default function AiSellerWidget() {
                 class={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  class={`max-w-[88%] rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed whitespace-pre-line ${
+                  class={`max-w-[88%] rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-[13.5px] leading-relaxed whitespace-pre-line ${
                     msg.role === 'user'
                       ? 'bg-[#ee0b1f] text-white rounded-br-sm shadow-[0_8px_24px_rgba(238,11,31,0.28)]'
                       : 'border border-white/10 bg-[#14141a] text-white/85 rounded-bl-sm'
@@ -197,11 +197,11 @@ export default function AiSellerWidget() {
                         return (
                           <div
                             key={sku.variant_id}
-                            class="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0d0d12] p-2.5 transition hover:border-[#ee0b1f]/50"
+                            class="flex items-center gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-white/10 bg-[#0d0d12] p-2 sm:p-2.5 transition hover:border-[#ee0b1f]/50"
                           >
                             <a
                               href={`/produtos/${sku.product_slug}`}
-                              class="h-16 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black"
+                              class="h-12 w-10 sm:h-16 sm:w-14 shrink-0 overflow-hidden rounded-lg sm:rounded-xl border border-white/10 bg-black"
                             >
                               <img
                                 src={sku.image_url || FALLBACK_IMAGE}
@@ -229,13 +229,13 @@ export default function AiSellerWidget() {
                                 <span class="font-mono text-white/80">Tam. {sku.size}</span>
                               </div>
                               <div class="mt-1.5 flex items-center justify-between gap-2">
-                                <span class="hanzo-numeral text-base text-white">
+                                <span class="hanzo-numeral text-sm sm:text-base text-white">
                                   {formatBRL(sku.price)}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => handleQuickAdd(sku)}
-                                  class={`rounded-full px-3 py-1 text-[11px] font-medium transition cursor-pointer ${
+                                  class={`rounded-full px-2.5 py-1 sm:px-3 text-[10.5px] sm:text-[11px] font-medium transition cursor-pointer ${
                                     justAdded
                                       ? 'bg-emerald-500 text-black'
                                       : 'bg-[#ee0b1f] text-white hover:bg-[#ff2438]'
@@ -297,21 +297,21 @@ export default function AiSellerWidget() {
               e.preventDefault();
               void sendMessage();
             }}
-            class="border-t border-white/10 bg-black/55 p-3"
+            class="border-t border-white/10 bg-black/55 p-2.5 sm:p-3"
           >
-            <div class="flex items-center gap-2 rounded-full border border-white/15 bg-[#121218] pl-4 pr-1.5 py-1.5 focus-within:border-[#ee0b1f]/70 transition">
+            <div class="flex items-center gap-2 rounded-full border border-white/15 bg-[#121218] pl-3.5 sm:pl-4 pr-1 sm:pr-1.5 py-1 sm:py-1.5 focus-within:border-[#ee0b1f]/70 transition">
               <input
                 type="text"
                 value={input}
                 onInput={(e) => setInput((e.currentTarget as HTMLInputElement).value)}
                 placeholder="Pergunte sobre peças, medidas ou frete..."
-                class="flex-1 bg-transparent text-sm text-white placeholder-white/40 outline-none"
+                class="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-white/40 outline-none"
                 disabled={loading}
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                class="flex h-9 w-9 items-center justify-center rounded-full bg-[#ee0b1f] text-white transition hover:bg-[#ff2438] disabled:opacity-35 cursor-pointer"
+                class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-[#ee0b1f] text-sm text-white transition hover:bg-[#ff2438] disabled:opacity-35 cursor-pointer"
                 aria-label="Enviar mensagem"
               >
                 ↑
@@ -321,18 +321,18 @@ export default function AiSellerWidget() {
         </div>
       )}
 
-      {/* Floating Hanzo Status Pill Trigger (compact on mobile, expanded on desktop) */}
+      {/* Floating Hanzo Status Pill Trigger (sleek 40px orb on mobile, expanded pill on desktop) */}
       <button
         type="button"
         onClick={() => toggleChat()}
         aria-label="Abrir Consultor IA BACCHI"
-        class="group relative flex items-center gap-2.5 rounded-full border border-[#ee0b1f]/65 bg-[#120a0d]/95 p-2 sm:pl-2.5 sm:pr-5 sm:py-2 text-white shadow-[0_10px_28px_rgba(0,0,0,0.72),0_0_20px_rgba(238,11,31,0.22)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff2438] cursor-pointer"
+        class="group relative flex items-center gap-2.5 rounded-full border border-[#ee0b1f]/60 bg-[#120a0d]/95 p-1.5 sm:pl-2.5 sm:pr-5 sm:py-2 text-white shadow-[0_8px_24px_rgba(0,0,0,0.7),0_0_16px_rgba(238,11,31,0.2)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff2438] cursor-pointer"
       >
-        <span class="relative flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#1d070a] border border-[#ee0b1f]/50">
+        <span class="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#1d070a] border border-[#ee0b1f]/45">
           <img
             src="/images/bacchi-scorpion.png"
             alt="BACCHI IA"
-            class="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110"
+            class="h-4 w-4 sm:h-5 sm:w-5 object-contain transition-transform duration-300 group-hover:scale-110"
           />
           <span class="hanzo-status-dot absolute -top-0.5 -right-0.5 border-2 border-[#120a0d]" />
         </span>

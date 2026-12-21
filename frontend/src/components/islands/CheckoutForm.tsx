@@ -58,7 +58,7 @@ function DemoPixQrSvg({ payload }: { payload: string }) {
   return (
     <svg
       viewBox={`-2 -2 ${size + 4} ${size + 4}`}
-      class="h-48 w-48 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+      class="h-40 w-40 sm:h-48 sm:w-48 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
       aria-label="QR Code Pix Demo"
     >
       <rect x="-2" y="-2" width={size + 4} height={size + 4} fill="#ffffff" />
@@ -266,22 +266,22 @@ export default function CheckoutForm() {
     const pixCode = createdOrder.payment_payload_json?.copy_paste_code || '';
 
     return (
-      <div class="mx-auto max-w-3xl space-y-8">
+      <div class="mx-auto max-w-3xl space-y-6 sm:space-y-8">
         <div
-          class={`hanzo-surface rounded-[28px] p-8 sm:p-10 text-center space-y-6 ${
+          class={`hanzo-surface rounded-[22px] sm:rounded-[28px] p-5 sm:p-10 text-center space-y-5 sm:space-y-6 ${
             isPaid ? 'border-emerald-400/40' : 'border-[#ee0b1f]/40'
           }`}
         >
           <div class="flex justify-center">
             <span
-              class={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-widest ${
+              class={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full border px-3 py-1 sm:px-4 sm:py-1.5 font-mono text-[9.5px] sm:text-xs uppercase tracking-widest ${
                 isPaid
                   ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
                   : 'border-[#ee0b1f]/45 bg-[#ee0b1f]/15 text-[#ff4d5e]'
               }`}
             >
               <span
-                class={`h-2 w-2 rounded-full ${
+                class={`h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full ${
                   isPaid ? 'bg-emerald-400' : 'bg-[#ee0b1f] animate-ping'
                 }`}
               />
@@ -290,21 +290,21 @@ export default function CheckoutForm() {
           </div>
 
           <div>
-            <p class="hanzo-eyebrow text-2xl text-white/60">Pedido {createdOrder.order_number}</p>
-            <h1 class="hanzo-h2 mt-1 text-3xl sm:text-5xl text-white">
+            <p class="hanzo-eyebrow text-lg sm:text-2xl text-white/60">Pedido {createdOrder.order_number}</p>
+            <h1 class="hanzo-h2 mt-1 text-2xl sm:text-5xl text-white">
               {isPaid ? 'Pagamento Aprovado!' : 'Finalize seu Pagamento'}
             </h1>
-            <p class="mt-2 text-sm text-white/60">
+            <p class="mt-2 text-xs sm:text-sm text-white/60">
               {isPaid
                 ? 'Sua compra foi confirmada e a baixa atômica no banco de dados de SKUs foi concluída.'
                 : 'Escaneie o QR Code Pix abaixo ou use o botão de demonstração para simular o webhook de aprovação.'}
             </p>
           </div>
 
-          <div class="hanzo-numeral text-5xl text-white">{formatBRL(createdOrder.total)}</div>
+          <div class="hanzo-numeral text-4xl sm:text-5xl text-white">{formatBRL(createdOrder.total)}</div>
 
           {!isPaid && createdOrder.payment_method === 'pix' && (
-            <div class="mx-auto max-w-md space-y-5 rounded-[24px] border border-white/10 bg-black/45 p-6">
+            <div class="mx-auto max-w-md space-y-4 sm:space-y-5 rounded-[18px] sm:rounded-[24px] border border-white/10 bg-black/45 p-4 sm:p-6">
               <div class="flex justify-center">
                 <DemoPixQrSvg payload={pixCode || createdOrder.order_number} />
               </div>
@@ -334,16 +334,16 @@ export default function CheckoutForm() {
                 type="button"
                 onClick={handleSimulateApproval}
                 disabled={simulating}
-                class="hanzo-btn-primary mx-auto"
+                class="hanzo-btn-primary mx-auto w-full sm:w-auto justify-between sm:justify-center"
               >
                 <span>
                   {simulating
                     ? 'Processando baixa atômica...'
                     : '[Demo] Simular Pagamento Aprovado'}
                 </span>
-                <span class="hanzo-btn-arrow">✓</span>
+                <span class="hanzo-btn-arrow text-xs sm:text-sm">✓</span>
               </button>
-              <p class="font-mono text-[10.5px] text-white/40">
+              <p class="font-mono text-[9.5px] sm:text-[10.5px] break-words text-white/40">
                 Dispara POST /api/checkout/{'{order_id}'}/simulate-payment em transação SQL real
               </p>
             </div>
@@ -352,11 +352,11 @@ export default function CheckoutForm() {
           {isPaid && (
             <div class="space-y-5 pt-2">
               {stockUpdates.length > 0 && (
-                <div class="mx-auto max-w-lg rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] p-5 text-left">
+                <div class="mx-auto max-w-lg rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] p-4 sm:p-5 text-left">
                   <p class="font-mono text-[11px] uppercase tracking-widest text-emerald-300 mb-3">
                     Baixa Atômica de Estoque Executada
                   </p>
-                  <div class="space-y-2 font-mono text-xs text-white/85">
+                  <div class="space-y-2 font-mono text-[10.5px] sm:text-xs text-white/85">
                     {stockUpdates.map((u) => (
                       <div key={u.sku_code} class="flex items-center justify-between">
                         <span>{u.sku_code}</span>
@@ -369,10 +369,10 @@ export default function CheckoutForm() {
                 </div>
               )}
 
-              <div class="flex flex-wrap items-center justify-center gap-3">
+              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
                 <a href="/admin" class="hanzo-btn-primary">
                   <span>Ver Pedido &amp; Estoque no Mini-Admin</span>
-                  <span class="hanzo-btn-arrow">↗</span>
+                  <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
                 </a>
                 <a href="/" class="hanzo-btn-secondary">
                   <span>Voltar à Vitrine</span>
@@ -390,15 +390,15 @@ export default function CheckoutForm() {
   // =========================================================================
   if (items.length === 0) {
     return (
-      <div class="mx-auto max-w-xl hanzo-surface rounded-[28px] p-12 text-center space-y-4">
-        <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="mx-auto h-14 w-14 opacity-50" />
-        <h1 class="hanzo-h2 text-3xl text-white">Sua sacola está vazia</h1>
-        <p class="text-sm text-white/55">
+      <div class="mx-auto max-w-xl hanzo-surface rounded-[22px] sm:rounded-[28px] p-8 sm:p-12 text-center space-y-3.5 sm:space-y-4">
+        <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="mx-auto h-10 w-10 sm:h-14 sm:w-14 opacity-50" />
+        <h1 class="hanzo-h2 text-2xl sm:text-3xl text-white">Sua sacola está vazia</h1>
+        <p class="text-xs sm:text-sm text-white/55">
           Adicione peças da coleção Drop 04 para testar o Checkout Express com ViaCEP e Pix Simulado.
         </p>
         <a href="/#colecao" class="hanzo-btn-primary mt-2">
           <span>Ir para a Vitrine</span>
-          <span class="hanzo-btn-arrow">↗</span>
+          <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
         </a>
       </div>
     );
@@ -408,33 +408,33 @@ export default function CheckoutForm() {
   // MAIN CHECKOUT FORM
   // =========================================================================
   return (
-    <form onSubmit={handleSubmitOrder} class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+    <form onSubmit={handleSubmitOrder} class="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-start">
       {/* Left: Customer, ViaCEP Address, Shipping & Payment */}
-      <div class="lg:col-span-7 space-y-6">
+      <div class="lg:col-span-7 space-y-4 sm:space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p class="hanzo-eyebrow text-xl text-[#ff2438]">Zero-Fricção</p>
-            <h1 class="hanzo-h2 text-3xl sm:text-4xl text-white">Checkout BACCHI</h1>
+            <p class="hanzo-eyebrow text-base sm:text-xl text-[#ff2438]">Zero-Fricção</p>
+            <h1 class="hanzo-h2 text-2xl sm:text-4xl text-white">Checkout BACCHI</h1>
           </div>
           <button
             type="button"
             onClick={fillDemoData}
-            class="rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 font-mono text-[11px] text-white/80 hover:border-[#ee0b1f] hover:text-white transition cursor-pointer"
+            class="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[10px] sm:text-[11px] text-white/80 hover:border-[#ee0b1f] hover:text-white transition cursor-pointer"
           >
             ⚡ Preencher dados demo
           </button>
         </div>
 
         {/* Step 1: Customer */}
-        <div class="hanzo-surface rounded-[24px] p-6 sm:p-7 space-y-4">
-          <div class="flex items-center gap-3 border-b border-white/10 pb-3">
-            <span class="hanzo-numeral text-2xl text-[#ee0b1f]">01</span>
-            <h2 class="text-lg font-medium text-white">Dados do Cliente</h2>
+        <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-4 sm:p-7 space-y-3.5 sm:space-y-4">
+          <div class="flex items-center gap-2.5 sm:gap-3 border-b border-white/10 pb-2.5 sm:pb-3">
+            <span class="hanzo-numeral text-xl sm:text-2xl text-[#ee0b1f]">01</span>
+            <h2 class="text-base sm:text-lg font-medium text-white">Dados do Cliente</h2>
           </div>
 
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
             <label class="block sm:col-span-2">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 Nome completo
               </span>
               <input
@@ -443,11 +443,11 @@ export default function CheckoutForm() {
                 value={customerName}
                 onInput={(e) => setCustomerName((e.currentTarget as HTMLInputElement).value)}
                 placeholder="Ex: Rafael Mendes"
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
               />
             </label>
             <label class="block">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 E-mail
               </span>
               <input
@@ -456,11 +456,11 @@ export default function CheckoutForm() {
                 value={customerEmail}
                 onInput={(e) => setCustomerEmail((e.currentTarget as HTMLInputElement).value)}
                 placeholder="voce@email.com"
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
               />
             </label>
             <label class="block">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 WhatsApp / Telefone
               </span>
               <input
@@ -469,27 +469,27 @@ export default function CheckoutForm() {
                 value={customerPhone}
                 onInput={(e) => setCustomerPhone((e.currentTarget as HTMLInputElement).value)}
                 placeholder="(11) 99999-9999"
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
               />
             </label>
           </div>
         </div>
 
         {/* Step 2: ViaCEP Address & Shipping */}
-        <div class="hanzo-surface rounded-[24px] p-6 sm:p-7 space-y-4">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-4 sm:p-7 space-y-3.5 sm:space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3">
             <div class="flex items-center gap-3">
-              <span class="hanzo-numeral text-2xl text-[#ee0b1f]">02</span>
-              <h2 class="text-lg font-medium text-white">Entrega &amp; ViaCEP</h2>
+              <span class="hanzo-numeral text-xl sm:text-2xl text-[#ee0b1f]">02</span>
+              <h2 class="text-base sm:text-lg font-medium text-white">Entrega &amp; ViaCEP</h2>
             </div>
             <span class="font-mono text-[10px] uppercase tracking-widest text-white/45">
               API Real ViaCEP
             </span>
           </div>
 
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-6">
+          <div class="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-6">
             <label class="block sm:col-span-3">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 CEP
               </span>
               <input
@@ -499,7 +499,7 @@ export default function CheckoutForm() {
                 value={cep}
                 onInput={(e) => handleCepInput((e.currentTarget as HTMLInputElement).value)}
                 placeholder="01310-100"
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 font-mono text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 font-mono text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
               />
             </label>
             <div class="sm:col-span-3 flex items-end pb-2">
@@ -509,7 +509,7 @@ export default function CheckoutForm() {
             </div>
 
             <label class="block sm:col-span-4">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 Rua / Avenida
               </span>
               <input
@@ -517,11 +517,11 @@ export default function CheckoutForm() {
                 required
                 value={street}
                 onInput={(e) => setStreet((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
               />
             </label>
             <label class="block sm:col-span-2">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 Número
               </span>
               <input
@@ -529,12 +529,12 @@ export default function CheckoutForm() {
                 required
                 value={number}
                 onInput={(e) => setNumber((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
               />
             </label>
 
             <label class="block sm:col-span-2">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 Bairro
               </span>
               <input
@@ -542,11 +542,11 @@ export default function CheckoutForm() {
                 required
                 value={neighborhood}
                 onInput={(e) => setNeighborhood((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
               />
             </label>
             <label class="block sm:col-span-3">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 Cidade
               </span>
               <input
@@ -554,11 +554,11 @@ export default function CheckoutForm() {
                 required
                 value={city}
                 onInput={(e) => setCity((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
               />
             </label>
             <label class="block sm:col-span-1">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 UF
               </span>
               <input
@@ -567,12 +567,12 @@ export default function CheckoutForm() {
                 maxLength={2}
                 value={stateUf}
                 onInput={(e) => setStateUf((e.currentTarget as HTMLInputElement).value.toUpperCase())}
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-3 py-3 text-center font-mono text-sm uppercase text-white outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3 py-2.5 sm:py-3 text-center font-mono text-sm uppercase text-white outline-none focus:border-[#ee0b1f]"
               />
             </label>
 
             <label class="block sm:col-span-6">
-              <span class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
                 Complemento (opcional)
               </span>
               <input
@@ -580,7 +580,7 @@ export default function CheckoutForm() {
                 value={complement}
                 onInput={(e) => setComplement((e.currentTarget as HTMLInputElement).value)}
                 placeholder="Apto, bloco, referência..."
-                class="w-full rounded-2xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
               />
             </label>
           </div>
@@ -599,7 +599,7 @@ export default function CheckoutForm() {
                       key={opt.code}
                       type="button"
                       onClick={() => setShippingMethod(opt.code as 'PAC' | 'SEDEX')}
-                      class={`flex items-center justify-between rounded-2xl border p-4 text-left transition cursor-pointer ${
+                      class={`flex items-center justify-between rounded-xl sm:rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer ${
                         active
                           ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
                           : 'border-white/12 bg-black/35 hover:border-white/25'
@@ -627,17 +627,17 @@ export default function CheckoutForm() {
         </div>
 
         {/* Step 3: Payment */}
-        <div class="hanzo-surface rounded-[24px] p-6 sm:p-7 space-y-4">
-          <div class="flex items-center gap-3 border-b border-white/10 pb-3">
-            <span class="hanzo-numeral text-2xl text-[#ee0b1f]">03</span>
-            <h2 class="text-lg font-medium text-white">Pagamento</h2>
+        <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-4 sm:p-7 space-y-3.5 sm:space-y-4">
+          <div class="flex items-center gap-2.5 sm:gap-3 border-b border-white/10 pb-2.5 sm:pb-3">
+            <span class="hanzo-numeral text-xl sm:text-2xl text-[#ee0b1f]">03</span>
+            <h2 class="text-base sm:text-lg font-medium text-white">Pagamento</h2>
           </div>
 
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setPaymentMethod('pix')}
-              class={`rounded-2xl border p-4 text-left transition cursor-pointer ${
+              class={`rounded-xl sm:rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer ${
                 paymentMethod === 'pix'
                   ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
                   : 'border-white/12 bg-black/35 hover:border-white/25'
@@ -657,7 +657,7 @@ export default function CheckoutForm() {
             <button
               type="button"
               onClick={() => setPaymentMethod('credit_card')}
-              class={`rounded-2xl border p-4 text-left transition cursor-pointer ${
+              class={`rounded-xl sm:rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer ${
                 paymentMethod === 'credit_card'
                   ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
                   : 'border-white/12 bg-black/35 hover:border-white/25'
@@ -677,34 +677,34 @@ export default function CheckoutForm() {
 
       {/* Right: Sticky Summary Card */}
       <aside class="lg:col-span-5 lg:sticky lg:top-28">
-        <div class="hanzo-surface rounded-[28px] p-6 sm:p-8 space-y-6">
-          <div class="flex items-center justify-between border-b border-white/10 pb-4">
-            <span class="hanzo-eyebrow text-xl text-white/75">Resumo do Pedido</span>
-            <span class="font-mono text-xs text-white/45">{items.length} SKU(s)</span>
+        <div class="hanzo-surface rounded-[20px] sm:rounded-[28px] p-5 sm:p-8 space-y-5 sm:space-y-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3 sm:pb-4">
+            <span class="hanzo-eyebrow text-base sm:text-xl text-white/75">Resumo do Pedido</span>
+            <span class="font-mono text-[11px] sm:text-xs text-white/45">{items.length} SKU(s)</span>
           </div>
 
           <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
             {items.map((item) => (
-              <div key={item.variant_id} class="flex items-center gap-3.5">
+              <div key={item.variant_id} class="flex items-center gap-3 sm:gap-3.5">
                 <img
                   src={item.image_url || FALLBACK_IMAGE}
                   alt={item.name}
-                  class="h-16 w-14 shrink-0 rounded-xl border border-white/10 object-cover"
+                  class="h-12 w-10 sm:h-16 sm:w-14 shrink-0 rounded-lg sm:rounded-xl border border-white/10 object-cover"
                 />
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-sm font-medium text-white">{item.name}</p>
-                  <p class="font-mono text-[11px] text-white/50">
+                  <p class="truncate text-xs sm:text-sm font-medium text-white">{item.name}</p>
+                  <p class="font-mono text-[10px] sm:text-[11px] text-white/50">
                     {item.color_name} · Tam. {item.size} · Qtd {item.quantity}
                   </p>
                 </div>
-                <span class="font-mono text-xs text-white/90">
+                <span class="shrink-0 font-mono text-[11px] sm:text-xs text-white/90">
                   {formatBRL(item.price * item.quantity)}
                 </span>
               </div>
             ))}
           </div>
 
-          <div class="space-y-2.5 border-y border-white/10 py-4 text-sm">
+          <div class="space-y-2 sm:space-y-2.5 border-y border-white/10 py-3.5 sm:py-4 text-xs sm:text-sm">
             <div class="flex justify-between text-white/65">
               <span>Subtotal</span>
               <span class="font-mono text-white">{formatBRL(subtotal)}</span>
@@ -729,7 +729,7 @@ export default function CheckoutForm() {
 
           <div class="flex items-baseline justify-between">
             <span class="font-mono text-xs uppercase tracking-widest text-white/50">Total</span>
-            <span class="hanzo-numeral text-4xl text-white">{formatBRL(grandTotal)}</span>
+            <span class="hanzo-numeral text-3xl sm:text-4xl text-white">{formatBRL(grandTotal)}</span>
           </div>
 
           {errorMsg && (
@@ -746,7 +746,7 @@ export default function CheckoutForm() {
                 ? 'Gerar QR Code Pix'
                 : 'Finalizar Pedido'}
             </span>
-            <span class="hanzo-btn-arrow">↗</span>
+            <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
           </button>
         </div>
       </aside>

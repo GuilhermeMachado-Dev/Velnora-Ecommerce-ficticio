@@ -48,12 +48,12 @@ export default function CartDrawer() {
         onClick={() => closeCart()}
       />
 
-      <aside class="hanzo-glass relative z-10 m-3 flex h-[calc(100vh-24px)] w-full max-w-[440px] flex-col rounded-[26px] overflow-hidden">
+      <aside class="hanzo-glass relative z-10 m-2 sm:m-3 flex h-[calc(100dvh-16px)] sm:h-[calc(100vh-24px)] w-full max-w-[430px] flex-col rounded-[22px] sm:rounded-[26px] overflow-hidden">
         {/* Header */}
-        <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <div class="flex items-center justify-between border-b border-white/10 px-4 py-4 sm:px-6 sm:py-5">
           <div>
-            <p class="hanzo-eyebrow text-base text-[#ff2438]">Sua Seleção</p>
-            <h2 class="hanzo-h2 text-2xl text-white">
+            <p class="hanzo-eyebrow text-sm sm:text-base text-[#ff2438]">Sua Seleção</p>
+            <h2 class="hanzo-h2 text-xl sm:text-2xl text-white">
               Sacola <span class="text-white/40">({count})</span>
             </h2>
           </div>
@@ -61,7 +61,7 @@ export default function CartDrawer() {
             type="button"
             onClick={() => closeCart()}
             aria-label="Fechar sacola"
-            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-[#ee0b1f] hover:text-white cursor-pointer"
+            class="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xs sm:text-sm text-white/80 transition hover:border-[#ee0b1f] hover:text-white cursor-pointer"
           >
             ✕
           </button>
@@ -99,22 +99,22 @@ export default function CartDrawer() {
         </div>
 
         {/* Items */}
-        <div class="flex-1 overflow-y-auto px-6 py-4 space-y-3.5">
+        <div class="flex-1 overflow-y-auto px-3.5 py-3.5 sm:px-6 sm:py-4 space-y-2.5 sm:space-y-3.5">
           {items.length === 0 ? (
-            <div class="flex h-full flex-col items-center justify-center text-center py-12">
+            <div class="flex h-full flex-col items-center justify-center text-center py-10">
               <img
                 src="/images/bacchi-scorpion.png"
                 alt="BACCHI"
-                class="h-14 w-14 object-contain opacity-45 mb-4"
+                class="h-10 w-10 sm:h-14 sm:w-14 object-contain opacity-45 mb-3.5"
               />
-              <p class="hanzo-h2 text-xl text-white">Sua sacola está vazia</p>
-              <p class="mt-1.5 max-w-[26ch] text-sm text-white/50">
+              <p class="hanzo-h2 text-lg sm:text-xl text-white">Sua sacola está vazia</p>
+              <p class="mt-1.5 max-w-[26ch] text-xs sm:text-sm text-white/50">
                 Explore o Drop 04 ou peça recomendações personalizadas ao Consultor IA.
               </p>
               <a
                 href="/#colecao"
                 onClick={() => closeCart()}
-                class="hanzo-btn-secondary mt-6 !text-sm !py-2.5 !px-5"
+                class="hanzo-btn-secondary mt-5 sm:mt-6 !text-xs sm:!text-sm !py-2 sm:!py-2.5 !px-4 sm:!px-5"
               >
                 Explorar Coleção
               </a>
@@ -123,12 +123,12 @@ export default function CartDrawer() {
             items.map((item) => (
               <div
                 key={item.variant_id}
-                class="flex gap-4 rounded-2xl border border-white/10 bg-[#121217]/90 p-3.5 transition hover:border-white/20"
+                class="flex gap-3 sm:gap-4 rounded-xl sm:rounded-2xl border border-white/10 bg-[#121217]/90 p-2.5 sm:p-3.5 transition hover:border-white/20"
               >
                 <a
                   href={`/produtos/${item.product_slug}`}
                   onClick={() => closeCart()}
-                  class="h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-black/50 border border-white/10"
+                  class="h-[72px] w-[60px] sm:h-24 sm:w-20 shrink-0 overflow-hidden rounded-lg sm:rounded-xl bg-black/50 border border-white/10"
                 >
                   <img
                     src={item.image_url || FALLBACK_IMAGE}
@@ -145,7 +145,7 @@ export default function CartDrawer() {
                       <a
                         href={`/produtos/${item.product_slug}`}
                         onClick={() => closeCart()}
-                        class="truncate text-sm font-medium text-white hover:text-[#ff2438] transition-colors"
+                        class="truncate text-xs sm:text-sm font-medium text-white hover:text-[#ff2438] transition-colors"
                       >
                         {item.name}
                       </a>
@@ -158,9 +158,9 @@ export default function CartDrawer() {
                         ✕
                       </button>
                     </div>
-                    <div class="mt-1 flex items-center gap-2 text-xs text-white/55">
+                    <div class="mt-1 flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-white/55">
                       <span
-                        class="inline-block h-2.5 w-2.5 rounded-full border border-white/30"
+                        class="inline-block h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full border border-white/30"
                         style={{ backgroundColor: item.color_hex }}
                       />
                       <span class="truncate">{item.color_name}</span>
@@ -169,7 +169,7 @@ export default function CartDrawer() {
                     </div>
                   </div>
 
-                  <div class="mt-3 flex items-center justify-between">
+                  <div class="mt-2 sm:mt-3 flex items-center justify-between">
                     <div class="inline-flex items-center rounded-full border border-white/15 bg-black/40">
                       <button
                         type="button"
@@ -191,7 +191,7 @@ export default function CartDrawer() {
                       </button>
                     </div>
                     <div class="text-right">
-                      <p class="hanzo-numeral text-lg text-white">
+                      <p class="hanzo-numeral text-base sm:text-lg text-white">
                         {formatBRL(item.price * item.quantity)}
                       </p>
                     </div>
@@ -204,15 +204,15 @@ export default function CartDrawer() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div class="border-t border-white/10 bg-black/50 px-6 py-5 space-y-4">
-            <div class="space-y-1.5 text-sm">
+          <div class="border-t border-white/10 bg-black/50 px-4 py-4 sm:px-6 sm:py-5 space-y-3.5 sm:space-y-4">
+            <div class="space-y-1.5 text-xs sm:text-sm">
               <div class="flex items-center justify-between text-white/65">
                 <span>Subtotal</span>
                 <span class="font-mono text-white">{formatBRL(subtotal)}</span>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-xs text-emerald-400">No Pix ({PIX_DISCOUNT_PERCENT}% OFF)</span>
-                <span class="hanzo-numeral text-2xl text-white">{formatBRL(subtotalPix)}</span>
+                <span class="hanzo-numeral text-xl sm:text-2xl text-white">{formatBRL(subtotalPix)}</span>
               </div>
             </div>
 
@@ -222,7 +222,7 @@ export default function CartDrawer() {
               class="hanzo-btn-primary w-full justify-between"
             >
               <span>Finalizar Pedido</span>
-              <span class="hanzo-btn-arrow">↗</span>
+              <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
             </a>
           </div>
         )}
