@@ -321,23 +321,24 @@ export default function AiSellerWidget() {
         </div>
       )}
 
-      {/* Floating Hanzo Status Pill Trigger */}
+      {/* Floating Hanzo Status Pill Trigger (compact on mobile, expanded on desktop) */}
       <button
         type="button"
         onClick={() => toggleChat()}
-        class="group relative flex items-center gap-3 rounded-full border border-[#ee0b1f]/50 bg-[#111116]/95 pl-2.5 pr-5 py-2 text-white shadow-[0_0_0_7px_rgba(238,11,31,0.16),0_18px_40px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff2438] hover:shadow-[0_0_0_9px_rgba(238,11,31,0.24),0_22px_48px_rgba(0,0,0,0.85)] cursor-pointer"
+        aria-label="Abrir Consultor IA BACCHI"
+        class="group relative flex items-center gap-2.5 rounded-full border border-[#ee0b1f]/65 bg-[#120a0d]/95 p-2 sm:pl-2.5 sm:pr-5 sm:py-2 text-white shadow-[0_10px_28px_rgba(0,0,0,0.72),0_0_20px_rgba(238,11,31,0.22)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff2438] cursor-pointer"
       >
-        <span class="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#1d070a] border border-[#ee0b1f]/40">
+        <span class="relative flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#1d070a] border border-[#ee0b1f]/50">
           <img
             src="/images/bacchi-scorpion.png"
             alt="BACCHI IA"
             class="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-110"
           />
-          <span class="hanzo-status-dot absolute -top-0.5 -right-0.5 border-2 border-[#111116]" />
+          <span class="hanzo-status-dot absolute -top-0.5 -right-0.5 border-2 border-[#120a0d]" />
         </span>
-        <div class="text-left leading-tight">
+        <div class="hidden sm:block text-left leading-tight">
           <span class="block text-xs font-semibold tracking-tight text-white">Consultor IA</span>
-          <span class="block font-mono text-[10px] text-white/50">
+          <span class="block font-mono text-[10px] text-white/55">
             {isOpen ? 'Minimizar' : 'Online · Medidas & Estoque'}
           </span>
         </div>

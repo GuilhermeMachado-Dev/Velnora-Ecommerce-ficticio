@@ -58,7 +58,7 @@ function DemoPixQrSvg({ payload }: { payload: string }) {
   return (
     <svg
       viewBox={`-2 -2 ${size + 4} ${size + 4}`}
-      class="h-48 w-48 rounded-2xl bg-white p-2 shadow-[0_0_0_6px_rgba(255,255,255,0.08)]"
+      class="h-48 w-48 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
       aria-label="QR Code Pix Demo"
     >
       <rect x="-2" y="-2" width={size + 4} height={size + 4} fill="#ffffff" />
@@ -601,7 +601,7 @@ export default function CheckoutForm() {
                       onClick={() => setShippingMethod(opt.code as 'PAC' | 'SEDEX')}
                       class={`flex items-center justify-between rounded-2xl border p-4 text-left transition cursor-pointer ${
                         active
-                          ? 'border-[#ee0b1f] bg-[#ee0b1f]/12 shadow-[0_0_0_4px_rgba(238,11,31,0.16)]'
+                          ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
                           : 'border-white/12 bg-black/35 hover:border-white/25'
                       }`}
                     >
@@ -639,7 +639,7 @@ export default function CheckoutForm() {
               onClick={() => setPaymentMethod('pix')}
               class={`rounded-2xl border p-4 text-left transition cursor-pointer ${
                 paymentMethod === 'pix'
-                  ? 'border-[#ee0b1f] bg-[#ee0b1f]/12 shadow-[0_0_0_4px_rgba(238,11,31,0.16)]'
+                  ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
                   : 'border-white/12 bg-black/35 hover:border-white/25'
               }`}
             >
@@ -659,7 +659,7 @@ export default function CheckoutForm() {
               onClick={() => setPaymentMethod('credit_card')}
               class={`rounded-2xl border p-4 text-left transition cursor-pointer ${
                 paymentMethod === 'credit_card'
-                  ? 'border-[#ee0b1f] bg-[#ee0b1f]/12 shadow-[0_0_0_4px_rgba(238,11,31,0.16)]'
+                  ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
                   : 'border-white/12 bg-black/35 hover:border-white/25'
               }`}
             >

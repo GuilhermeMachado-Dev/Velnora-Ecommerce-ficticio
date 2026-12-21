@@ -6,30 +6,30 @@
 
 /* ============================================================================
    BACCHI × HANZO DESIGN SYSTEM — Obsidian Black & Scorpion Crimson Tokens
-   Adapted from Hanzo DS (Inter Display + Instrument Serif Italic, 8px rings,
-   4% fixed film grain, diagonal light sweeps, tilted process cards, glass UI)
+   Crisp hairline borders, vivid obsidian-crimson atmosphere, Inter Display +
+   Instrument Serif Italic, and mobile-first luxury polish.
    ============================================================================ */
 :root {
-  --bg-field: #070709;
-  --bg-elevated: #111115;
-  --bg-elevated-2: #18181f;
-  --bg-dark-frame: #0d0d11;
-  --bg-glass: rgba(15, 15, 19, 0.8);
-  --bg-glass-strong: rgba(11, 11, 15, 0.9);
+  --bg-field: #060608;
+  --bg-elevated: #101015;
+  --bg-elevated-2: #17171f;
+  --bg-dark-frame: #0c0c11;
+  --bg-glass: rgba(14, 14, 19, 0.86);
+  --bg-glass-strong: rgba(10, 10, 14, 0.94);
 
   --accent-crimson: #ee0b1f;
   --accent-crimson-bright: #ff2438;
   --accent-crimson-deep: #7a0712;
-  --accent-crimson-glow: rgba(238, 11, 31, 0.24);
+  --accent-crimson-glow: rgba(238, 11, 31, 0.28);
   --status-live: #16c60c;
 
-  --text-primary: #f6f6f7;
-  --text-secondary: rgba(246, 246, 247, 0.54);
-  --text-muted: rgba(246, 246, 247, 0.34);
+  --text-primary: #f7f7f9;
+  --text-secondary: rgba(247, 247, 249, 0.58);
+  --text-muted: rgba(247, 247, 249, 0.38);
 
-  --ring-subtle: rgba(255, 255, 255, 0.055);
-  --ring-hover: rgba(238, 11, 31, 0.22);
-  --hairline: rgba(255, 255, 255, 0.09);
+  --ring-subtle: rgba(255, 255, 255, 0.08);
+  --ring-hover: rgba(238, 11, 31, 0.45);
+  --hairline: rgba(255, 255, 255, 0.1);
   --divider: rgba(255, 255, 255, 0.16);
 
   --font-display: "Inter Display", "Inter", system-ui, -apple-system, sans-serif;
@@ -65,8 +65,17 @@
   }
 }
 
+/* Hide scrollbars on mobile horizontal filter rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* ============================================================================
-   HANZO ATMOSPHERE LAYERS: Diagonal Gradient, Light Sweeps & 4% Film Grain
+   BACCHI ATMOSPHERE LAYERS: Rich Obsidian + Crimson Glows, Light Rays & Grain
    ============================================================================ */
 .hanzo-atmosphere {
   position: fixed;
@@ -80,41 +89,42 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(85% 65% at 88% 4%, rgba(238, 11, 31, 0.15) 0%, rgba(122, 7, 18, 0.05) 38%, transparent 72%),
-    radial-gradient(60% 50% at 10% 18%, rgba(255, 255, 255, 0.04) 0%, transparent 65%),
-    linear-gradient(180deg, #0b0b0f 0%, #070709 45%, #050507 100%);
+    radial-gradient(90% 55% at 85% 0%, rgba(238, 11, 31, 0.28) 0%, rgba(150, 8, 22, 0.11) 36%, transparent 70%),
+    radial-gradient(75% 50% at 8% 42%, rgba(190, 10, 28, 0.16) 0%, rgba(95, 6, 16, 0.05) 42%, transparent 72%),
+    radial-gradient(85% 50% at 80% 96%, rgba(238, 11, 31, 0.18) 0%, transparent 68%),
+    linear-gradient(180deg, #0d090b 0%, #07070a 48%, #090608 100%);
 }
 
 .hanzo-light-ray {
   position: absolute;
-  width: 68vmax;
-  height: 18vmax;
+  width: 78vmax;
+  height: 20vmax;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.035) 28%,
-    rgba(238, 11, 31, 0.09) 52%,
-    rgba(255, 255, 255, 0.025) 74%,
+    rgba(255, 255, 255, 0.04) 26%,
+    rgba(238, 11, 31, 0.16) 52%,
+    rgba(255, 255, 255, 0.03) 76%,
     transparent 100%
   );
-  filter: blur(48px);
+  filter: blur(42px);
   transform-origin: center;
-  opacity: 0.72;
+  opacity: 0.78;
   animation: hanzo-ray-drift 18s ease-in-out infinite alternate;
 }
 
 .hanzo-light-ray--a {
-  top: -8vmax;
-  right: -12vmax;
-  transform: rotate(-32deg);
+  top: -6vmax;
+  right: -14vmax;
+  transform: rotate(-30deg);
 }
 
 .hanzo-light-ray--b {
-  top: 28vh;
-  left: -18vmax;
-  width: 55vmax;
-  opacity: 0.42;
-  transform: rotate(-28deg);
+  top: 42vh;
+  left: -20vmax;
+  width: 65vmax;
+  opacity: 0.55;
+  transform: rotate(-26deg);
   animation-delay: -7s;
   animation-duration: 24s;
 }
@@ -124,17 +134,17 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.042;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 220px 220px;
 }
 
 @keyframes hanzo-ray-drift {
   0% {
-    transform: rotate(-32deg) translate3d(0, 0, 0) scale(1);
+    transform: rotate(-30deg) translate3d(0, 0, 0) scale(1);
   }
   100% {
-    transform: rotate(-27deg) translate3d(-4%, 6%, 0) scale(1.08);
+    transform: rotate(-25deg) translate3d(-4%, 6%, 0) scale(1.06);
   }
 }
 
@@ -144,21 +154,21 @@
 .hanzo-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.055em;
   line-height: 1.04;
 }
 
 .hanzo-h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   line-height: 1.12;
 }
 
 .hanzo-numeral {
   font-family: var(--font-display);
   font-weight: 300;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.045em;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
 }
@@ -174,10 +184,10 @@
 .hanzo-char {
   display: inline-block;
   opacity: 0;
-  filter: blur(10px);
-  transform: translateY(14px);
-  animation: hanzo-char-in 0.72s var(--ease-hanzo) forwards;
-  animation-delay: calc(var(--char-i, 0) * 32ms + 120ms);
+  filter: blur(8px);
+  transform: translateY(12px);
+  animation: hanzo-char-in 0.68s var(--ease-hanzo) forwards;
+  animation-delay: calc(var(--char-i, 0) * 28ms + 100ms);
   will-change: transform, opacity, filter;
 }
 
@@ -191,13 +201,13 @@
 
 /* Navbar appear slide-in */
 .hanzo-nav-enter {
-  animation: hanzo-nav-slide 0.85s var(--ease-hanzo) both;
+  animation: hanzo-nav-slide 0.75s var(--ease-hanzo) both;
 }
 
 @keyframes hanzo-nav-slide {
   from {
     opacity: 0;
-    transform: translateY(-32px);
+    transform: translateY(-24px);
   }
   to {
     opacity: 1;
@@ -207,7 +217,7 @@
 
 /* Word-by-word scroll reveal lead */
 .hanzo-reveal-word {
-  opacity: 0.18;
+  opacity: 0.22;
   transition: opacity 0.35s ease, color 0.35s ease;
 }
 
@@ -216,33 +226,43 @@
 }
 
 /* ============================================================================
-   HANZO SURFACES, 8PX RINGS, PILLS, BUTTONS & TILTED CARDS
+   CRISP LUXURY SURFACES, HAIRLINE BORDERS, PILLS & BUTTONS (ZERO MUDDY HALOS)
    ============================================================================ */
 .hanzo-surface {
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 0 0 8px var(--ring-subtle), 12px 18px 34px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, rgba(22, 22, 29, 0.92) 0%, rgba(14, 14, 19, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 32px rgba(0, 0, 0, 0.48);
 }
 
 .hanzo-glass {
   background-color: var(--bg-glass);
   -webkit-backdrop-filter: blur(20px) saturate(1.25);
   backdrop-filter: blur(20px) saturate(1.25);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.04), 0 24px 56px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.68);
 }
 
 .hanzo-pill {
   border-radius: 999px;
-  background-color: var(--bg-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.04), 0 10px 24px rgba(0, 0, 0, 0.45);
-  transition: transform 0.28s var(--ease-hanzo), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+  background-color: rgba(17, 17, 23, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 6px 18px rgba(0, 0, 0, 0.42);
+  transition: transform 0.25s var(--ease-hanzo), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .hanzo-pill:hover {
-  border-color: rgba(238, 11, 31, 0.45);
-  box-shadow: 0 0 0 6px rgba(238, 11, 31, 0.14), 0 14px 28px rgba(0, 0, 0, 0.55);
+  border-color: rgba(238, 11, 31, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 24px rgba(238, 11, 31, 0.18);
 }
 
 .hanzo-btn-primary {
@@ -252,21 +272,25 @@
   gap: 10px;
   padding: 13px 22px 13px 26px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent-crimson) 0%, #c70718 100%);
+  background: linear-gradient(135deg, var(--accent-crimson-bright) 0%, #c40617 100%);
   color: #ffffff;
   font-weight: 500;
   font-size: 15px;
   letter-spacing: -0.015em;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 0 7px rgba(238, 11, 31, 0.16), 0 14px 32px rgba(238, 11, 31, 0.28);
-  transition: transform 0.28s var(--ease-hanzo), box-shadow 0.28s ease, background 0.25s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 26px rgba(238, 11, 31, 0.34);
+  transition: transform 0.25s var(--ease-hanzo), box-shadow 0.25s ease, background 0.25s ease;
   cursor: pointer;
 }
 
 .hanzo-btn-primary:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, var(--accent-crimson-bright) 0%, var(--accent-crimson) 100%);
-  box-shadow: 0 0 0 9px rgba(238, 11, 31, 0.24), 0 18px 40px rgba(238, 11, 31, 0.36);
+  background: linear-gradient(135deg, #ff3447 0%, var(--accent-crimson) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 34px rgba(238, 11, 31, 0.45);
 }
 
 .hanzo-btn-primary:active {
@@ -274,7 +298,7 @@
 }
 
 .hanzo-btn-primary .hanzo-btn-arrow {
-  transition: transform 0.28s var(--ease-hanzo);
+  transition: transform 0.25s var(--ease-hanzo);
 }
 
 .hanzo-btn-primary:hover .hanzo-btn-arrow {
@@ -288,40 +312,42 @@
   gap: 10px;
   padding: 13px 22px 13px 24px;
   border-radius: 999px;
-  background-color: var(--bg-elevated-2);
+  background-color: rgba(23, 23, 31, 0.9);
   color: var(--text-primary);
   font-weight: 500;
   font-size: 15px;
   letter-spacing: -0.015em;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.045), 0 12px 26px rgba(0, 0, 0, 0.5);
-  transition: transform 0.28s var(--ease-hanzo), border-color 0.25s ease, box-shadow 0.28s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s var(--ease-hanzo), border-color 0.25s ease, box-shadow 0.25s ease;
   cursor: pointer;
 }
 
 .hanzo-btn-secondary:hover {
   transform: translateY(-2px);
-  border-color: rgba(238, 11, 31, 0.5);
-  box-shadow: 0 0 0 8px rgba(238, 11, 31, 0.14), 0 16px 32px rgba(0, 0, 0, 0.58);
+  border-color: rgba(238, 11, 31, 0.55);
+  box-shadow: 0 12px 28px rgba(238, 11, 31, 0.18);
 }
 
-/* Signature Hanzo Tilted Process Cards */
+/* Signature Hanzo Tilted Process Cards (Desktop tilt, crisp upright on mobile) */
 .hanzo-tilted-card {
-  transition: transform 0.5s var(--ease-hanzo), border-color 0.35s ease, box-shadow 0.45s ease;
+  transition: transform 0.45s var(--ease-hanzo), border-color 0.3s ease, box-shadow 0.35s ease;
   will-change: transform;
 }
 
 .hanzo-tilted-1 {
-  transform: rotate(-4deg);
+  transform: rotate(-3.5deg);
 }
 .hanzo-tilted-2 {
-  transform: rotate(2.6deg);
+  transform: rotate(2.2deg);
 }
 .hanzo-tilted-3 {
-  transform: rotate(-2.8deg);
+  transform: rotate(-2.4deg);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .hanzo-tilted-1,
   .hanzo-tilted-2,
   .hanzo-tilted-3 {
@@ -330,9 +356,11 @@
 }
 
 .hanzo-tilted-card:hover {
-  transform: rotate(0deg) translateY(-10px);
-  border-color: rgba(238, 11, 31, 0.45);
-  box-shadow: 0 0 0 9px rgba(238, 11, 31, 0.16), 0 28px 56px rgba(0, 0, 0, 0.72);
+  transform: rotate(0deg) translateY(-6px);
+  border-color: rgba(238, 11, 31, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px rgba(238, 11, 31, 0.16);
 }
 
 /* ============================================================================
@@ -340,7 +368,7 @@
    ============================================================================ */
 .hanzo-marquee-track {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   width: max-content;
   animation: hanzo-marquee 38s linear infinite;
 }
@@ -401,7 +429,7 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070709;
+  background: #060608;
 }
 ::-webkit-scrollbar-thumb {
   background: #23232c;

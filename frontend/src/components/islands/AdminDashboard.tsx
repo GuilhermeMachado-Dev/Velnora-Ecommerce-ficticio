@@ -162,7 +162,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
           onClick={() => setTab('orders')}
           class={`rounded-full px-5 py-2.5 text-sm font-medium transition cursor-pointer ${
             tab === 'orders'
-              ? 'bg-[#ee0b1f] text-white shadow-[0_0_0_5px_rgba(238,11,31,0.2)]'
+              ? 'bg-[#ee0b1f] text-white border border-[#ff4757] shadow-[0_8px_20px_rgba(238,11,31,0.3)]'
               : 'border border-white/12 bg-[#111116] text-white/70 hover:text-white'
           }`}
         >
@@ -173,7 +173,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
           onClick={() => setTab('inventory')}
           class={`rounded-full px-5 py-2.5 text-sm font-medium transition cursor-pointer ${
             tab === 'inventory'
-              ? 'bg-[#ee0b1f] text-white shadow-[0_0_0_5px_rgba(238,11,31,0.2)]'
+              ? 'bg-[#ee0b1f] text-white border border-[#ff4757] shadow-[0_8px_20px_rgba(238,11,31,0.3)]'
               : 'border border-white/12 bg-[#111116] text-white/70 hover:text-white'
           }`}
         >

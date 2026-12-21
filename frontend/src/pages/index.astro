@@ -67,20 +67,20 @@ const splitChars = (word: string, startIdx: number) =>
   <!-- ========================================================================
        HERO SECTION — Hanzo Status Tab + Split-Letter Display + Inline Media Pills + Marquee Dark Frame
        ======================================================================== -->
-  <section class="relative px-4 pt-6 pb-20 sm:px-8 lg:px-14">
+  <section class="relative px-4 pt-3 pb-14 sm:pt-6 sm:pb-20 sm:px-8 lg:px-14">
     <div class="mx-auto max-w-[1380px]">
       <!-- Top Status Pill + Brand Badge -->
       <div class="flex flex-col items-center text-center">
-        <div class="hanzo-pill inline-flex items-center gap-3 px-4 py-2 mb-8">
+        <div class="hanzo-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 mb-6 sm:mb-8">
           <span class="hanzo-status-dot"></span>
-          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-white/85">
             Drop 04 Ao Vivo · Estoque Real &amp; Consultor IA
           </span>
         </div>
 
         <!-- Giant Hanzo Display H1 with Split-Letter Blur + Inline Media Pills -->
-        <h1 class="hanzo-display max-w-[1180px] text-[46px] sm:text-[74px] lg:text-[106px] text-white">
-          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.22em] gap-y-2">
+        <h1 class="hanzo-display max-w-[1180px] text-[38px] sm:text-[74px] lg:text-[106px] text-white">
+          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.2em] gap-y-1.5 sm:gap-y-2">
             <span>
               {splitChars('Obsidian', 0).map(({ ch, i }) => (
                 <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
@@ -91,7 +91,7 @@ const splitChars = (word: string, startIdx: number) =>
             <a
               href="/#colecao"
               aria-label="Ver Jaquetas"
-              class="group relative inline-flex h-[0.76em] w-[1.55em] overflow-hidden rounded-full border-2 border-white/15 align-middle shadow-[0_0_0_6px_rgba(238,11,31,0.18)] transition-transform duration-500 hover:scale-105 hover:border-[#ee0b1f]"
+              class="group relative inline-flex h-[0.74em] w-[1.45em] overflow-hidden rounded-full border border-[#ee0b1f]/60 align-middle shadow-[0_6px_18px_rgba(238,11,31,0.28)] transition-transform duration-500 hover:scale-105 hover:border-[#ee0b1f]"
             >
               <img
                 src={heroPillA}
@@ -100,7 +100,7 @@ const splitChars = (word: string, startIdx: number) =>
               />
             </a>
 
-            <span class="text-white/45">
+            <span class="text-white/50">
               {splitChars('Luxury', 9).map(({ ch, i }) => (
                 <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
               ))}
@@ -109,19 +109,19 @@ const splitChars = (word: string, startIdx: number) =>
 
           <br />
 
-          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.22em] gap-y-2 mt-1">
-            <span class="text-white/45">
+          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.2em] gap-y-1.5 sm:gap-y-2 mt-1">
+            <span class="text-white/50">
               {splitChars('Street', 15).map(({ ch, i }) => (
                 <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
               ))}
             </span>
 
             <!-- Hanzo Inline Rounded Media Pill #2 with Scorpion Red Accent -->
-            <span class="inline-flex h-[0.76em] w-[1.45em] items-center justify-center overflow-hidden rounded-full border-2 border-[#ee0b1f]/60 bg-[#140709] align-middle shadow-[0_0_0_6px_rgba(255,255,255,0.05)]">
+            <span class="inline-flex h-[0.74em] w-[1.35em] items-center justify-center overflow-hidden rounded-full border border-[#ee0b1f]/70 bg-[#140709] align-middle shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
               <img
                 src={heroPillB}
                 alt="Calçados BACCHI"
-                class="h-full w-full object-cover opacity-85"
+                class="h-full w-full object-cover opacity-90"
               />
             </span>
 
@@ -134,13 +134,13 @@ const splitChars = (word: string, startIdx: number) =>
           </span>
         </h1>
 
-        <p class="mt-7 max-w-[56ch] text-base sm:text-lg leading-relaxed text-white/60">
+        <p class="mt-5 sm:mt-7 max-w-[54ch] text-[15px] sm:text-lg leading-relaxed text-white/65">
           Peças autorais em preto absoluto e detalhes vermelho-escorpião. Escolha sua variante em tempo real ou deixe o
           <strong class="text-white font-medium">Consultor Bacchi IA</strong> indicar seu caimento ideal.
         </p>
 
         <!-- Primary CTAs + Hanzo Avatar Stack -->
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <div class="mt-7 sm:mt-9 flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
           <a href="#colecao" class="hanzo-btn-primary">
             <span>Explorar Coleção</span>
             <span class="hanzo-btn-arrow">↗</span>
@@ -185,24 +185,24 @@ const splitChars = (word: string, startIdx: number) =>
 
       <!-- Hanzo Dark Media Frame with Infinite Lookbook Marquee/Ticker -->
       {marqueeItems.length > 0 && (
-        <div class="hanzo-marquee-wrap mt-14 overflow-hidden rounded-[28px] border border-white/10 bg-[#0c0c10] p-4 sm:p-5 shadow-[0_0_0_8px_rgba(255,255,255,0.045),0_30px_70px_rgba(0,0,0,0.75)]">
-          <div class="mb-3.5 flex items-center justify-between px-2">
-            <div class="flex items-center gap-2.5">
+        <div class="hanzo-marquee-wrap hanzo-surface mt-10 sm:mt-14 overflow-hidden rounded-[22px] sm:rounded-[26px] p-3 sm:p-5">
+          <div class="mb-3 flex items-center justify-between px-1.5 sm:px-2">
+            <div class="flex items-center gap-2">
               <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="h-5 w-5 object-contain" />
-              <span class="hanzo-eyebrow text-lg text-white/75">Lookbook em Movimento</span>
+              <span class="hanzo-eyebrow text-base sm:text-lg text-white/80">Lookbook em Movimento</span>
             </div>
-            <span class="font-mono text-[10px] uppercase tracking-widest text-white/40">
+            <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-white/40">
               Passe o mouse para pausar · Clique para abrir
             </span>
           </div>
 
-          <div class="overflow-hidden rounded-[20px]">
+          <div class="overflow-hidden rounded-[16px] sm:rounded-[18px]">
             <div class="hanzo-marquee-track">
               {[...marqueeItems, ...marqueeItems].map((item) => (
                 <a
                   href={`/produtos/${item.slug}`}
                   data-hanzo-cursor="EXPLORAR ↗"
-                  class="group relative block h-[270px] w-[240px] sm:h-[320px] sm:w-[290px] shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-[#111116]"
+                  class="group relative block h-[220px] w-[195px] sm:h-[310px] sm:w-[280px] shrink-0 overflow-hidden rounded-[16px] sm:rounded-[18px] border border-white/10 bg-[#111116]"
                 >
                   <img
                     src={item.primary_image || FALLBACK_IMAGE}
@@ -234,7 +234,7 @@ const splitChars = (word: string, startIdx: number) =>
   <!-- ========================================================================
        01 · MANIFESTO — Hanzo Word-by-Word Scroll Reveal Lead + Drawn Crimson Scribble
        ======================================================================== -->
-  <section id="manifesto" class="relative px-4 py-20 sm:px-8 lg:px-14">
+  <section id="manifesto" class="relative px-4 py-12 sm:py-20 sm:px-8 lg:px-14">
     <div class="relative mx-auto max-w-[1040px] text-center">
       <p class="hanzo-eyebrow text-2xl text-[#ff2438] mb-5">01 — Manifesto</p>
 
@@ -271,7 +271,7 @@ const splitChars = (word: string, startIdx: number) =>
   <!-- ========================================================================
        02 · VITRINE INTERATIVA — Hanzo Service Chips + Case Study Product Cards
        ======================================================================== -->
-  <section id="colecao" class="relative px-4 py-16 sm:px-8 lg:px-14">
+  <section id="colecao" class="relative px-4 py-12 sm:py-16 sm:px-8 lg:px-14">
     <div class="mx-auto max-w-[1380px]">
       <div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -301,7 +301,7 @@ const splitChars = (word: string, startIdx: number) =>
   <!-- ========================================================================
        03 · EXPERIÊNCIA & PROCESSO — Hanzo Iconic Tilted Step Cards + Light-300 Numerals
        ======================================================================== -->
-  <section id="diferenciais" class="relative px-4 py-24 sm:px-8 lg:px-14">
+  <section id="diferenciais" class="relative px-4 py-14 sm:py-24 sm:px-8 lg:px-14">
     <div class="mx-auto max-w-[1380px]">
       <div class="mb-14 flex flex-col items-center text-center">
         <p class="hanzo-eyebrow text-2xl text-[#ff2438]">03 — Experiência BACCHI</p>
@@ -374,7 +374,7 @@ const splitChars = (word: string, startIdx: number) =>
   <!-- ========================================================================
        04 · ENGENHARIA & PROVA SOCIAL — Hanzo Hairline List + Editorial Testimonial Card
        ======================================================================== -->
-  <section class="relative px-4 py-20 sm:px-8 lg:px-14">
+  <section class="relative px-4 py-12 sm:py-20 sm:px-8 lg:px-14">
     <div class="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
       <!-- Hanzo Hairline Specs List -->
       <div class="lg:col-span-7">
@@ -432,7 +432,7 @@ const splitChars = (word: string, startIdx: number) =>
   <!-- ========================================================================
        05 · FAQ DISCLOSURE ACCORDION + FROSTED GLASS AI CONTACT CARD
        ======================================================================== -->
-  <section id="faq" class="relative px-4 py-20 sm:px-8 lg:px-14">
+  <section id="faq" class="relative px-4 py-12 sm:py-20 sm:px-8 lg:px-14">
     <div class="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
       <!-- Left: Frosted Glass Contact Card (Hanzo Signature) -->
       <div class="lg:col-span-5 space-y-6">

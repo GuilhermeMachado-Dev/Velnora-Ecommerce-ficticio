@@ -54,9 +54,9 @@ export default function CatalogExplorer({ initialProducts }: Props) {
 
   return (
     <div class="space-y-8">
-      {/* Hanzo Service Chips Row (Category Pills with Circular Icon Chips) */}
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-2.5">
+      {/* Hanzo Service Chips Row (Horizontal swipe rail on mobile, wrap on desktop) */}
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="no-scrollbar -mx-4 flex flex-nowrap items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {CATEGORIES.map((cat) => {
             const active = category === cat.key;
             return (
@@ -64,15 +64,15 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                 key={cat.key}
                 type="button"
                 onClick={() => setCategory(cat.key)}
-                class={`flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-5 text-sm font-medium transition-all duration-300 cursor-pointer ${
+                class={`shrink-0 flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                   active
-                    ? 'bg-[#ee0b1f] text-white shadow-[0_0_0_6px_rgba(238,11,31,0.2),0_12px_28px_rgba(238,11,31,0.3)]'
-                    : 'bg-[#121217] text-white/75 border border-white/10 shadow-[0_0_0_5px_rgba(255,255,255,0.035)] hover:border-[#ee0b1f]/50 hover:text-white'
+                    ? 'bg-[#ee0b1f] text-white border border-[#ff4757] shadow-[0_8px_22px_rgba(238,11,31,0.34)]'
+                    : 'bg-[#121218] text-white/75 border border-white/12 hover:border-[#ee0b1f]/55 hover:text-white'
                 }`}
               >
                 <span
-                  class={`flex h-8 w-8 items-center justify-center rounded-full text-xs ${
-                    active ? 'bg-black/30 text-white' : 'bg-[#1d1d24] text-[#ff2438]'
+                  class={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full text-xs ${
+                    active ? 'bg-black/30 text-white' : 'bg-[#1d1d26] text-[#ff2438]'
                   }`}
                 >
                   {cat.icon}
@@ -84,15 +84,15 @@ export default function CatalogExplorer({ initialProducts }: Props) {
         </div>
 
         {/* Search + Sort Controls */}
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="flex items-center gap-2 rounded-full border border-white/12 bg-[#111116] px-4 py-2 focus-within:border-[#ee0b1f]/60 transition">
+        <div class="flex w-full sm:w-auto items-center gap-2.5">
+          <div class="flex flex-1 sm:flex-none items-center gap-2 rounded-full border border-white/12 bg-[#111116] px-4 py-2.5 focus-within:border-[#ee0b1f]/65 transition">
             <span class="text-xs text-white/40">⌕</span>
             <input
               type="text"
               value={search}
               onInput={(e) => setSearch((e.currentTarget as HTMLInputElement).value)}
               placeholder="Buscar peça ou material..."
-              class="w-44 bg-transparent text-xs text-white placeholder-white/40 outline-none"
+              class="w-full sm:w-44 bg-transparent text-xs text-white placeholder-white/40 outline-none"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
             value={sort}
             onChange={(e) => setSort((e.currentTarget as HTMLSelectElement).value)}
             aria-label="Ordenar produtos"
-            class="rounded-full border border-white/12 bg-[#111116] px-4 py-2 text-xs text-white/85 outline-none focus:border-[#ee0b1f]/60 cursor-pointer"
+            class="rounded-full border border-white/12 bg-[#111116] px-3.5 py-2.5 text-xs text-white/85 outline-none focus:border-[#ee0b1f]/65 cursor-pointer"
           >
             <option value="featured">Destaques</option>
             <option value="price_asc">Menor preço</option>
@@ -110,20 +110,20 @@ export default function CatalogExplorer({ initialProducts }: Props) {
       </div>
 
       {/* Secondary Filter Strip: Sizes & Price Cap */}
-      <div class="flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="mr-2 font-mono text-[11px] uppercase tracking-widest text-white/40">
-            Tamanho:
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-y border-white/10 py-3.5">
+        <div class="no-scrollbar -mx-4 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+          <span class="mr-1 shrink-0 font-mono text-[10.5px] uppercase tracking-widest text-white/45">
+            Tam:
           </span>
           {QUICK_SIZES.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setSize(s)}
-              class={`rounded-full px-3 py-1 font-mono text-xs transition cursor-pointer ${
+              class={`shrink-0 rounded-full px-3 py-1 font-mono text-xs transition cursor-pointer ${
                 size === s
                   ? 'bg-white text-black font-semibold'
-                  : 'bg-white/[0.05] text-white/65 hover:bg-white/12 hover:text-white'
+                  : 'bg-white/[0.06] text-white/70 hover:bg-white/14 hover:text-white'
               }`}
             >
               {s}
@@ -169,7 +169,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
           </button>
         </div>
       ) : (
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product) => {
             const hasSoldOutVariant = product.variants.some((v) => v.stock_quantity === 0);
             const pixVal = pixPrice(product.min_price, 5);
@@ -178,7 +178,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                 key={product.id}
                 href={`/produtos/${product.slug}`}
                 data-hanzo-cursor="VER PEÇA ↗"
-                class="group hanzo-surface flex flex-col overflow-hidden rounded-[24px] p-3.5 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#ee0b1f]/45 hover:shadow-[0_0_0_9px_rgba(238,11,31,0.14),0_26px_54px_rgba(0,0,0,0.72)]"
+                class="group hanzo-surface flex flex-col overflow-hidden rounded-[20px] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#ee0b1f]/60 hover:shadow-[0_18px_40px_rgba(238,11,31,0.16)]"
               >
                 {/* Media Frame 4:3 (Hanzo Case Study Ratio) */}
                 <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-[#09090c]">

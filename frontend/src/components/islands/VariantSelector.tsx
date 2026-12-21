@@ -181,7 +181,7 @@ export default function VariantSelector({ product }: Props) {
                 onClick={() => setActiveImageIdx(idx)}
                 class={`h-24 w-24 overflow-hidden rounded-2xl border-2 transition cursor-pointer ${
                   activeImageIdx === idx
-                    ? 'border-[#ee0b1f] shadow-[0_0_0_4px_rgba(238,11,31,0.2)]'
+                    ? 'border-[#ee0b1f] shadow-[0_0_16px_rgba(238,11,31,0.3)]'
                     : 'border-white/10 opacity-60 hover:opacity-100'
                 }`}
               >
@@ -238,7 +238,7 @@ export default function VariantSelector({ product }: Props) {
                     onClick={() => handleSelectColor(c.name)}
                     class={`flex items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
                       isSelected
-                        ? 'border-[#ee0b1f] bg-[#ee0b1f]/12 text-white shadow-[0_0_0_4px_rgba(238,11,31,0.18)]'
+                        ? 'border-[#ee0b1f] bg-[#ee0b1f]/15 text-white'
                         : 'border-white/12 bg-white/[0.03] text-white/70 hover:border-white/30'
                     }`}
                   >
@@ -282,7 +282,7 @@ export default function VariantSelector({ product }: Props) {
                       isOut
                         ? 'border-white/5 bg-white/[0.02] text-white/25 line-through cursor-not-allowed'
                         : isSelected
-                        ? 'border-[#ee0b1f] bg-[#ee0b1f] text-white font-semibold shadow-[0_0_0_5px_rgba(238,11,31,0.2)] cursor-pointer'
+                        ? 'border-[#ee0b1f] bg-[#ee0b1f] text-white font-semibold shadow-[0_6px_18px_rgba(238,11,31,0.35)] cursor-pointer'
                         : 'border-white/12 bg-white/[0.04] text-white/85 hover:border-[#ee0b1f]/60 cursor-pointer'
                     }`}
                   >
