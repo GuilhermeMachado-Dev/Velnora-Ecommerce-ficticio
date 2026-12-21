@@ -215,7 +215,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
           </button>
         </div>
       ) : (
-        <div class="grid grid-cols-1 gap-4 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-7 lg:grid-cols-3">
           {filtered.map((product) => {
             const hasSoldOutVariant = product.variants.some((v) => v.stock_quantity === 0);
             const pixVal = pixPrice(product.min_price, 5);
@@ -224,10 +224,10 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                 key={product.id}
                 href={`/produtos/${product.slug}`}
                 data-hanzo-cursor="VER PEÇA ↗"
-                class="group hanzo-surface flex flex-col overflow-hidden rounded-[18px] sm:rounded-[20px] p-2.5 sm:p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#ee0b1f]/60 hover:shadow-[0_18px_40px_rgba(238,11,31,0.16)]"
+                class="group hanzo-surface flex flex-col overflow-hidden rounded-[14px] sm:rounded-[20px] p-1.5 sm:p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#ee0b1f]/60 hover:shadow-[0_18px_40px_rgba(238,11,31,0.16)]"
               >
                 {/* Media Frame 4:3 */}
-                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] sm:rounded-[16px] bg-[#09090c]">
+                <div class="relative aspect-[4/5] sm:aspect-[4/3] w-full overflow-hidden rounded-[10px] sm:rounded-[16px] bg-[#09090c]">
                   <img
                     src={product.primary_image || FALLBACK_IMAGE}
                     alt={product.name}
@@ -248,12 +248,12 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                   )}
 
                   {/* Top floating pills */}
-                  <div class="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
-                    <span class="rounded-full bg-black/75 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/90 backdrop-blur-md border border-white/10">
+                  <div class="absolute left-1.5 top-1.5 sm:left-2.5 sm:top-2.5 flex flex-wrap gap-1 sm:gap-1.5">
+                    <span class="rounded-full bg-black/75 px-2 py-0.5 sm:px-3 sm:py-1 font-mono text-[8px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest text-white/90 backdrop-blur-md border border-white/10">
                       {CATEGORY_LABELS[product.category] || product.category}
                     </span>
                     {product.featured && (
-                      <span class="rounded-full bg-[#ee0b1f]/90 px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white shadow-[0_4px_14px_rgba(238,11,31,0.4)]">
+                      <span class="hidden sm:inline rounded-full bg-[#ee0b1f]/90 px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white shadow-[0_4px_14px_rgba(238,11,31,0.4)]">
                         Drop 04
                       </span>
                     )}
@@ -268,49 +268,49 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                 </div>
 
                 {/* Info */}
-                <div class="flex flex-1 flex-col justify-between px-1.5 sm:px-2 pt-3 sm:pt-4 pb-1">
+                <div class="flex flex-1 flex-col justify-between px-1 sm:px-2 pt-2 sm:pt-4 pb-0.5 sm:pb-1">
                   <div>
                     <div class="flex items-center justify-between gap-2">
                       {/* Color swatches */}
-                      <div class="flex items-center gap-1.5">
+                      <div class="flex items-center gap-1 sm:gap-1.5">
                         {product.available_colors.map((c) => (
                           <span
                             key={c.name}
                             title={c.name}
-                            class="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 rounded-full border border-white/35 shadow-inner"
+                            class="h-2 w-2 sm:h-3.5 sm:w-3.5 rounded-full border border-white/35 shadow-inner"
                             style={{ backgroundColor: c.hex }}
                           />
                         ))}
-                        <span class="ml-0.5 font-mono text-[10px] text-white/45">
+                        <span class="hidden sm:inline ml-0.5 font-mono text-[10px] text-white/45">
                           {product.available_colors.length}{' '}
                           {product.available_colors.length === 1 ? 'cor' : 'cores'}
                         </span>
                       </div>
 
-                      <span class="font-mono text-[10px] text-white/45">
+                      <span class="font-mono text-[8.5px] sm:text-[10px] text-white/45">
                         {hasSoldOutVariant ? 'Últimos tam.' : `${product.total_stock} un.`}
                       </span>
                     </div>
 
-                    <h3 class="mt-2 text-[17px] sm:text-[19px] font-medium tracking-tight text-white transition-colors group-hover:text-[#ff2438]">
+                    <h3 class="mt-1.5 sm:mt-2 line-clamp-2 text-[13px] leading-snug sm:text-[19px] sm:leading-normal font-medium tracking-tight text-white transition-colors group-hover:text-[#ff2438]">
                       {product.name}
                     </h3>
-                    <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-white/50">
+                    <p class="hidden sm:block mt-1 line-clamp-2 text-xs leading-relaxed text-white/50">
                       {product.material}
                     </p>
                   </div>
 
-                  <div class="mt-3.5 flex items-end justify-between border-t border-white/10 pt-3">
+                  <div class="mt-2 sm:mt-3.5 flex items-end justify-between border-t border-white/10 pt-2 sm:pt-3">
                     <div>
-                      <p class="hanzo-numeral text-[24px] sm:text-[28px] leading-none text-white">
+                      <p class="hanzo-numeral text-[17px] sm:text-[28px] leading-none text-white">
                         {formatBRL(product.min_price)}
                       </p>
-                      <p class="mt-1 font-mono text-[10px] sm:text-[10.5px] text-emerald-400">
+                      <p class="mt-1 font-mono text-[8.5px] sm:text-[10.5px] text-emerald-400">
                         {formatBRL(pixVal)} no Pix (-5%)
                       </p>
                     </div>
 
-                    <div class="flex flex-wrap justify-end gap-1 max-w-[120px]">
+                    <div class="hidden sm:flex flex-wrap justify-end gap-1 max-w-[120px]">
                       {product.available_sizes.slice(0, 4).map((sz) => (
                         <span
                           key={sz}

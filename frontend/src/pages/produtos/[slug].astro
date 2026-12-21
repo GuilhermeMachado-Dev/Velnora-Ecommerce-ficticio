@@ -9,6 +9,7 @@ import {
   type ProductDetail,
   type ProductListItem,
 } from '../../lib/api';
+import { getCraftRows } from '../../lib/productCraft';
 
 const { slug } = Astro.params;
 
@@ -34,6 +35,8 @@ if (slug) {
 if (!product) {
   Astro.response.status = 404;
 }
+
+const craftRows = product ? getCraftRows(product.slug, product.category) : [];
 ---
 
 <BaseLayout
@@ -73,9 +76,35 @@ if (!product) {
         <>
           <VariantSelector client:load product={product} />
 
+          {/* Padrão Técnico — como a peça é feita e quais materiais usa */}
+          {craftRows.length > 0 && (
+            <div class="mt-10 sm:mt-16">
+              <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438]">Padrão Técnico</p>
+              <h2 class="hanzo-h2 mt-1 mb-5 sm:mb-8 text-[26px] sm:text-5xl text-white">
+                Detalhes construídos <span class="text-white/45">para durar</span>
+              </h2>
+
+              <div class="divide-y divide-white/10 border-y border-white/15">
+                {craftRows.map((row, idx) => (
+                  <div class="grid grid-cols-1 gap-1.5 py-4 sm:py-5 sm:grid-cols-12 sm:items-center">
+                    <div class="sm:col-span-5 text-sm sm:text-base font-medium text-white">
+                      {String(idx + 1).padStart(2, '0')} · {row.label}
+                    </div>
+                    <div class="sm:col-span-5 text-xs sm:text-sm text-white/55">{row.detail}</div>
+                    <div class="sm:col-span-2 sm:text-right pt-1 sm:pt-0">
+                      <span class="inline-block rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/70">
+                        {row.tag}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Related Products Strip */}
           {related.length > 0 && (
-            <div class="mt-14 sm:mt-24">
+            <div class="mt-12 sm:mt-20">
               <div class="mb-5 sm:mb-8 flex items-end justify-between gap-3">
                 <div>
                   <p class="hanzo-eyebrow text-base sm:text-xl text-[#ff2438]">Complete o Visual</p>

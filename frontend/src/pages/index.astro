@@ -24,20 +24,11 @@ try {
 
 const featuredProducts = products.filter((p) => p.featured);
 const marqueeItems = (featuredProducts.length >= 4 ? featuredProducts : products).slice(0, 6);
-const heroPillA = products[0]?.primary_image || FALLBACK_IMAGE;
-const heroPillB = products[6]?.primary_image || products[1]?.primary_image || FALLBACK_IMAGE;
 
 const manifestoWords =
   'Criamos silhuetas em preto absoluto e detalhes carmesim para quem exige arquitetura têxtil, caimento preciso e atendimento inteligente em tempo real — sem fricção, do primeiro olhar à entrega.'.split(
     ' '
   );
-
-const specsRows = [
-  { label: '01 · Algodão Pima & 520gsm', detail: 'Fios longos pré-encolhidos com toque frio e estrutura de longa duração.', tag: 'Têxtil' },
-  { label: '02 · Couro Full-Grain Matte', detail: 'Curtimento vegetal selecionado e ferragens gunmetal escovadas.', tag: 'Ateliê' },
-  { label: '03 · Estoque Atômico por SKU', detail: 'Tamanhos e cores sincronizados em tempo real diretamente no banco SQL.', tag: 'Real-Time' },
-  { label: '04 · Vendedor Consultivo IA', detail: 'Cruza altura, peso e tabela de medidas oficial para zero erro de caimento.', tag: 'Gemini Flash' },
-];
 
 const faqs = [
   {
@@ -58,9 +49,6 @@ const faqs = [
   },
 ];
 
-// Helper to split word into animated Hanzo blur characters
-const splitChars = (word: string, startIdx: number) =>
-  word.split('').map((ch, idx) => ({ ch, i: startIdx + idx }));
 ---
 
 <BaseLayout title="BACCHI — Dark Luxury & Streetwear | Drop 04">
@@ -71,76 +59,57 @@ const splitChars = (word: string, startIdx: number) =>
     <div class="mx-auto max-w-[1380px]">
       <!-- Top Status Pill + Brand Badge -->
       <div class="flex flex-col items-center text-center">
-        <div class="hanzo-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 mb-6 sm:mb-8">
-          <span class="hanzo-status-dot"></span>
-          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-white/85">
-            Drop 04 Ao Vivo · Estoque Real &amp; Consultor IA
-          </span>
+        <h1 class="sr-only">BACCHI — Obsidian Luxury Street Craft · Drop 04</h1>
+
+        <!-- Offer Card (hero) -->
+        <div class="w-full max-w-[1100px] rounded-[20px] sm:rounded-[28px] border border-white/10 bg-[#0c0c10]/85 p-4 sm:p-8 lg:p-10 text-left shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-md">
+          <div class="grid grid-cols-1 gap-3.5 sm:gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+            <div>
+              <span class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#ee0b1f] px-3 py-1 sm:px-4 sm:py-1.5 font-display text-[11px] sm:text-sm font-bold uppercase tracking-wide text-white shadow-[0_6px_18px_rgba(238,11,31,0.4)]">
+                <svg class="h-3 w-3 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2c.6 3.2-1.6 5-3 6.8C7.6 10.6 6 12.4 6 15a6 6 0 0012 0c0-2.4-1.2-4.2-2.4-5.4-.2 1.6-1 2.8-2.2 3.4.4-2.8-.2-6.6-1.4-11z" />
+                </svg>
+                Oferta Drop 04
+              </span>
+
+              <p class="mt-3 sm:mt-5 font-mono text-[11px] sm:text-sm uppercase tracking-[0.22em] text-white/70">
+                Pagamento via Pix
+              </p>
+              <p class="hanzo-display mt-0.5 sm:mt-1 text-[52px] sm:text-[96px] lg:text-[112px] leading-[0.95] text-white">
+                5% OFF
+              </p>
+              <p class="mt-1.5 sm:mt-3 text-[13px] sm:text-lg text-white/70">
+                Em toda a coleção Obsidian &amp; Crimson pagando no Pix.
+              </p>
+
+              <div class="mt-3.5 sm:mt-6 inline-flex w-full sm:w-auto items-center gap-2.5 sm:gap-3 rounded-full bg-[#f3efe9] px-3.5 py-2.5 sm:px-5 sm:py-3 text-[#18181b]">
+                <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#ee0b1f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.12em]">
+                  Desconto aplicado automaticamente no checkout
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 overflow-hidden rounded-xl sm:rounded-2xl border border-white/10">
+              {[
+                { title: 'Frete grátis', sub: 'acima de R$ 299' },
+                { title: 'Até 6x sem juros', sub: 'no cartão de crédito' },
+                { title: 'Troca em 30 dias', sub: 'sem burocracia' },
+                { title: 'Consultor IA', sub: 'te ajuda 24/7' },
+              ].map((b, i) => (
+                <div class={`px-3 py-2.5 sm:px-6 sm:py-6 ${i < 2 ? 'border-b border-white/10' : ''} ${i % 2 === 0 ? 'border-r border-white/10' : ''}`}>
+                  <p class="font-display text-[13px] sm:text-xl font-bold uppercase tracking-tight text-white">{b.title}</p>
+                  <p class="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-white/55">{b.sub}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <!-- Giant Hanzo Display H1 with Split-Letter Blur + Inline Media Pills -->
-        <h1 class="hanzo-display max-w-[1180px] text-[34px] sm:text-[74px] lg:text-[106px] text-white">
-          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.18em] gap-y-1 sm:gap-y-2">
-            <span>
-              {splitChars('Obsidian', 0).map(({ ch, i }) => (
-                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
-              ))}
-            </span>
-
-            <!-- Hanzo Inline Rounded Media Pill #1 -->
-            <a
-              href="/#colecao"
-              aria-label="Ver Jaquetas"
-              class="group relative inline-flex h-[0.64em] w-[1.22em] sm:h-[0.74em] sm:w-[1.45em] overflow-hidden rounded-full border border-[#ee0b1f]/60 align-middle shadow-[0_6px_18px_rgba(238,11,31,0.28)] transition-transform duration-500 hover:scale-105 hover:border-[#ee0b1f]"
-            >
-              <img
-                src={heroPillA}
-                alt="Editorial BACCHI"
-                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-            </a>
-
-            <span class="text-white/50">
-              {splitChars('Luxury', 9).map(({ ch, i }) => (
-                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
-              ))}
-            </span>
-          </span>
-
-          <br />
-
-          <span class="inline-flex flex-wrap items-center justify-center gap-x-[0.18em] gap-y-1 sm:gap-y-2 mt-0.5 sm:mt-1">
-            <span class="text-white/50">
-              {splitChars('Street', 15).map(({ ch, i }) => (
-                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
-              ))}
-            </span>
-
-            <!-- Hanzo Inline Rounded Media Pill #2 with Scorpion Red Accent -->
-            <span class="inline-flex h-[0.64em] w-[1.15em] sm:h-[0.74em] sm:w-[1.35em] items-center justify-center overflow-hidden rounded-full border border-[#ee0b1f]/70 bg-[#140709] align-middle shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
-              <img
-                src={heroPillB}
-                alt="Calçados BACCHI"
-                class="h-full w-full object-cover opacity-90"
-              />
-            </span>
-
-            <span>
-              {splitChars('Craft', 21).map(({ ch, i }) => (
-                <span class="hanzo-char" style={`--char-i:${i}`}>{ch}</span>
-              ))}
-              <span class="hanzo-char text-[#ee0b1f]" style="--char-i:27">.</span>
-            </span>
-          </span>
-        </h1>
-
-        <p class="mt-5 sm:mt-7 max-w-[54ch] text-[15px] sm:text-lg leading-relaxed text-white/65">
-          Peças autorais em preto absoluto e detalhes vermelho-escorpião. Escolha sua variante em tempo real ou deixe o
-          <strong class="text-white font-medium">Consultor Bacchi IA</strong> indicar seu caimento ideal.
-        </p>
-
         <!-- Primary CTAs + Hanzo Avatar Stack -->
-        <div class="mt-7 sm:mt-9 flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+        <div class="mt-5 sm:mt-9 flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
           <a href="#colecao" class="hanzo-btn-primary">
             <span>Explorar Coleção</span>
             <span class="hanzo-btn-arrow">↗</span>
@@ -372,72 +341,14 @@ const splitChars = (word: string, startIdx: number) =>
   </section>
 
   <!-- ========================================================================
-       04 · ENGENHARIA & PROVA SOCIAL — Hanzo Hairline List + Editorial Testimonial Card
-       ======================================================================== -->
-  <section class="relative px-4 py-12 sm:py-20 sm:px-8 lg:px-14">
-    <div class="mx-auto grid max-w-[1380px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-      <!-- Left: Hanzo Hairline Specs List -->
-      <div class="lg:col-span-7">
-        <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438]">04 — Padrão Técnico</p>
-        <h2 class="hanzo-h2 mt-1 mb-6 sm:mb-8 text-[26px] sm:text-5xl text-white">
-          Detalhes construídos <span class="text-white/45">para durar</span>
-        </h2>
-
-        <div class="divide-y divide-white/10 border-y border-white/15">
-          {specsRows.map((row) => (
-            <div class="grid grid-cols-1 gap-1.5 py-4 sm:py-5 sm:grid-cols-12 sm:items-center">
-              <div class="sm:col-span-5 text-sm sm:text-base font-medium text-white">{row.label}</div>
-              <div class="sm:col-span-5 text-xs sm:text-sm text-white/55">{row.detail}</div>
-              <div class="sm:col-span-2 sm:text-right pt-1 sm:pt-0">
-                <span class="inline-block rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/70">
-                  {row.tag}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Hanzo Testimonial Card with Divider -->
-      <div class="lg:col-span-5">
-        <div class="hanzo-surface rounded-[22px] sm:rounded-[28px] p-5 sm:p-10 space-y-4 sm:space-y-6">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#ff2438]">
-              ★★★★★ 5.0 / 5.0
-            </span>
-            <img src="/images/bacchi-scorpion.png" alt="" class="h-4 w-4 sm:h-6 sm:w-6 object-contain opacity-80" />
-          </div>
-
-          <blockquote class="text-base sm:text-2xl font-normal leading-snug tracking-tight text-white">
-            “A Bomber Scorpio tem um peso e acabamento que eu só via em marcas europeias. Passei minha altura e peso no chat e o tamanho M vestiu como sob medida.”
-          </blockquote>
-
-          <div class="border-t border-white/15 pt-4 sm:pt-5 flex items-center gap-3">
-            <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
-              alt="Rafael Mendes"
-              loading="lazy"
-              class="h-9 w-9 sm:h-11 sm:w-11 rounded-full object-cover border border-white/20"
-            />
-            <div>
-              <p class="text-xs sm:text-sm font-medium text-white">Rafael Mendes</p>
-              <p class="font-mono text-[10px] sm:text-[11px] text-white/45">Diretor Criativo · São Paulo, SP</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       05 · FAQ DISCLOSURE ACCORDION + FROSTED GLASS AI CONTACT CARD
+       04 · FAQ DISCLOSURE ACCORDION + FROSTED GLASS AI CONTACT CARD
        ======================================================================== -->
   <section id="faq" class="relative px-4 py-10 sm:py-20 sm:px-8 lg:px-14">
     <div class="mx-auto grid max-w-[1380px] grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-start">
       <!-- Left: Frosted Glass Contact Card (Hanzo Signature) -->
       <div class="lg:col-span-5 space-y-4 sm:space-y-6">
         <div>
-          <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438]">05 — Dúvidas</p>
+          <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438]">04 — Dúvidas</p>
           <h2 class="hanzo-h2 mt-1 text-[28px] sm:text-5xl text-white">
             Perguntas <span class="text-white/45">frequentes</span>
           </h2>
