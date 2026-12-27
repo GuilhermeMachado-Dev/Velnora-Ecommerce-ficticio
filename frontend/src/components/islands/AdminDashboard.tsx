@@ -823,7 +823,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                 step="1"
                 value={profitMargin}
                 onInput={(e) => setProfitMargin(Number((e.currentTarget as HTMLInputElement).value))}
-                class="w-32 sm:w-40 accent-[#13463A] cursor-pointer"
+                class="w-32 sm:w-40 accent-[#6245A3] cursor-pointer"
                 aria-label="Margem de lucro estimada"
               />
               <span class="border border-velnora-forest bg-velnora-forest px-2.5 py-1 font-mono text-xs text-velnora-cream">

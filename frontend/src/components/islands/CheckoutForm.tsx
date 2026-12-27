@@ -60,10 +60,10 @@ function DemoPixQrSvg({ payload }: { payload: string }) {
       <rect x="-2" y="-2" width={size + 4} height={size + 4} fill="#ffffff" />
       {cells.map((row, r) =>
         row.map((on, c) =>
-          on ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#13463A" /> : null
+          on ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#30243D" /> : null
         )
       )}
-      <rect x="8.5" y="8.5" width="4" height="4" fill="#B57249" />
+      <rect x="8.5" y="8.5" width="4" height="4" fill="#A995DC" />
     </svg>
   );
 }

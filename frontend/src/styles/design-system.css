@@ -5,33 +5,50 @@
 @tailwind utilities;
 
 /* ============================================================================
-   VELNORA × AURALIS DESIGN SYSTEM
-   Warm Ivory Canvas (#FBF8F1), Deep Botanical Forest Green (#13463A),
-   Warm Terracotta Copper (#B57249), Soft Linen Surfaces (#F3ECE0),
-   Architectural 0px Geometry, Google Sans Flex + Onest Typography
+   VELNORA DESIGN SYSTEM v1.0 — PLUM, MIDNIGHT & LAVENDER
+   Pearl Gray Canvas (#F4F2F6), Deep Plum (#30243D), Midnight (#17121F),
+   Royal Violet (#6245A3), Lavender (#A995DC), Ice Lavender (#EDE7F7),
+   Architectural 0px Geometry, Google Sans Flex + Instrument Serif + Onest
    ============================================================================ */
 :root {
-  --background: #FBF8F1;
-  --foreground: #13463A;
+  /* Official VELNORA Brand Tokens */
+  --brand-primary: #30243D;
+  --brand-accent: #A995DC;
+  --midnight: #17121F;
+  --dark-plum: #231B30;
+  --royal-violet: #6245A3;
+  --soft-violet: #8066B8;
+  --light-lavender: #D8CDF0;
+  --ice-lavender: #EDE7F7;
+  --background: #F4F2F6;
+  --surface: #FFFFFF;
+  --text-primary: #211B29;
+  --text-secondary: #746D80;
+  --foreground: #30243D;
 
-  --scene-backdrop: #FBF8F1;
-  --velnora-cream: #FBF8F1;
-  --velnora-sand: #F3ECE0;
-  --velnora-forest: #13463A;
-  --velnora-forest-dark: #0D342B;
-  --velnora-terracotta: #B57249;
+  --gradient-primary: linear-gradient(135deg, #17121F, #6245A3);
+  --gradient-soft: linear-gradient(135deg, #8066B8, #D8CDF0);
+  --gradient-dark: linear-gradient(135deg, #17121F, #30243D);
 
-  --overlay-ink: #13463A;
-  --overlay-strong: rgba(19, 70, 58, 0.72);
-  --overlay-edge: rgba(19, 70, 58, 0.28);
-  --overlay-line: rgba(19, 70, 58, 0.14);
-  --overlay-glass: rgba(19, 70, 58, 0.045);
-  --overlay-scrim: rgba(251, 248, 241, 0.88);
-  --overlay-panel: rgba(255, 253, 248, 0.86);
-  --overlay-panel-strong: #F3ECE0;
-  --overlay-solid: #13463A;
-  --overlay-solid-ink: #FBF8F1;
-  --overlay-accent: #B57249;
+  /* Mapped Legacy Tokens */
+  --scene-backdrop: #F4F2F6;
+  --velnora-cream: #F4F2F6;
+  --velnora-sand: #EDE7F7;
+  --velnora-forest: #30243D;
+  --velnora-forest-dark: #17121F;
+  --velnora-terracotta: #6245A3;
+
+  --overlay-ink: #211B29;
+  --overlay-strong: rgba(48, 36, 61, 0.72);
+  --overlay-edge: rgba(48, 36, 61, 0.24);
+  --overlay-line: rgba(48, 36, 61, 0.13);
+  --overlay-glass: rgba(48, 36, 61, 0.045);
+  --overlay-scrim: rgba(244, 242, 246, 0.9);
+  --overlay-panel: rgba(255, 255, 255, 0.88);
+  --overlay-panel-strong: #EDE7F7;
+  --overlay-solid: #30243D;
+  --overlay-solid-ink: #FFFFFF;
+  --overlay-accent: #6245A3;
 
   --grain-opacity: 0.05;
 
@@ -82,7 +99,7 @@
 }
 
 /* ============================================================================
-   VELNORA ATMOSPHERE: Warm Ivory Linen, Subtle Botanical Sage & Terracotta
+   VELNORA ATMOSPHERE: Pearl Gray Surface, Subtle Lavender & Deep Plum
    Light Diffusion, Architectural Hairline Grid & Delicate Paper Grain
    ============================================================================ */
 .auralis-scene {
@@ -91,25 +108,25 @@
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #FBF8F1 0%, #F7F2E7 54%, #F2EBDD 100%);
+  background: linear-gradient(180deg, #F4F2F6 0%, #F1EEF6 54%, #EDE7F7 100%);
 }
 
 .auralis-sky-bloom {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 45% at 84% 12%, rgba(181, 114, 73, 0.11) 0%, rgba(181, 114, 73, 0.03) 45%, transparent 72%),
-    radial-gradient(55% 48% at 14% 68%, rgba(19, 70, 58, 0.07) 0%, transparent 70%),
-    radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, 0.65) 0%, transparent 65%);
+    radial-gradient(60% 45% at 84% 12%, rgba(169, 149, 220, 0.18) 0%, rgba(128, 102, 184, 0.05) 45%, transparent 72%),
+    radial-gradient(55% 48% at 14% 68%, rgba(48, 36, 61, 0.06) 0%, transparent 70%),
+    radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 65%);
 }
 
 .auralis-wireframe {
   position: absolute;
   inset: 0;
-  opacity: 0.35;
+  opacity: 0.34;
   background-image:
-    linear-gradient(to right, rgba(19, 70, 58, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(19, 70, 58, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(48, 36, 61, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 36, 61, 0.04) 1px, transparent 1px);
   background-size: 96px 96px;
   mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 15%, transparent 82%);
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 15%, transparent 82%);
@@ -312,9 +329,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  background: var(--velnora-terracotta);
-  color: var(--velnora-cream);
-  border: 1px solid var(--velnora-terracotta);
+  background: var(--royal-violet);
+  color: var(--surface);
+  border: 1px solid var(--royal-violet);
   padding: 0.75rem 1.5rem;
   font-family: var(--font-display);
   font-size: 0.875rem;
@@ -322,11 +339,27 @@
   line-height: 1.1;
   white-space: nowrap;
   cursor: pointer;
-  transition: opacity 0.25s var(--ease-auralis);
+  transition: background-color 0.25s var(--ease-auralis), border-color 0.25s var(--ease-auralis), opacity 0.25s var(--ease-auralis);
 }
 
 .auralis-btn-terracotta:hover {
-  opacity: 0.9;
+  background: var(--soft-violet);
+  border-color: var(--soft-violet);
+}
+
+/* On dark Midnight / Plum surfaces, primary CTA uses Lavender bg + Midnight ink */
+.velnora-hero-stage .auralis-btn-terracotta,
+.bg-velnora-forest-dark .auralis-btn-terracotta {
+  background: var(--brand-accent);
+  color: var(--midnight);
+  border-color: var(--brand-accent);
+  font-weight: 500;
+}
+
+.velnora-hero-stage .auralis-btn-terracotta:hover,
+.bg-velnora-forest-dark .auralis-btn-terracotta:hover {
+  background: var(--light-lavender);
+  border-color: var(--light-lavender);
 }
 
 .auralis-tag {
@@ -359,12 +392,12 @@
 }
 
 .auralis-input::placeholder {
-  color: rgba(19, 70, 58, 0.42);
+  color: rgba(48, 36, 61, 0.45);
 }
 
 .auralis-input:focus {
-  border-color: var(--velnora-terracotta);
-  box-shadow: 0 0 0 2px rgba(181, 114, 73, 0.14);
+  border-color: var(--royal-violet);
+  box-shadow: 0 0 0 2px rgba(98, 69, 163, 0.16);
 }
 
 .auralis-stat {
@@ -451,14 +484,14 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(72% 65% at 88% 12%, rgba(181, 114, 73, 0.34) 0%, rgba(181, 114, 73, 0.08) 42%, transparent 74%),
-    radial-gradient(60% 58% at 10% 92%, rgba(28, 102, 84, 0.42) 0%, rgba(19, 70, 58, 0.12) 48%, transparent 76%),
-    linear-gradient(135deg, #09241D 0%, #103A30 48%, #0C2E26 100%);
-  border: 1px solid rgba(251, 248, 241, 0.14);
+    radial-gradient(72% 65% at 88% 12%, rgba(169, 149, 220, 0.30) 0%, rgba(98, 69, 163, 0.12) 42%, transparent 74%),
+    radial-gradient(60% 58% at 10% 92%, rgba(98, 69, 163, 0.34) 0%, rgba(48, 36, 61, 0.16) 48%, transparent 76%),
+    linear-gradient(135deg, #17121F 0%, #231B30 50%, #30243D 100%);
+  border: 1px solid rgba(216, 205, 240, 0.16);
   box-shadow:
-    0 0 0 8px rgba(19, 70, 58, 0.075),
-    0 32px 80px -16px rgba(9, 36, 29, 0.38),
-    inset 0 1px 0 rgba(251, 248, 241, 0.18);
+    0 0 0 8px rgba(48, 36, 61, 0.08),
+    0 32px 80px -16px rgba(23, 18, 31, 0.44),
+    inset 0 1px 0 rgba(216, 205, 240, 0.2);
 }
 
 .velnora-hero-grid {
@@ -467,8 +500,8 @@
   pointer-events: none;
   opacity: 0.16;
   background-image:
-    linear-gradient(to right, rgba(251, 248, 241, 0.24) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(251, 248, 241, 0.18) 1px, transparent 1px);
+    linear-gradient(to right, rgba(216, 205, 240, 0.26) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 205, 240, 0.18) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 20%, transparent 85%);
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 20%, transparent 85%);
@@ -482,7 +515,7 @@
   object-fit: cover;
   pointer-events: none;
   user-select: none;
-  filter: sepia(0.55) hue-rotate(-14deg) saturate(1.4);
+  filter: hue-rotate(215deg) saturate(1.25);
 }
 
 .velnora-hero-light--a {
@@ -550,15 +583,15 @@
   stroke-dashoffset: 0;
 }
 
-/* Hanzo Translucent Glass Surface on Deep Emerald */
+/* Translucent Glass Surface on Midnight Plum */
 .velnora-emerald-glass {
-  background: rgba(251, 248, 241, 0.07);
-  border: 1px solid rgba(251, 248, 241, 0.16);
+  background: rgba(216, 205, 240, 0.07);
+  border: 1px solid rgba(216, 205, 240, 0.16);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
 
-/* Hanzo Magnetic Primary CTA with Rotating Terracotta Arrow & Specular Shimmer */
+/* Magnetic Primary CTA with Rotating Lavender Arrow & Specular Shimmer */
 .velnora-btn-magnetic {
   position: relative;
   overflow: hidden;
@@ -566,16 +599,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.875rem;
-  background: #FBF8F1;
-  color: #13463A;
-  border: 1px solid rgba(251, 248, 241, 0.9);
+  background: #FFFFFF;
+  color: #17121F;
+  border: 1px solid rgba(255, 255, 255, 0.92);
   padding: 0.55rem 0.6rem 0.55rem 1.4rem;
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  box-shadow: 0 0 0 6px rgba(251, 248, 241, 0.09), 0 16px 36px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 0 0 6px rgba(169, 149, 220, 0.12), 0 16px 36px rgba(23, 18, 31, 0.34);
   transition: transform 0.35s var(--ease-auralis), box-shadow 0.35s var(--ease-auralis), background-color 0.35s var(--ease-auralis);
   cursor: pointer;
 }
@@ -584,14 +617,14 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 20%, rgba(181, 114, 73, 0.22) 50%, transparent 80%);
+  background: linear-gradient(105deg, transparent 20%, rgba(169, 149, 220, 0.28) 50%, transparent 80%);
   transform: translateX(-120%);
   transition: transform 0.75s var(--ease-auralis);
 }
 
 .velnora-btn-magnetic:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 0 8px rgba(181, 114, 73, 0.24), 0 22px 44px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 8px rgba(169, 149, 220, 0.28), 0 22px 44px rgba(23, 18, 31, 0.42);
 }
 
 .velnora-btn-magnetic:hover::after {
@@ -604,14 +637,15 @@
   justify-content: center;
   width: 2.1rem;
   height: 2.1rem;
-  background: #B57249;
-  color: #FBF8F1;
+  background: #A995DC;
+  color: #17121F;
   font-size: 0.875rem;
-  transition: transform 0.35s var(--ease-auralis), background-color 0.35s var(--ease-auralis);
+  transition: transform 0.35s var(--ease-auralis), background-color 0.35s var(--ease-auralis), color 0.35s var(--ease-auralis);
 }
 
 .velnora-btn-magnetic:hover .velnora-arrow-chip {
-  background: #13463A;
+  background: #6245A3;
+  color: #FFFFFF;
   transform: rotate(45deg);
 }
 

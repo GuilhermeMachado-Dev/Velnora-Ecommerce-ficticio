@@ -98,11 +98,11 @@ export default function HeroCarousel({ products }: Props) {
         fill="none"
         class="pointer-events-none absolute -right-16 -bottom-16 h-[320px] w-[320px] opacity-[0.06] sm:h-[440px] sm:w-[440px]"
       >
-        <path d="M10 18H21.5L30.5 39.5L26 48.5L10 18Z" fill="#FBF8F1" />
-        <path d="M26 48.5L32.5 36.2C36 29.8 41.2 25.4 48.2 24.4L34.2 52L26 48.5Z" fill="#FBF8F1" />
+        <path d="M10 18H21.5L30.5 39.5L26 48.5L10 18Z" fill="#F4F2F6" />
+        <path d="M26 48.5L32.5 36.2C36 29.8 41.2 25.4 48.2 24.4L34.2 52L26 48.5Z" fill="#F4F2F6" />
         <path
           d="M29.8 34.8C32.2 25.5 40.5 18.2 54 14.5C50.6 20.8 48.2 24.2 46.8 26.2C40.2 26.5 34.4 29.4 29.8 34.8Z"
-          fill="#B57249"
+          fill="#A995DC"
         />
       </svg>
 
@@ -127,7 +127,7 @@ export default function HeroCarousel({ products }: Props) {
                   <div class="flex items-center gap-2">
                     <span
                       class={`font-mono text-[0.625rem] sm:text-[0.6875rem] ${
-                        isActive ? 'text-[#E09B6F]' : 'text-velnora-cream/45'
+                        isActive ? 'text-velnora-lavender' : 'text-velnora-cream/45'
                       }`}
                     >
                       {tab.num}
@@ -183,7 +183,7 @@ export default function HeroCarousel({ products }: Props) {
             class="mt-8 lg:mt-10 grid min-h-[460px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
           >
             <div class="lg:col-span-7 space-y-6">
-              <span class="inline-flex items-center gap-2 border border-velnora-cream/20 bg-velnora-cream/[0.06] px-3 py-1 auralis-counter text-[0.6875rem] text-[#E09B6F]">
+              <span class="inline-flex items-center gap-2 border border-velnora-cream/20 bg-velnora-cream/[0.06] px-3 py-1 auralis-counter text-[0.6875rem] text-velnora-lavender">
                 <span class="auralis-dot" aria-hidden="true" />
                 01 · CONDIÇÕES DE PAGAMENTO VELNORA
               </span>
@@ -192,7 +192,7 @@ export default function HeroCarousel({ products }: Props) {
                 <span class="block auralis-display text-[2.25rem] sm:text-[3.4rem] xl:text-[4.3rem] leading-[1.03] text-velnora-cream">
                   COMPRA SEGURA
                 </span>
-                <span class="relative inline-block velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-[#D79266]">
+                <span class="relative inline-block velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
                   sem fricção
                 </span>
                 <span class="block pt-1 auralis-display text-[2.15rem] sm:text-[3.2rem] xl:text-[4rem] leading-[1.04] text-velnora-cream">
@@ -222,15 +222,15 @@ export default function HeroCarousel({ products }: Props) {
 
             {/* Right: Architectural Payment Matrix Card */}
             <div class="lg:col-span-5">
-              <div class="border border-velnora-cream/20 bg-[#071D17]/85 p-6 sm:p-8 shadow-[0_0_0_6px_rgba(251,248,241,0.06),0_24px_56px_rgba(0,0,0,0.42)] backdrop-blur-md space-y-6">
+              <div class="border border-velnora-cream/20 bg-velnora-midnight/85 p-6 sm:p-8 shadow-[0_0_0_6px_rgba(216,205,240,0.06),0_24px_56px_rgba(0,0,0,0.42)] backdrop-blur-md space-y-6">
                 <div class="flex items-end justify-between border-b border-velnora-cream/15 pb-5">
                   <div>
-                    <span class="auralis-counter text-[0.625rem] text-[#E09B6F]">PAGAMENTO VIA PIX</span>
+                    <span class="auralis-counter text-[0.625rem] text-velnora-lavender">PAGAMENTO VIA PIX</span>
                     <p class="auralis-display mt-1 text-[3.25rem] sm:text-[4.25rem] leading-none text-velnora-cream">
                       5% OFF
                     </p>
                   </div>
-                  <span class="border border-velnora-terracotta/50 bg-velnora-terracotta/20 px-3 py-1.5 auralis-counter text-[0.625rem] text-[#E09B6F]">
+                  <span class="border border-velnora-terracotta/50 bg-velnora-terracotta/20 px-3 py-1.5 auralis-counter text-[0.625rem] text-velnora-lavender">
                     AUTOMÁTICO
                   </span>
                 </div>
@@ -246,7 +246,7 @@ export default function HeroCarousel({ products }: Props) {
                       key={item.code}
                       class="border border-velnora-cream/15 bg-velnora-cream/[0.04] p-3.5"
                     >
-                      <span class="auralis-counter text-[0.5625rem] text-[#E09B6F]">{item.code}</span>
+                      <span class="auralis-counter text-[0.5625rem] text-velnora-lavender">{item.code}</span>
                       <p class="mt-1 text-sm font-normal uppercase text-velnora-cream">{item.title}</p>
                       <p class="mt-1 text-[0.75rem] font-light text-velnora-cream/65">{item.sub}</p>
                     </div>
@@ -255,7 +255,7 @@ export default function HeroCarousel({ products }: Props) {
 
                 <div class="flex items-center justify-between border-t border-velnora-cream/15 pt-4 text-xs text-velnora-cream/75">
                   <span>Ambiente seguro · Baixa real de SKU</span>
-                  <span class="text-[#E09B6F]">★★★★★ 4.9</span>
+                  <span class="text-velnora-lavender">★★★★★ 4.9</span>
                 </div>
               </div>
             </div>
@@ -271,7 +271,7 @@ export default function HeroCarousel({ products }: Props) {
             class="mt-8 lg:mt-10 grid min-h-[460px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
           >
             <div class="lg:col-span-6 space-y-6">
-              <span class="inline-flex items-center gap-2 border border-velnora-terracotta-bright/50 bg-velnora-terracotta/20 px-3 py-1 auralis-counter text-[0.6875rem] text-[#F0B48D]">
+              <span class="inline-flex items-center gap-2 border border-velnora-terracotta-bright/50 bg-velnora-terracotta/20 px-3 py-1 auralis-counter text-[0.6875rem] text-velnora-light-lavender">
                 <span class="auralis-dot" aria-hidden="true" />
                 02 · PROMOÇÕES DO DIA · CONDIÇÃO PIX ATIVA
               </span>
@@ -280,7 +280,7 @@ export default function HeroCarousel({ products }: Props) {
                 <span class="block auralis-display text-[2.25rem] sm:text-[3.4rem] xl:text-[4.25rem] leading-[1.03] text-velnora-cream">
                   SELEÇÃO COM
                 </span>
-                <span class="block velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-[#D79266]">
+                <span class="block velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
                   desconto exclusivo
                 </span>
                 <span class="block pt-1 auralis-display text-[2.15rem] sm:text-[3.2rem] xl:text-[4rem] leading-[1.04] text-velnora-cream">
@@ -307,14 +307,14 @@ export default function HeroCarousel({ products }: Props) {
                       <img
                         src={item.primary_image || FALLBACK_IMAGE}
                         alt={item.name}
-                        class="h-16 w-14 shrink-0 object-cover bg-[#071D17]"
+                        class="h-16 w-14 shrink-0 object-cover bg-velnora-midnight"
                       />
                       <div class="min-w-0 flex-1">
                         <p class="truncate text-xs font-normal uppercase text-velnora-cream">
                           {item.name}
                         </p>
                         <div class="mt-1 flex items-baseline gap-2">
-                          <span class="text-sm font-medium tabular-nums text-[#E09B6F]">
+                          <span class="text-sm font-medium tabular-nums text-velnora-lavender">
                             {formatBRL(pVal)}
                           </span>
                           <span class="text-[0.6875rem] line-through text-velnora-cream/45">
@@ -344,7 +344,7 @@ export default function HeroCarousel({ products }: Props) {
                 <a
                   href={`/produtos/${mainPromo.slug}`}
                   data-velnora-cursor="COMPRAR COM -5% ↗"
-                  class="group relative block overflow-hidden border border-velnora-terracotta/50 bg-[#071D17] shadow-[0_0_0_6px_rgba(181,114,73,0.16),0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-auralis hover:-translate-y-1"
+                  class="group relative block overflow-hidden border border-velnora-lavender/45 bg-velnora-midnight shadow-[0_0_0_6px_rgba(169,149,220,0.16),0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-auralis hover:-translate-y-1"
                 >
                   <div class="relative aspect-[4/3.6] w-full overflow-hidden">
                     <img
@@ -352,7 +352,7 @@ export default function HeroCarousel({ products }: Props) {
                       alt={mainPromo.name}
                       class="h-full w-full object-cover transition-transform duration-700 ease-auralis group-hover:scale-105"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#08211B]/95 via-transparent to-[#08211B]/35" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-velnora-midnight/95 via-transparent to-velnora-midnight/35" />
 
                     <div class="absolute left-4 top-4 right-4 flex items-center justify-between gap-2">
                       <span class="bg-velnora-terracotta px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-velnora-cream">
@@ -363,10 +363,10 @@ export default function HeroCarousel({ products }: Props) {
                       </span>
                     </div>
 
-                    <div class="absolute inset-x-4 bottom-4 border border-velnora-cream/20 bg-[#09241D]/90 p-4 backdrop-blur-md">
+                    <div class="absolute inset-x-4 bottom-4 border border-velnora-cream/20 bg-velnora-midnight/90 p-4 backdrop-blur-md">
                       <div class="flex items-end justify-between gap-3">
                         <div class="min-w-0">
-                          <span class="text-[0.625rem] uppercase tracking-[0.14em] text-[#E09B6F]">
+                          <span class="text-[0.625rem] uppercase tracking-[0.14em] text-velnora-lavender">
                             {CATEGORY_LABELS[mainPromo.category] || mainPromo.category}
                           </span>
                           <p class="mt-0.5 truncate text-base font-normal uppercase text-velnora-cream">
@@ -377,7 +377,7 @@ export default function HeroCarousel({ products }: Props) {
                           <span class="block text-xs line-through text-velnora-cream/50">
                             {formatBRL(mainPromo.min_price)}
                           </span>
-                          <p class="text-[1.375rem] font-normal leading-none tabular-nums text-[#E09B6F]">
+                          <p class="text-[1.375rem] font-normal leading-none tabular-nums text-velnora-lavender">
                             {formatBRL(pixPrice(mainPromo.min_price, 5))}
                           </p>
                           <span class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-cream/75">
@@ -416,7 +416,7 @@ export default function HeroCarousel({ products }: Props) {
                     <a
                       href={`/produtos/${mainFeatured.slug}`}
                       aria-label={`Ver ${mainFeatured.name}`}
-                      class="hidden sm:inline-flex h-[44px] w-[92px] xl:h-[52px] xl:w-[110px] overflow-hidden border border-velnora-cream/35 shadow-[0_0_0_5px_rgba(251,248,241,0.08)] transition-transform duration-500 hover:scale-105"
+                      class="hidden sm:inline-flex h-[44px] w-[92px] xl:h-[52px] xl:w-[110px] overflow-hidden border border-velnora-cream/35 shadow-[0_0_0_5px_rgba(216,205,240,0.08)] transition-transform duration-500 hover:scale-105"
                     >
                       <img
                         src={mainFeatured.primary_image || FALLBACK_IMAGE}
@@ -428,7 +428,7 @@ export default function HeroCarousel({ products }: Props) {
                 </span>
 
                 <span class="inline-flex flex-wrap items-baseline gap-x-3">
-                  <span class="velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-[#D79266]">
+                  <span class="velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
                     essência botânica
                   </span>
                   <span class="auralis-display text-[1.75rem] sm:text-[2.6rem] text-velnora-cream/55">
@@ -470,7 +470,7 @@ export default function HeroCarousel({ products }: Props) {
                   <a
                     href={`/produtos/${mainFeatured.slug}`}
                     data-velnora-cursor="VER PEÇA ↗"
-                    class="group sm:col-span-12 relative block overflow-hidden border border-velnora-cream/20 bg-[#071D17] shadow-[0_0_0_6px_rgba(251,248,241,0.06),0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-auralis hover:-translate-y-1"
+                    class="group sm:col-span-12 relative block overflow-hidden border border-velnora-cream/20 bg-velnora-midnight shadow-[0_0_0_6px_rgba(216,205,240,0.06),0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-auralis hover:-translate-y-1"
                   >
                     <div class="relative aspect-[4/3.7] w-full overflow-hidden">
                       <img
@@ -487,7 +487,7 @@ export default function HeroCarousel({ products }: Props) {
                             class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                           />
                         )}
-                      <div class="absolute inset-0 bg-gradient-to-t from-[#08211B]/90 via-transparent to-[#08211B]/30" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-velnora-midnight/90 via-transparent to-velnora-midnight/30" />
 
                       <div class="absolute left-3.5 top-3.5 right-3.5 flex items-center justify-between gap-2">
                         <span class="bg-velnora-terracotta px-3 py-1 text-[0.6875rem] font-normal uppercase tracking-[0.12em] text-velnora-cream">
@@ -498,13 +498,13 @@ export default function HeroCarousel({ products }: Props) {
                         </span>
                       </div>
 
-                      <div class="absolute inset-x-3.5 bottom-3.5 border border-velnora-cream/20 bg-[#09241D]/85 p-3.5 backdrop-blur-md">
+                      <div class="absolute inset-x-3.5 bottom-3.5 border border-velnora-cream/20 bg-velnora-midnight/85 p-3.5 backdrop-blur-md">
                         <div class="flex items-end justify-between gap-3">
                           <div class="min-w-0">
                             <p class="truncate text-[0.875rem] font-normal uppercase tracking-[0.04em] text-velnora-cream">
                               {mainFeatured.name}
                             </p>
-                            <p class="mt-0.5 font-sans text-[0.75rem] text-[#E09B6F]">
+                            <p class="mt-0.5 font-sans text-[0.75rem] text-velnora-lavender">
                               {formatBRL(pixPrice(mainFeatured.min_price, 5))} no Pix (-5%)
                             </p>
                           </div>
@@ -512,7 +512,7 @@ export default function HeroCarousel({ products }: Props) {
                             <p class="text-[1.125rem] font-light tabular-nums text-velnora-cream">
                               {formatBRL(mainFeatured.min_price)}
                             </p>
-                            <span class="text-[0.625rem] uppercase tracking-[0.12em] text-velnora-cream/70 group-hover:text-[#E09B6F]">
+                            <span class="text-[0.625rem] uppercase tracking-[0.12em] text-velnora-cream/70 group-hover:text-velnora-lavender">
                               Abrir ↗
                             </span>
                           </div>
@@ -529,7 +529,7 @@ export default function HeroCarousel({ products }: Props) {
                     data-velnora-cursor="EXPLORAR ↗"
                     class="group sm:col-span-6 flex items-center gap-3 border border-velnora-cream/18 bg-velnora-cream/[0.06] p-2.5 backdrop-blur-md transition-all duration-300 hover:border-velnora-terracotta-bright hover:bg-velnora-cream/[0.12]"
                   >
-                    <div class="h-16 w-14 shrink-0 overflow-hidden bg-[#071D17]">
+                    <div class="h-16 w-14 shrink-0 overflow-hidden bg-velnora-midnight">
                       <img
                         src={item.primary_image || FALLBACK_IMAGE}
                         alt={item.name}
@@ -538,7 +538,7 @@ export default function HeroCarousel({ products }: Props) {
                       />
                     </div>
                     <div class="min-w-0 flex-1">
-                      <span class="block text-[0.5625rem] uppercase tracking-[0.14em] text-[#E09B6F]">
+                      <span class="block text-[0.5625rem] uppercase tracking-[0.14em] text-velnora-lavender">
                         {CATEGORY_LABELS[item.category] || item.category}
                       </span>
                       <p class="mt-0.5 truncate text-[0.75rem] font-normal uppercase text-velnora-cream">
@@ -557,7 +557,7 @@ export default function HeroCarousel({ products }: Props) {
       </div>
 
       {/* Bottom Infinite Kinetic Ticker */}
-      <div class="velnora-marquee-wrap relative z-10 overflow-hidden border-t border-velnora-cream/15 bg-[#071D17]/80 py-2.5">
+      <div class="velnora-marquee-wrap relative z-10 overflow-hidden border-t border-velnora-cream/15 bg-velnora-midnight/80 py-2.5">
         <div class="velnora-marquee-track">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((label, idx) => (
             <span

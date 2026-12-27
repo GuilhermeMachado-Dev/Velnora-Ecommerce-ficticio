@@ -322,7 +322,7 @@ export default function AiSellerWidget() {
         type="button"
         onClick={() => toggleChat()}
         aria-label="Abrir Consultor IA VELNORA"
-        class="auralis-btn-solid shadow-[0_12px_32px_rgba(19,70,58,0.28)]"
+        class="auralis-btn-solid shadow-[0_12px_32px_rgba(48,36,61,0.28)]"
       >
         <span>{isOpen ? 'Minimizar IA' : 'Consultor IA'}</span>
         <span class="auralis-dot" aria-hidden="true" />

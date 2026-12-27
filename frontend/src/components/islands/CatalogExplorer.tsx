@@ -172,7 +172,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                 class={`inline-flex shrink-0 items-center gap-2 px-3.5 py-2 text-[0.75rem] sm:text-[0.8125rem] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                   active
                     ? 'bg-velnora-forest text-velnora-cream border border-velnora-forest font-normal'
-                    : 'bg-[#FFFDF9] text-velnora-forest border border-velnora-forest/18 font-light hover:border-velnora-forest hover:bg-velnora-sand/70'
+                    : 'bg-white text-velnora-forest border border-velnora-forest/18 font-light hover:border-velnora-forest hover:bg-velnora-sand/70'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -237,7 +237,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
           <div
             role="group"
             aria-label="Densidade da vitrine"
-            class="hidden lg:inline-flex items-center border border-velnora-forest/18 bg-[#FFFDF9] p-1"
+            class="hidden lg:inline-flex items-center border border-velnora-forest/18 bg-white p-1"
           >
             <button
               type="button"
@@ -292,7 +292,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
               class={`shrink-0 px-2.5 py-1 text-[0.75rem] tabular-nums transition-colors cursor-pointer ${
                 size === s
                   ? 'bg-velnora-terracotta text-velnora-cream border border-velnora-terracotta font-normal'
-                  : 'border border-velnora-forest/18 bg-[#FFFDF9] text-velnora-forest font-light hover:border-velnora-forest'
+                  : 'border border-velnora-forest/18 bg-white text-velnora-forest font-light hover:border-velnora-forest'
               }`}
             >
               {s}
@@ -313,7 +313,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
               value={maxPrice}
               aria-label="Preço máximo"
               onInput={(e) => setMaxPrice(Number((e.currentTarget as HTMLInputElement).value))}
-              class="w-24 sm:w-32 accent-[#13463A] cursor-pointer"
+              class="w-24 sm:w-32 accent-[#6245A3] cursor-pointer"
             />
           </div>
           <span class="auralis-counter text-[0.6875rem] text-velnora-forest/70">
@@ -452,7 +452,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
             return (
               <article
                 key={product.id}
-                class="group flex flex-col border border-velnora-forest/12 bg-[#FFFDF9] text-velnora-forest transition-all duration-500 ease-auralis hover:-translate-y-1 hover:border-velnora-terracotta/70"
+                class="group flex flex-col border border-velnora-forest/12 bg-white text-velnora-obsidian transition-all duration-500 ease-auralis hover:-translate-y-1 hover:border-velnora-royal/70"
               >
                 {/* Product Media Wrapper (link separate from quick-add buttons for clean UX & HTML) */}
                 <div class="relative aspect-[4/5] w-full overflow-hidden bg-velnora-sand">
@@ -559,7 +559,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                               onMouseEnter={() => selectProductColor(product.id, c.hex)}
                               class={`h-3.5 w-3.5 rounded-full border transition-transform cursor-pointer ${
                                 isSelected
-                                  ? 'scale-110 border-velnora-forest ring-1 ring-velnora-forest ring-offset-1 ring-offset-[#FFFDF9]'
+                                  ? 'scale-110 border-velnora-forest ring-1 ring-velnora-forest ring-offset-1 ring-offset-white'
                                   : 'border-velnora-forest/30 hover:scale-110'
                               }`}
                               style={{ backgroundColor: c.hex }}
