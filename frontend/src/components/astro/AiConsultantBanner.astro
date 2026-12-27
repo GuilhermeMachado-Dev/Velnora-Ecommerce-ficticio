@@ -1,0 +1,270 @@
+---
+import {
+  FALLBACK_IMAGE,
+  formatBRL,
+  pixPrice,
+  type ProductListItem,
+} from '../../lib/api';
+
+interface Props {
+  products: ProductListItem[];
+}
+
+const { products = [] } = Astro.props;
+
+const sampleProduct =
+  products.find((p) => p.category === 'jaquetas' && p.total_stock > 0) ||
+  products.find((p) => p.featured && p.total_stock > 0) ||
+  products[0] ||
+  null;
+
+const sampleSize =
+  sampleProduct?.available_sizes.includes('G')
+    ? 'G'
+    : sampleProduct?.available_sizes[0] || 'G';
+
+const sampleName = sampleProduct?.name || 'Jaqueta Estruturada VELNORA';
+const sampleImage = sampleProduct?.primary_image || FALLBACK_IMAGE;
+const samplePrice = sampleProduct ? Number(sampleProduct.min_price) : 589;
+const samplePix = pixPrice(samplePrice, 5);
+const sampleStock = sampleProduct?.total_stock ?? 8;
+const sampleSlug = sampleProduct?.slug || null;
+
+const QUICK_PROMPTS = [
+  {
+    label: 'Descobrir meu tamanho',
+    prompt:
+      'Tenho 1,78m e 75kg. Quais jaquetas e camisetas em estoque você indica para mim?',
+  },
+  {
+    label: 'Montar look completo',
+    prompt:
+      'Quero montar um look completo da VELNORA para sair à noite. Quais peças em estoque combinam?',
+  },
+  {
+    label: 'Simular frete pelo CEP',
+    prompt: 'Simule o frete PAC e SEDEX para o CEP 01310-100',
+  },
+];
+
+const CAPABILITIES = [
+  'Tabela oficial em cm',
+  'Apenas SKUs em estoque',
+  'Simulação PAC/SEDEX na hora',
+];
+---
+
+<div class="mx-auto max-w-[1440px]">
+  <div class="relative overflow-hidden border border-velnora-forest bg-velnora-forest-dark text-velnora-cream">
+    <!-- Atmospheric Grid & Soft Terracotta / Emerald Glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 opacity-30"
+      style="background-image: linear-gradient(to right, rgba(251, 248, 241, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(251, 248, 241, 0.06) 1px, transparent 1px); background-size: 72px 72px;"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-28 -right-24 h-80 w-80 rounded-full bg-velnora-terracotta/25 blur-3xl"
+    />
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-velnora-forest/70 blur-3xl"
+    />
+
+    <!-- Subtle VELNORA Monogram Watermark -->
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 64 64"
+      fill="none"
+      class="pointer-events-none absolute -right-12 -bottom-12 h-64 w-64 opacity-[0.05] sm:h-80 sm:w-80"
+    >
+      <path d="M10 18H21.5L30.5 39.5L26 48.5L10 18Z" fill="#FBF8F1" />
+      <path d="M26 48.5L32.5 36.2C36 29.8 41.2 25.4 48.2 24.4L34.2 52L26 48.5Z" fill="#FBF8F1" />
+      <path
+        d="M29.8 34.8C32.2 25.5 40.5 18.2 54 14.5C50.6 20.8 48.2 24.2 46.8 26.2C40.2 26.5 34.4 29.4 29.8 34.8Z"
+        fill="#B57249"
+      />
+    </svg>
+
+    <div class="relative z-10 grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12 xl:p-14">
+      <!-- Left Column: Copy + Direct Prompt Input + Quick Chips -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="space-y-3">
+          <span class="inline-flex items-center gap-2 auralis-counter text-[0.6875rem] text-velnora-terracotta-bright">
+            <span class="auralis-dot" aria-hidden="true"></span>
+            04 · ATENDIMENTO INTELIGENTE · CONECTADO AO ESTOQUE
+          </span>
+
+          <h2 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] xl:text-[2.85rem] text-velnora-cream">
+            Seu consultor de estilo e{' '}
+            <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-terracotta-bright">
+              medidas
+            </span>
+          </h2>
+
+          <p class="auralis-body max-w-[52ch] text-[0.875rem] sm:text-[0.9375rem] text-velnora-cream/80">
+            Informe sua altura, peso ou ocasião. A IA VELNORA consulta a tabela oficial em centímetros, recomenda apenas tamanhos disponíveis agora e simula o frete na hora.
+          </p>
+        </div>
+
+        <!-- Direct Prompt Form -->
+        <form data-ai-banner-form class="space-y-3">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+            <label for="velnora-ai-banner-input" class="sr-only">
+              Pergunte ao Consultor IA VELNORA
+            </label>
+            <input
+              id="velnora-ai-banner-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Ex: Tenho 1,78m e 76kg, qual tamanho de jaqueta veste melhor?"
+              class="flex-1 border border-velnora-cream/25 bg-velnora-cream/10 px-4 py-3 text-[0.875rem] font-light text-velnora-cream placeholder:text-velnora-cream/50 outline-none transition-colors focus:border-velnora-terracotta-bright focus:bg-velnora-cream/15"
+            />
+            <button
+              type="submit"
+              class="auralis-btn-terracotta shrink-0 justify-center gap-2 px-6 py-3 text-[0.8125rem] uppercase tracking-[0.1em] cursor-pointer"
+            >
+              <span>Consultar IA</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <!-- Quick Prompt Chips -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="auralis-counter mr-1 text-[0.625rem] text-velnora-cream/55">
+              ATALHOS:
+            </span>
+            {QUICK_PROMPTS.map((item) => (
+              <button
+                type="button"
+                data-open-ai
+                data-open-ai-prompt={item.prompt}
+                class="border border-velnora-cream/20 bg-velnora-cream/5 px-3 py-1.5 text-[0.75rem] font-light text-velnora-cream/85 transition-colors hover:border-velnora-terracotta-bright hover:bg-velnora-cream/15 hover:text-velnora-cream cursor-pointer"
+              >
+                {item.label} ↗
+              </button>
+            ))}
+          </div>
+        </form>
+
+        <!-- Micro-Trust Strip -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-velnora-cream/15 pt-4 text-[0.6875rem] uppercase tracking-[0.12em] text-velnora-cream/70">
+          {CAPABILITIES.map((cap) => (
+            <span class="inline-flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-velnora-terracotta-bright" aria-hidden="true" />
+              {cap}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Column: Editorial Live Chat Preview Card -->
+      <div class="lg:col-span-5">
+        <div class="border border-velnora-cream/20 bg-velnora-forest/75 p-4 sm:p-5 backdrop-blur-md">
+          <!-- Preview Header -->
+          <div class="flex items-center justify-between border-b border-velnora-cream/15 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-velnora-terracotta-bright opacity-60" />
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-velnora-terracotta-bright" />
+              </span>
+              <div>
+                <p class="auralis-caps text-[0.75rem] text-velnora-cream">
+                  Consultor VELNORA
+                </p>
+                <p class="text-[0.625rem] uppercase tracking-[0.12em] text-velnora-cream/60">
+                  Online · Estoque em tempo real
+                </p>
+              </div>
+            </div>
+            <span class="border border-velnora-cream/20 px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-velnora-cream/75">
+              IA 24/7
+            </span>
+          </div>
+
+          <!-- Simulated Real Dialogue -->
+          <div class="mt-4 space-y-3 text-[0.8125rem]">
+            <!-- User Bubble -->
+            <div class="ml-auto max-w-[88%] border border-velnora-cream/20 bg-velnora-cream/10 px-3.5 py-2.5 text-velnora-cream/95">
+              <p class="font-light leading-snug">
+                Tenho 1,78m e 76kg. Qual tamanho de jaqueta fica com caimento estruturado?
+              </p>
+            </div>
+
+            <!-- AI Bubble -->
+            <div class="max-w-[94%] space-y-2.5 border border-velnora-terracotta/40 bg-velnora-forest-dark/80 px-3.5 py-3 text-velnora-cream/90">
+              <p class="font-light leading-relaxed">
+                Para suas medidas, recomendo o tamanho{' '}
+                <strong class="font-medium text-velnora-terracotta-bright">{sampleSize}</strong>{' '}
+                — ombro estruturado e barra na altura ideal. Separei esta peça disponível agora:
+              </p>
+
+              <!-- Embedded Real Product Preview -->
+              <a
+                href={sampleSlug ? `/produtos/${sampleSlug}` : '#colecao'}
+                data-velnora-cursor="VER PEÇA ↗"
+                class="group flex items-center gap-3 border border-velnora-cream/15 bg-velnora-cream/5 p-2 transition-colors hover:border-velnora-terracotta-bright hover:bg-velnora-cream/10"
+              >
+                <img
+                  src={sampleImage}
+                  alt={sampleName}
+                  loading="lazy"
+                  class="h-14 w-12 shrink-0 object-cover bg-velnora-sand"
+                />
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[0.75rem] font-normal uppercase tracking-[0.04em] text-velnora-cream group-hover:text-velnora-terracotta-bright transition-colors">
+                    {sampleName}
+                  </p>
+                  <p class="mt-0.5 text-[0.6875rem] text-velnora-cream/70">
+                    Tam. {sampleSize} · {sampleStock} em estoque
+                  </p>
+                  <p class="mt-0.5 text-[0.75rem] font-medium text-velnora-terracotta-bright">
+                    {formatBRL(samplePix)} no Pix (-5%)
+                  </p>
+                </div>
+                <span aria-hidden="true" class="pr-1 text-xs text-velnora-cream/70 group-hover:text-velnora-terracotta-bright">
+                  ↗
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Preview Footer CTA -->
+          <button
+            type="button"
+            data-open-ai
+            data-open-ai-prompt="Quero ajuda para escolher meu tamanho ideal na VELNORA."
+            class="mt-4 flex w-full items-center justify-between border border-velnora-cream/25 bg-velnora-cream/5 px-3.5 py-2.5 text-[0.75rem] uppercase tracking-[0.1em] text-velnora-cream transition-colors hover:border-velnora-terracotta-bright hover:bg-velnora-terracotta cursor-pointer"
+          >
+            <span>Testar com minhas medidas agora</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const form = document.querySelector('[data-ai-banner-form]');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('#velnora-ai-banner-input');
+      const value = input && 'value' in input ? String(input.value).trim() : '';
+      const prompt =
+        value ||
+        'Tenho 1,78m e 76kg. Qual tamanho de jaqueta em estoque veste melhor em mim?';
+
+      window.dispatchEvent(
+        new CustomEvent('bacchi:open-ai', { detail: { prompt } })
+      );
+
+      if (input && 'value' in input) {
+        input.value = '';
+      }
+    });
+  })();
+</script>

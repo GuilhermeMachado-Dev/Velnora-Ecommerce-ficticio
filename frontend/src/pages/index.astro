@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroCarousel from '../components/islands/HeroCarousel';
 import CategoryShowcase from '../components/astro/CategoryShowcase.astro';
 import CatalogExplorer from '../components/islands/CatalogExplorer';
+import AiConsultantBanner from '../components/astro/AiConsultantBanner.astro';
 import {
   getServerApiUrl,
   type ProductListItem,
@@ -95,55 +96,10 @@ const faqs = [
   </section>
 
   <!-- ========================================================================
-       4. AI PERSONAL SHOPPER BANNER (Deep Forest Emerald Spotlight)
+       DOBRA 4 · CONSULTOR IA VELNORA (Input Direto + Preview Real Conectado ao Estoque)
        ======================================================================== -->
   <section class="relative border-t border-velnora-forest/15 px-5 py-12 md:px-[1.875rem] md:py-16">
-    <div class="mx-auto max-w-[1440px]">
-      <div class="grid grid-cols-1 gap-8 border border-velnora-forest bg-velnora-forest p-6 sm:p-10 text-velnora-cream lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-flex items-center gap-2 auralis-counter text-[0.6875rem] text-velnora-terracotta">
-            <span class="auralis-dot" aria-hidden="true"></span>
-            ATENDIMENTO PERSONALIZADO · IA CONECTADA AO ESTOQUE
-          </span>
-          <h2 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] text-velnora-cream">
-            Não sabe qual tamanho ou peça escolher?
-          </h2>
-          <p class="auralis-body max-w-[54ch] text-[0.9375rem] text-velnora-cream/80">
-            Informe sua altura, peso ou ocasião para o Consultor VELNORA. Ele lê a tabela real de medidas, sugere apenas tamanhos em estoque e simula o frete na hora.
-          </p>
-        </div>
-
-        <div class="lg:col-span-5 flex flex-col gap-2.5">
-          <button
-            type="button"
-            data-open-ai
-            data-open-ai-prompt="Tenho 1,78m e 75kg. Quais jaquetas e camisetas em estoque você indica para mim?"
-            class="auralis-btn-terracotta w-full justify-between"
-          >
-            <span>Descobrir meu tamanho ideal</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-          <button
-            type="button"
-            data-open-ai
-            data-open-ai-prompt="Quero montar um look completo da VELNORA. Quais peças combinam?"
-            class="flex w-full items-center justify-between border border-velnora-cream/30 bg-velnora-cream/5 px-6 py-3 text-[0.875rem] text-velnora-cream transition-colors hover:bg-velnora-cream/15 cursor-pointer"
-          >
-            <span>Montar look completo com IA</span>
-            <span class="auralis-dot" aria-hidden="true"></span>
-          </button>
-          <button
-            type="button"
-            data-open-ai
-            data-open-ai-prompt="Simule o frete para o CEP 01310-100"
-            class="flex w-full items-center justify-between border border-velnora-cream/30 bg-velnora-cream/5 px-6 py-3 text-[0.875rem] text-velnora-cream transition-colors hover:bg-velnora-cream/15 cursor-pointer"
-          >
-            <span>Simular frete e prazo pelo CEP</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <AiConsultantBanner products={products} />
   </section>
 
   <!-- ========================================================================
