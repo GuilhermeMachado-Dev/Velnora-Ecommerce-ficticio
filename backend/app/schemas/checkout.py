@@ -1,11 +1,19 @@
 from __future__ import annotations
 
+import re
 import uuid
 from datetime import datetime
 from decimal import Decimal
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+_EMAIL_REGEX = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
+_VALID_UFS = {
+    "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO",
+    "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI",
+    "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO",
+}
 
 
 class CartItemIn(BaseModel):
@@ -17,6 +25,14 @@ class ShippingQuoteIn(BaseModel):
     cep: str = Field(..., min_length=8, max_length=9)
     total_weight_grams: int = Field(default=600, ge=50, le=50000)
     subtotal: Decimal = Field(default=Decimal("0.00"), ge=0)
+
+    @field_validator("cep")
+    @classmethod
+    def validate_cep(cls, value: str) -> str:
+        digits = re.sub(r"\D", "", value)
+        if len(digits) != 8:
+            raise ValueError("Informe um CEP válido com 8 dígitos.")
+        return f"{digits[:5]}-{digits[5:]}"
 
 
 class ShippingOptionOut(BaseModel):
@@ -46,6 +62,22 @@ class ShippingAddressIn(BaseModel):
     city: str = Field(..., min_length=2, max_length=120)
     state: str = Field(..., min_length=2, max_length=2)
 
+    @field_validator("cep")
+    @classmethod
+    def validate_cep(cls, value: str) -> str:
+        digits = re.sub(r"\D", "", value)
+        if len(digits) != 8:
+            raise ValueError("Informe um CEP válido com 8 dígitos.")
+        return f"{digits[:5]}-{digits[5:]}"
+
+    @field_validator("state")
+    @classmethod
+    def validate_state(cls, value: str) -> str:
+        uf = value.strip().upper()
+        if uf not in _VALID_UFS:
+            raise ValueError("UF inválida. Informe uma sigla de estado brasileiro válida.")
+        return uf
+
 
 class OrderCreateIn(BaseModel):
     customer_name: str = Field(..., min_length=2, max_length=160)
@@ -54,7 +86,15 @@ class OrderCreateIn(BaseModel):
     shipping_address: ShippingAddressIn
     shipping_method: Literal["PAC", "SEDEX"] = "PAC"
     payment_method: Literal["pix", "credit_card"] = "pix"
-    items: list[CartItemIn] = Field(..., min_length=1)
+    items: list[CartItemIn] = Field(..., min_length=1, max_length=30)
+
+    @field_validator("customer_email")
+    @classmethod
+    def validate_email(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if not _EMAIL_REGEX.match(cleaned):
+            raise ValueError("Informe um endereço de e-mail válido.")
+        return cleaned
 
 
 class OrderItemOut(BaseModel):

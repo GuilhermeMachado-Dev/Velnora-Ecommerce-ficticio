@@ -1,15 +1,23 @@
 from __future__ import annotations
 
+import logging
+import secrets
 import uuid
+from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
+from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import func, select, update
+from fastapi import APIRouter, Depends, HTTPException, Request
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.config import load_store_config
+from app.core.cache import cache_service
+from app.core.config import get_settings, load_store_config
 from app.core.database import get_db
+from app.core.security import extract_token_from_request, get_client_ip, require_admin, verify_admin_token
+
+logger = logging.getLogger(__name__)
 from app.models import Order, OrderItem, ProductVariant
 from app.providers.payment.mock_pix import payment_provider
 from app.providers.shipping.mock_shipping import shipping_provider
@@ -79,7 +87,21 @@ async def _load_order(db: AsyncSession, order_id: uuid.UUID) -> Order | None:
 
 
 @router.post("/shipping-quote", response_model=ShippingQuoteOut)
-async def get_shipping_quote(payload: ShippingQuoteIn) -> ShippingQuoteOut:
+async def get_shipping_quote(
+    payload: ShippingQuoteIn,
+    request: Request,
+) -> ShippingQuoteOut:
+    client_ip = get_client_ip(request)
+    allowed, _ = await cache_service.check_rate_limit(
+        key=f"checkout:quote:{client_ip}",
+        max_requests=40,
+        window_seconds=60,
+    )
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Muitas consultas de frete. Aguarde alguns segundos.",
+        )
     try:
         return shipping_provider.quote(
             cep=payload.cep,
@@ -93,8 +115,20 @@ async def get_shipping_quote(payload: ShippingQuoteIn) -> ShippingQuoteOut:
 @router.post("/orders", response_model=OrderOut, status_code=201)
 async def create_order(
     payload: OrderCreateIn,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> OrderOut:
+    client_ip = get_client_ip(request)
+    allowed, _ = await cache_service.check_rate_limit(
+        key=f"checkout:order:{client_ip}",
+        max_requests=15,
+        window_seconds=300,
+    )
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Muitos pedidos em pouco tempo. Aguarde alguns minutos.",
+        )
     # Aggregate duplicate variant_ids defensively
     qty_by_variant: dict[uuid.UUID, int] = {}
     for item in payload.items:
@@ -154,8 +188,8 @@ async def create_order(
 
     total = (subtotal - discount + shipping_cost).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
-    order_count = await db.scalar(select(func.count(Order.id)))
-    order_number = f"ORD-{1001 + int(order_count or 0)}"
+    # Collision-resistant order number safe under concurrent checkouts
+    order_number = f"BAC-{datetime.now(timezone.utc).strftime('%y%m%d')}-{secrets.token_hex(3).upper()}"
 
     payment_payload = payment_provider.create_charge(
         order_number=order_number,
@@ -203,6 +237,7 @@ async def create_order(
 @router.get("/{order_id}", response_model=OrderOut)
 async def get_order(
     order_id: uuid.UUID,
+    _admin: dict[str, Any] = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> OrderOut:
     order = await _load_order(db, order_id)
@@ -214,12 +249,27 @@ async def get_order(
 @router.post("/{order_id}/simulate-payment", response_model=SimulatePaymentOut)
 async def simulate_payment_approval(
     order_id: uuid.UUID,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> SimulatePaymentOut:
     """
     Demo webhook simulator: atomically validates & decrements stock_quantity for each SKU
     and transitions the order to `paid` within a single SQL transaction.
+    In production, blocked unless explicitly enabled AND authenticated as Admin.
     """
+    settings = get_settings()
+    if not settings.allow_demo_payment_simulation:
+        raise HTTPException(
+            status_code=403,
+            detail="Simulação de pagamento desabilitada neste ambiente.",
+        )
+    if settings.is_production:
+        token = extract_token_from_request(request)
+        if not token or verify_admin_token(token) is None:
+            raise HTTPException(
+                status_code=403,
+                detail="Em produção, a aprovação simulada exige autenticação administrativa.",
+            )
     order = await _load_order(db, order_id)
     if order is None:
         raise HTTPException(status_code=404, detail="Pedido não encontrado.")
@@ -274,7 +324,11 @@ async def simulate_payment_approval(
         raise
     except Exception as exc:
         await db.rollback()
-        raise HTTPException(status_code=500, detail=f"Erro na transação de pagamento: {exc}") from exc
+        logger.exception("Payment transaction failed for order %s: %s", order_id, exc)
+        raise HTTPException(
+            status_code=500,
+            detail="Erro interno ao processar a transação de pagamento. Tente novamente.",
+        ) from exc
 
     db.expire_all()
     refreshed = await _load_order(db, order_id)

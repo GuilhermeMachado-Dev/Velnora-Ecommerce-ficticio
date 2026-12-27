@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import logging
 import re
-from collections import defaultdict
+import time
+from collections import OrderedDict
 from decimal import Decimal
 from typing import Any
 
@@ -16,9 +17,37 @@ from app.schemas.chat import ChatResponseOut, RecommendedSkuOut
 
 logger = logging.getLogger(__name__)
 
-# Lightweight in-memory session history for multi-turn demo conversations
-_SESSION_HISTORY: dict[str, list[BaseMessage]] = defaultdict(list)
+# Bounded LRU + TTL in-memory session history (prevents unbounded memory growth)
+_SESSION_HISTORY: OrderedDict[str, tuple[float, list[BaseMessage]]] = OrderedDict()
 MAX_HISTORY_MESSAGES = 10
+MAX_ACTIVE_SESSIONS = 500
+SESSION_TTL_SECONDS = 1800  # 30 minutes
+
+
+def _get_session_history(session_id: str) -> list[BaseMessage]:
+    now = time.monotonic()
+    # Evict expired sessions
+    expired = [k for k, (ts, _) in _SESSION_HISTORY.items() if now - ts > SESSION_TTL_SECONDS]
+    for k in expired:
+        _SESSION_HISTORY.pop(k, None)
+
+    entry = _SESSION_HISTORY.get(session_id)
+    if entry is None:
+        return []
+    _SESSION_HISTORY.move_to_end(session_id)
+    return list(entry[1][-MAX_HISTORY_MESSAGES:])
+
+
+def _append_session_history(session_id: str, user_msg: str, ai_msg: str) -> None:
+    now = time.monotonic()
+    existing = _SESSION_HISTORY.get(session_id)
+    msgs = list(existing[1]) if existing else []
+    msgs.append(HumanMessage(content=user_msg))
+    msgs.append(AIMessage(content=ai_msg))
+    _SESSION_HISTORY[session_id] = (now, msgs[-MAX_HISTORY_MESSAGES:])
+    _SESSION_HISTORY.move_to_end(session_id)
+    while len(_SESSION_HISTORY) > MAX_ACTIVE_SESSIONS:
+        _SESSION_HISTORY.popitem(last=False)
 
 
 def _build_system_prompt() -> str:
@@ -220,7 +249,7 @@ async def run_ai_seller(
         )
         llm_with_tools = llm.bind_tools(tools)
 
-        history = list(_SESSION_HISTORY[session_id][-MAX_HISTORY_MESSAGES:])
+        history = _get_session_history(session_id)
         messages: list[BaseMessage] = [
             SystemMessage(content=_build_system_prompt()),
             *history,
@@ -258,9 +287,7 @@ async def run_ai_seller(
         if not final_text:
             return await _run_local_fallback(db=db, message=message)
 
-        _SESSION_HISTORY[session_id].append(HumanMessage(content=message))
-        _SESSION_HISTORY[session_id].append(AIMessage(content=final_text))
-        _SESSION_HISTORY[session_id] = _SESSION_HISTORY[session_id][-MAX_HISTORY_MESSAGES:]
+        _append_session_history(session_id, message, final_text)
 
         return ChatResponseOut(
             reply=final_text,

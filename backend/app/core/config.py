@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,8 @@ STORE_CONFIG_CANDIDATES = [
     BACKEND_DIR / "store_config.json",
     ROOT_DIR / "store_config.json",
 ]
+
+_EPHEMERAL_FALLBACK_SECRET = secrets.token_urlsafe(48)
 
 
 def _normalize_database_url(raw_url: str) -> str:
@@ -42,11 +45,22 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    app_env: str = "development"
     database_url: str = ""
     redis_url: str = "redis://localhost:6379/0"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
+
+    # Strict CORS configuration (never wildcard *.vercel.app)
     cors_origins: str = "http://localhost:4321,http://127.0.0.1:4321,http://localhost:3000"
+    cors_allowed_origin_regex: str = ""
+
+    # Admin authentication & security controls
+    admin_username: str = "admin"
+    admin_password: str = "bacchi-admin-2026"
+    admin_secret_key: str = ""
+    admin_session_ttl_seconds: int = 43200  # 12 hours
+    allow_demo_payment_simulation: bool = True
 
     @property
     def cors_origin_list(self) -> list[str]:
@@ -55,6 +69,21 @@ class Settings(BaseSettings):
     @property
     def is_vercel(self) -> bool:
         return bool(os.environ.get("VERCEL"))
+
+    @property
+    def is_production(self) -> bool:
+        return (
+            self.app_env.strip().lower() == "production"
+            or os.environ.get("VERCEL_ENV", "").strip().lower() == "production"
+        )
+
+    @property
+    def effective_admin_secret(self) -> str:
+        if self.admin_secret_key.strip():
+            return self.admin_secret_key.strip()
+        if self.is_production:
+            return _EPHEMERAL_FALLBACK_SECRET
+        return "bacchi-dev-local-secret-change-in-production"
 
     @property
     def resolved_database_url(self) -> str:
@@ -89,7 +118,7 @@ def load_store_config() -> dict[str, Any]:
     return {
         "brand_name": "BACCHI",
         "brand_subtitle": "Bacchi Studio",
-        "tagline": "Dark Luxury & Streetwear Contemporâneo com Atendimento Inteligente",
+        "tagline": "Moda Contemporânea & Streetwear Arquitetônico",
         "currency": "BRL",
         "rules": {
             "pix_discount_percent": 5,
