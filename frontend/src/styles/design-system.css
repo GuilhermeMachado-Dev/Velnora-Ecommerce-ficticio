@@ -5,46 +5,55 @@
 @tailwind utilities;
 
 /* ============================================================================
-   BACCHI × HANZO DESIGN SYSTEM — Obsidian Black & Scorpion Crimson Tokens
-   Crisp hairline borders, vivid obsidian-crimson atmosphere, Inter Display +
-   Instrument Serif Italic, and mobile-first luxury polish.
+   VELNORA × AURALIS DESIGN SYSTEM
+   Warm Ivory Canvas (#FBF8F1), Deep Botanical Forest Green (#13463A),
+   Warm Terracotta Copper (#B57249), Soft Linen Surfaces (#F3ECE0),
+   Architectural 0px Geometry, Google Sans Flex + Onest Typography
    ============================================================================ */
 :root {
-  --bg-field: #060608;
-  --bg-elevated: #101015;
-  --bg-elevated-2: #17171f;
-  --bg-dark-frame: #0c0c11;
-  --bg-glass: rgba(14, 14, 19, 0.86);
-  --bg-glass-strong: rgba(10, 10, 14, 0.94);
+  --background: #FBF8F1;
+  --foreground: #13463A;
 
-  --accent-crimson: #ee0b1f;
-  --accent-crimson-bright: #ff2438;
-  --accent-crimson-deep: #7a0712;
-  --accent-crimson-glow: rgba(238, 11, 31, 0.28);
-  --status-live: #16c60c;
+  --scene-backdrop: #FBF8F1;
+  --velnora-cream: #FBF8F1;
+  --velnora-sand: #F3ECE0;
+  --velnora-forest: #13463A;
+  --velnora-forest-dark: #0D342B;
+  --velnora-terracotta: #B57249;
 
-  --text-primary: #f7f7f9;
-  --text-secondary: rgba(247, 247, 249, 0.58);
-  --text-muted: rgba(247, 247, 249, 0.38);
+  --overlay-ink: #13463A;
+  --overlay-strong: rgba(19, 70, 58, 0.72);
+  --overlay-edge: rgba(19, 70, 58, 0.28);
+  --overlay-line: rgba(19, 70, 58, 0.14);
+  --overlay-glass: rgba(19, 70, 58, 0.045);
+  --overlay-scrim: rgba(251, 248, 241, 0.88);
+  --overlay-panel: rgba(255, 253, 248, 0.86);
+  --overlay-panel-strong: #F3ECE0;
+  --overlay-solid: #13463A;
+  --overlay-solid-ink: #FBF8F1;
+  --overlay-accent: #B57249;
 
-  --ring-subtle: rgba(255, 255, 255, 0.08);
-  --ring-hover: rgba(238, 11, 31, 0.45);
-  --hairline: rgba(255, 255, 255, 0.1);
-  --divider: rgba(255, 255, 255, 0.16);
+  --grain-opacity: 0.05;
 
-  --font-display: "Inter Display", "Inter", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Google Sans Flex", "Onest", system-ui, -apple-system, sans-serif;
+  --font-sans: "Onest", "Google Sans Flex", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --ease-hanzo: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-appear: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-auralis: cubic-bezier(0.22, 1, 0.36, 1);
+  --auralis-nav-h: 3.25rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --auralis-nav-h: 3rem;
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-field);
-    color: var(--text-primary);
+    background-color: var(--scene-backdrop);
+    color: var(--overlay-ink);
     font-family: var(--font-display);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -53,19 +62,17 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--bg-field);
-    color: var(--text-primary);
+    background-color: var(--scene-backdrop);
+    color: var(--overlay-ink);
     overflow-x: hidden;
-    font-feature-settings: "salt" on, "cv02" on;
   }
 
   ::selection {
-    background: var(--accent-crimson);
-    color: #050507;
+    background: var(--velnora-forest);
+    color: var(--velnora-cream);
   }
 }
 
-/* Hide scrollbars on mobile horizontal filter rails */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -75,405 +82,569 @@
 }
 
 /* ============================================================================
-   BACCHI ATMOSPHERE LAYERS: Rich Obsidian + Crimson Glows, Light Rays & Grain
+   VELNORA ATMOSPHERE: Warm Ivory Linen, Subtle Botanical Sage & Terracotta
+   Light Diffusion, Architectural Hairline Grid & Delicate Paper Grain
    ============================================================================ */
-.hanzo-atmosphere {
+.auralis-scene {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  background: linear-gradient(180deg, #FBF8F1 0%, #F7F2E7 54%, #F2EBDD 100%);
 }
 
-.hanzo-page-gradient {
+.auralis-sky-bloom {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(90% 55% at 85% 0%, rgba(238, 11, 31, 0.28) 0%, rgba(150, 8, 22, 0.11) 36%, transparent 70%),
-    radial-gradient(75% 50% at 8% 42%, rgba(190, 10, 28, 0.16) 0%, rgba(95, 6, 16, 0.05) 42%, transparent 72%),
-    radial-gradient(85% 50% at 80% 96%, rgba(238, 11, 31, 0.18) 0%, transparent 68%),
-    linear-gradient(180deg, #0d090b 0%, #07070a 48%, #090608 100%);
+    radial-gradient(60% 45% at 84% 12%, rgba(181, 114, 73, 0.11) 0%, rgba(181, 114, 73, 0.03) 45%, transparent 72%),
+    radial-gradient(55% 48% at 14% 68%, rgba(19, 70, 58, 0.07) 0%, transparent 70%),
+    radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, 0.65) 0%, transparent 65%);
 }
 
-.hanzo-light-ray {
+.auralis-wireframe {
   position: absolute;
-  width: 78vmax;
-  height: 20vmax;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.04) 26%,
-    rgba(238, 11, 31, 0.16) 52%,
-    rgba(255, 255, 255, 0.03) 76%,
-    transparent 100%
-  );
-  filter: blur(42px);
-  transform-origin: center;
-  opacity: 0.78;
-  animation: hanzo-ray-drift 18s ease-in-out infinite alternate;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(to right, rgba(19, 70, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 70, 58, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 15%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 15%, transparent 82%);
 }
 
-.hanzo-light-ray--a {
-  top: -6vmax;
-  right: -14vmax;
-  transform: rotate(-30deg);
-}
-
-.hanzo-light-ray--b {
-  top: 42vh;
-  left: -20vmax;
-  width: 65vmax;
-  opacity: 0.55;
-  transform: rotate(-26deg);
-  animation-delay: -7s;
-  animation-duration: 24s;
-}
-
-.hanzo-grain {
+.auralis-grain {
   position: fixed;
   inset: 0;
-  z-index: 1;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
 }
 
-@keyframes hanzo-ray-drift {
-  0% {
-    transform: rotate(-30deg) translate3d(0, 0, 0) scale(1);
+/* ============================================================================
+   TYPOGRAPHY SCALE
+   ============================================================================ */
+.auralis-display {
+  font-family: var(--font-display);
+  font-weight: 200;
+  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.auralis-h1 {
+  font-family: var(--font-display);
+  font-weight: 200;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.auralis-h2 {
+  font-family: var(--font-display);
+  font-weight: 200;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.auralis-caps {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.auralis-body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.auralis-wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  line-height: 1;
+}
+
+.auralis-counter {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ============================================================================
+   SURFACES (Architectural 0px Radius, Warm Cream Panels & Hairlines)
+   ============================================================================ */
+.auralis-header {
+  background: var(--overlay-scrim);
+  border-bottom: 1px solid var(--overlay-line);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.auralis-glass {
+  background: var(--overlay-glass);
+  border: 1px solid var(--overlay-line);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.auralis-panel {
+  background: var(--overlay-panel);
+  border: 1px solid var(--overlay-line);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.auralis-panel-strong {
+  background: var(--overlay-panel-strong);
+  border: 1px solid var(--overlay-edge);
+}
+
+.auralis-form-bar {
+  background: #FFFFFF;
+  border: 1px solid var(--overlay-edge);
+}
+
+.auralis-ink-card {
+  background: #FFFFFF;
+  color: var(--velnora-forest);
+  border: 1px solid var(--overlay-line);
+}
+
+/* ============================================================================
+   ACTIONS & INTERACTIVE CONTROLS
+   ============================================================================ */
+.auralis-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: var(--velnora-forest);
+  color: var(--velnora-cream);
+  border: 1px solid var(--velnora-forest);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-auralis), border-color 0.25s var(--ease-auralis), opacity 0.25s var(--ease-auralis);
+}
+
+.auralis-btn-solid:hover {
+  background: var(--velnora-forest-dark);
+  border-color: var(--velnora-forest-dark);
+}
+
+.auralis-btn-solid:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.auralis-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--velnora-forest);
+  border: 1px solid var(--overlay-edge);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s var(--ease-auralis), border-color 0.25s var(--ease-auralis);
+}
+
+.auralis-btn-glass:hover {
+  background: var(--velnora-sand);
+  border-color: var(--velnora-forest);
+}
+
+.auralis-btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: var(--velnora-forest);
+  color: var(--velnora-cream);
+  border: 1px solid var(--velnora-forest);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-auralis), border-color 0.25s var(--ease-auralis);
+}
+
+.auralis-btn-ink:hover {
+  background: var(--velnora-terracotta);
+  border-color: var(--velnora-terracotta);
+}
+
+.auralis-btn-ink:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.auralis-btn-terracotta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: var(--velnora-terracotta);
+  color: var(--velnora-cream);
+  border: 1px solid var(--velnora-terracotta);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.25s var(--ease-auralis);
+}
+
+.auralis-btn-terracotta:hover {
+  opacity: 0.9;
+}
+
+.auralis-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--overlay-line);
+  color: var(--velnora-forest);
+  padding: 0.5rem 0.875rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.auralis-input {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--overlay-edge);
+  color: var(--velnora-forest);
+  padding: 0.7rem 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.2;
+  outline: none;
+  transition: border-color 0.25s var(--ease-auralis), box-shadow 0.25s var(--ease-auralis);
+}
+
+.auralis-input::placeholder {
+  color: rgba(19, 70, 58, 0.42);
+}
+
+.auralis-input:focus {
+  border-color: var(--velnora-terracotta);
+  box-shadow: 0 0 0 2px rgba(181, 114, 73, 0.14);
+}
+
+.auralis-stat {
+  border-left: 2px solid var(--velnora-terracotta);
+  padding-left: 0.875rem;
+}
+
+/* ============================================================================
+   VELNORA LIVE DOT & MOTION
+   ============================================================================ */
+.auralis-dot {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  flex-shrink: 0;
+  background-color: var(--velnora-terracotta);
+  animation: auralis-dot-pulse 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+@keyframes auralis-dot-pulse {
+  from {
+    opacity: 1;
   }
-  100% {
-    transform: rotate(-25deg) translate3d(-4%, 6%, 0) scale(1.06);
+  to {
+    opacity: 0.3;
+  }
+}
+
+@keyframes auralis-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auralis-enter {
+  animation: auralis-fade-in 0.65s var(--ease-auralis) both;
+}
+
+/* ============================================================================
+   FAQ ACCORDION
+   ============================================================================ */
+.auralis-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+.auralis-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.auralis-faq-item[open] .auralis-faq-plus {
+  transform: rotate(45deg);
+  border-color: var(--velnora-terracotta);
+  color: var(--velnora-terracotta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auralis-dot,
+  .auralis-enter,
+  .velnora-char,
+  .velnora-hero-light,
+  .velnora-marquee-track {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
   }
 }
 
 /* ============================================================================
-   HANZO TYPOGRAPHY PRESETS
+   VELNORA HIGH-CRAFT FUSION (AURALIS ATMOSPHERE × HANZO EDITORIAL MOTION)
    ============================================================================ */
-.hanzo-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  line-height: 1.04;
-}
-
-.hanzo-h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-}
-
-.hanzo-numeral {
-  font-family: var(--font-display);
-  font-weight: 300;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
-}
-
-.hanzo-eyebrow {
-  font-family: var(--font-serif);
+.velnora-serif {
+  font-family: "Instrument Serif", Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
-/* Split-letter blur-in hero reveal */
-.hanzo-char {
+.velnora-hero-stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(72% 65% at 88% 12%, rgba(181, 114, 73, 0.34) 0%, rgba(181, 114, 73, 0.08) 42%, transparent 74%),
+    radial-gradient(60% 58% at 10% 92%, rgba(28, 102, 84, 0.42) 0%, rgba(19, 70, 58, 0.12) 48%, transparent 76%),
+    linear-gradient(135deg, #09241D 0%, #103A30 48%, #0C2E26 100%);
+  border: 1px solid rgba(251, 248, 241, 0.14);
+  box-shadow:
+    0 0 0 8px rgba(19, 70, 58, 0.075),
+    0 32px 80px -16px rgba(9, 36, 29, 0.38),
+    inset 0 1px 0 rgba(251, 248, 241, 0.18);
+}
+
+.velnora-hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(to right, rgba(251, 248, 241, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 248, 241, 0.18) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 20%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, black 20%, transparent 85%);
+}
+
+.velnora-hero-light {
+  position: absolute;
+  inset: -16%;
+  width: 132%;
+  height: 132%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  filter: sepia(0.55) hue-rotate(-14deg) saturate(1.4);
+}
+
+.velnora-hero-light--a {
+  opacity: 0.24;
+  mix-blend-mode: screen;
+  animation: velnora-drift-a 22s ease-in-out infinite alternate;
+}
+
+.velnora-hero-light--b {
+  opacity: 0.18;
+  mix-blend-mode: plus-lighter;
+  animation: velnora-drift-b 28s ease-in-out infinite alternate;
+}
+
+@keyframes velnora-drift-a {
+  0% { transform: translate3d(-2%, -1.5%, 0) scale(1.02); }
+  100% { transform: translate3d(2%, 1.5%, 0) scale(1.07); }
+}
+
+@keyframes velnora-drift-b {
+  0% { transform: translate3d(2%, -1%, 0) scale(1.05); }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.0); }
+}
+
+/* Auralis Staggered Blur-Lift Character Reveal */
+.velnora-char {
   display: inline-block;
   opacity: 0;
-  filter: blur(8px);
-  transform: translateY(12px);
-  animation: hanzo-char-in 0.68s var(--ease-hanzo) forwards;
-  animation-delay: calc(var(--char-i, 0) * 28ms + 100ms);
-  will-change: transform, opacity, filter;
+  filter: blur(10px);
+  transform: translate3d(0, 26%, 0);
+  animation: velnora-char-in 0.85s var(--ease-auralis) forwards;
+  animation-delay: calc(var(--char-i, 0) * 28ms + var(--char-offset, 60ms));
 }
 
-@keyframes hanzo-char-in {
+@keyframes velnora-char-in {
   to {
     opacity: 1;
     filter: blur(0px);
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* Navbar appear slide-in */
-.hanzo-nav-enter {
-  animation: hanzo-nav-slide 0.75s var(--ease-hanzo) both;
+/* Smooth Upward Editorial Rise */
+.velnora-rise {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: velnora-rise-in 0.8s var(--ease-auralis) forwards;
+  animation-delay: var(--rise-delay, 0ms);
 }
 
-@keyframes hanzo-nav-slide {
-  from {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
+@keyframes velnora-rise-in {
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* Word-by-word scroll reveal lead */
-.hanzo-reveal-word {
-  opacity: 0.22;
-  transition: opacity 0.35s ease, color 0.35s ease;
+/* Hanzo Hand-Drawn SVG Scribble Path */
+.velnora-scribble path {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  transition: stroke-dashoffset 1.3s var(--ease-auralis) 0.35s;
 }
-
-.hanzo-reveal-word.is-lit {
-  opacity: 1;
-}
-
-/* ============================================================================
-   CRISP LUXURY SURFACES, HAIRLINE BORDERS, PILLS & BUTTONS (ZERO MUDDY HALOS)
-   ============================================================================ */
-.hanzo-surface {
-  background: linear-gradient(180deg, rgba(22, 22, 29, 0.92) 0%, rgba(14, 14, 19, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 12px 32px rgba(0, 0, 0, 0.48);
-}
-
-.hanzo-glass {
-  background-color: var(--bg-glass);
-  -webkit-backdrop-filter: blur(20px) saturate(1.25);
-  backdrop-filter: blur(20px) saturate(1.25);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 20px 50px rgba(0, 0, 0, 0.68);
-}
-
-.hanzo-pill {
-  border-radius: 999px;
-  background-color: rgba(17, 17, 23, 0.88);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 6px 18px rgba(0, 0, 0, 0.42);
-  transition: transform 0.25s var(--ease-hanzo), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hanzo-pill:hover {
-  border-color: rgba(238, 11, 31, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 10px 24px rgba(238, 11, 31, 0.18);
-}
-
-.hanzo-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 18px 11px 20px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent-crimson-bright) 0%, #c40617 100%);
-  color: #ffffff;
-  font-weight: 500;
-  font-size: 13.5px;
-  letter-spacing: -0.015em;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 10px 26px rgba(238, 11, 31, 0.34);
-  transition: transform 0.25s var(--ease-hanzo), box-shadow 0.25s ease, background 0.25s ease;
-  cursor: pointer;
-}
-
-@media (min-width: 640px) {
-  .hanzo-btn-primary {
-    gap: 10px;
-    padding: 13px 22px 13px 26px;
-    font-size: 15px;
-  }
-}
-
-.hanzo-btn-primary:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(135deg, #ff3447 0%, var(--accent-crimson) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 14px 34px rgba(238, 11, 31, 0.45);
-}
-
-.hanzo-btn-primary:active {
-  transform: translateY(0) scale(0.985);
-}
-
-.hanzo-btn-primary .hanzo-btn-arrow {
-  transition: transform 0.25s var(--ease-hanzo);
-}
-
-.hanzo-btn-primary:hover .hanzo-btn-arrow {
-  transform: translate(3px, -2px);
-}
-
-.hanzo-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 18px 11px 20px;
-  border-radius: 999px;
-  background-color: rgba(23, 23, 31, 0.9);
-  color: var(--text-primary);
-  font-weight: 500;
-  font-size: 13.5px;
-  letter-spacing: -0.015em;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 8px 22px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s var(--ease-hanzo), border-color 0.25s ease, box-shadow 0.25s ease;
-  cursor: pointer;
-}
-
-@media (min-width: 640px) {
-  .hanzo-btn-secondary {
-    gap: 10px;
-    padding: 13px 22px 13px 24px;
-    font-size: 15px;
-  }
-}
-
-.hanzo-btn-secondary:hover {
-  transform: translateY(-2px);
-  border-color: rgba(238, 11, 31, 0.55);
-  box-shadow: 0 12px 28px rgba(238, 11, 31, 0.18);
-}
-
-/* Signature Hanzo Tilted Process Cards (Desktop tilt, crisp upright on mobile) */
-.hanzo-tilted-card {
-  transition: transform 0.45s var(--ease-hanzo), border-color 0.3s ease, box-shadow 0.35s ease;
-  will-change: transform;
-}
-
-.hanzo-tilted-1 {
-  transform: rotate(-3.5deg);
-}
-.hanzo-tilted-2 {
-  transform: rotate(2.2deg);
-}
-.hanzo-tilted-3 {
-  transform: rotate(-2.4deg);
-}
-
-@media (max-width: 1023px) {
-  .hanzo-tilted-1,
-  .hanzo-tilted-2,
-  .hanzo-tilted-3 {
-    transform: rotate(0deg);
-  }
-}
-
-.hanzo-tilted-card:hover {
-  transform: rotate(0deg) translateY(-6px);
-  border-color: rgba(238, 11, 31, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 20px 44px rgba(238, 11, 31, 0.16);
-}
-
-/* ============================================================================
-   INFINITE EDITORIAL TICKER / MARQUEE INSIDE DARK FRAME
-   ============================================================================ */
-.hanzo-marquee-track {
-  display: flex;
-  gap: 16px;
-  width: max-content;
-  animation: hanzo-marquee 38s linear infinite;
-}
-
-.hanzo-marquee-wrap:hover .hanzo-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes hanzo-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-/* ============================================================================
-   HANZO DRAWN SCRIBBLE PATH ANIMATION
-   ============================================================================ */
-.hanzo-scribble path {
-  stroke-dasharray: 640;
-  stroke-dashoffset: 640;
-  transition: stroke-dashoffset 1.35s var(--ease-hanzo);
-}
-
-.hanzo-scribble.is-drawn path {
+.velnora-scribble.is-drawn path {
   stroke-dashoffset: 0;
 }
 
-/* ============================================================================
-   HANZO PULSE STATUS DOT & SCROLLBARS
-   ============================================================================ */
-.hanzo-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background-color: var(--status-live);
-  box-shadow: 0 0 0 0 rgba(22, 198, 12, 0.6);
-  animation: hanzo-pulse 2.2s infinite;
+/* Hanzo Translucent Glass Surface on Deep Emerald */
+.velnora-emerald-glass {
+  background: rgba(251, 248, 241, 0.07);
+  border: 1px solid rgba(251, 248, 241, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-@media (min-width: 640px) {
-  .hanzo-status-dot {
-    width: 8px;
-    height: 8px;
-  }
+/* Hanzo Magnetic Primary CTA with Rotating Terracotta Arrow & Specular Shimmer */
+.velnora-btn-magnetic {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  background: #FBF8F1;
+  color: #13463A;
+  border: 1px solid rgba(251, 248, 241, 0.9);
+  padding: 0.55rem 0.6rem 0.55rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 0 6px rgba(251, 248, 241, 0.09), 0 16px 36px rgba(0, 0, 0, 0.28);
+  transition: transform 0.35s var(--ease-auralis), box-shadow 0.35s var(--ease-auralis), background-color 0.35s var(--ease-auralis);
+  cursor: pointer;
 }
 
-@keyframes hanzo-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(22, 198, 12, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(22, 198, 12, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(22, 198, 12, 0);
-  }
+.velnora-btn-magnetic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgba(181, 114, 73, 0.22) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--ease-auralis);
 }
 
-/* Custom sleek dark scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #060608;
-}
-::-webkit-scrollbar-thumb {
-  background: #23232c;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-crimson);
+.velnora-btn-magnetic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 8px rgba(181, 114, 73, 0.24), 0 22px 44px rgba(0, 0, 0, 0.35);
 }
 
-/* Custom floating cursor badge for product gallery cards */
-#hanzo-cursor-badge {
+.velnora-btn-magnetic:hover::after {
+  transform: translateX(120%);
+}
+
+.velnora-btn-magnetic .velnora-arrow-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: #B57249;
+  color: #FBF8F1;
+  font-size: 0.875rem;
+  transition: transform 0.35s var(--ease-auralis), background-color 0.35s var(--ease-auralis);
+}
+
+.velnora-btn-magnetic:hover .velnora-arrow-chip {
+  background: #13463A;
+  transform: rotate(45deg);
+}
+
+/* Infinite Kinetic Marquee */
+.velnora-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.25rem;
+  animation: velnora-marquee 30s linear infinite;
+}
+
+.velnora-marquee-wrap:hover .velnora-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes velnora-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Hanzo Floating Terracotta Gallery Cursor Badge */
+#velnora-cursor-badge {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 60;
+  z-index: 80;
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(-999px, -999px, 0) scale(0.85);
-  transition: opacity 0.2s ease, transform 0.12s linear;
+  transform: translate3d(-100px, -100px, 0) scale(0.85);
+  transition: opacity 0.2s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#hanzo-cursor-badge.is-visible {
+#velnora-cursor-badge.is-visible {
   opacity: 1;
 }
+

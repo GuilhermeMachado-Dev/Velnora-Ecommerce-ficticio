@@ -25,7 +25,7 @@ function renderFormattedText(text: string) {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} class="font-semibold text-white">
+        <strong key={idx} class="font-semibold text-velnora-forest">
           {part.slice(2, -2)}
         </strong>
       );
@@ -37,7 +37,7 @@ function renderFormattedText(text: string) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1 rounded-full bg-[#ee0b1f]/20 border border-[#ee0b1f]/50 px-2.5 py-0.5 text-xs font-medium text-[#ff4d5e] underline decoration-[#ee0b1f]/60 hover:bg-[#ee0b1f] hover:text-white transition"
+          class="inline-flex items-center gap-1 border border-velnora-terracotta bg-velnora-terracotta/10 px-2.5 py-0.5 text-xs font-medium text-velnora-terracotta underline underline-offset-2 hover:bg-velnora-terracotta hover:text-velnora-cream transition-colors"
         >
           Abrir Atendimento WhatsApp ↗
         </a>
@@ -137,59 +137,58 @@ export default function AiSellerWidget() {
   }
 
   return (
-    <div class="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end">
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
       {/* Chat Panel */}
       {isOpen && (
-        <div class="hanzo-glass mb-3 sm:mb-4 flex h-[min(540px,calc(100dvh-96px))] sm:h-[min(620px,calc(100vh-120px))] w-[calc(100vw-28px)] sm:w-[410px] flex-col overflow-hidden rounded-[22px] sm:rounded-[26px]">
-          {/* Header */}
-          <div class="flex items-center justify-between border-b border-white/10 bg-black/50 px-4 py-3 sm:px-5 sm:py-4">
-            <div class="flex items-center gap-2.5 sm:gap-3">
-              <div class="relative flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#ee0b1f]/40 bg-[#140709]">
-                <img src="/images/bacchi-scorpion.png" alt="Consultor Bacchi" class="h-4 w-4 sm:h-5 sm:w-5 object-contain" />
-                <span class="hanzo-status-dot absolute -bottom-0.5 -right-0.5 border-2 border-[#0e0e12]" />
-              </div>
+        <div class="mb-3 flex h-[min(560px,calc(100dvh-100px))] sm:h-[min(620px,calc(100vh-120px))] w-[calc(100vw-32px)] sm:w-[410px] flex-col overflow-hidden border border-velnora-forest/25 bg-velnora-cream shadow-2xl">
+          {/* Header (Deep Forest) */}
+          <div class="flex items-center justify-between border-b border-velnora-forest/20 bg-velnora-forest px-5 py-4 text-velnora-cream">
+            <div class="flex items-center gap-3">
+              <span class="auralis-dot" aria-hidden="true" />
               <div>
                 <div class="flex items-center gap-2">
-                  <h3 class="text-xs sm:text-sm font-semibold tracking-tight text-white">Consultor Bacchi</h3>
-                  <span class="rounded-full bg-[#ee0b1f]/15 border border-[#ee0b1f]/40 px-1.5 py-0.5 font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#ff3b4c]">
-                    IA + Live DB
+                  <h3 class="auralis-caps text-[0.8125rem] text-velnora-cream">Consultor Velnora</h3>
+                  <span class="border border-velnora-cream/25 px-1.5 py-0.5 auralis-counter text-[0.5625rem] text-velnora-terracotta">
+                    IA + LIVE DB
                   </span>
                 </div>
-                <p class="text-[10.5px] sm:text-[11px] text-white/50">Estoque real · Guia de medidas · Frete</p>
+                <p class="mt-0.5 text-[0.6875rem] font-light text-velnora-cream/75">
+                  Estoque real · Guia de medidas · Frete
+                </p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => closeChat()}
               aria-label="Minimizar chat"
-              class="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white/5 text-xs text-white/60 hover:bg-white/10 hover:text-white transition cursor-pointer"
+              class="flex h-8 w-8 items-center justify-center border border-velnora-cream/25 text-xs text-velnora-cream hover:bg-velnora-cream/10 transition-colors cursor-pointer"
             >
               ✕
             </button>
           </div>
 
           {/* Messages */}
-          <div ref={scrollRef} class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+          <div ref={scrollRef} class="flex-1 overflow-y-auto px-4 py-4 space-y-4 font-sans">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 class={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  class={`max-w-[88%] rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 text-[13px] sm:text-[13.5px] leading-relaxed whitespace-pre-line ${
+                  class={`max-w-[88%] px-3.5 py-2.5 text-[0.8125rem] leading-relaxed whitespace-pre-line ${
                     msg.role === 'user'
-                      ? 'bg-[#ee0b1f] text-white rounded-br-sm shadow-[0_8px_24px_rgba(238,11,31,0.28)]'
-                      : 'border border-white/10 bg-[#14141a] text-white/85 rounded-bl-sm'
+                      ? 'bg-velnora-forest text-velnora-cream font-normal'
+                      : 'border border-velnora-forest/15 bg-white text-velnora-forest font-normal'
                   }`}
                 >
-                  {renderFormattedText(msg.text)}
+                  {msg.role === 'user' ? msg.text : renderFormattedText(msg.text)}
                 </div>
 
-                {/* Clickable Recommended SKU Cards */}
+                {/* Recommended SKU Cards */}
                 {msg.recommended_skus && msg.recommended_skus.length > 0 && (
                   <div class="mt-2.5 w-full space-y-2">
-                    <p class="px-1 font-mono text-[10px] uppercase tracking-widest text-white/40">
-                      SKUs em estoque real ({msg.recommended_skus.length})
+                    <p class="auralis-counter text-[0.625rem] text-velnora-terracotta">
+                      SKUS EM ESTOQUE REAL ({msg.recommended_skus.length})
                     </p>
                     <div class="grid grid-cols-1 gap-2">
                       {msg.recommended_skus.map((sku) => {
@@ -197,11 +196,11 @@ export default function AiSellerWidget() {
                         return (
                           <div
                             key={sku.variant_id}
-                            class="flex items-center gap-2.5 sm:gap-3 rounded-xl sm:rounded-2xl border border-white/10 bg-[#0d0d12] p-2 sm:p-2.5 transition hover:border-[#ee0b1f]/50"
+                            class="flex items-center gap-3 border border-velnora-forest/15 bg-white p-2.5 text-velnora-forest"
                           >
                             <a
                               href={`/produtos/${sku.product_slug}`}
-                              class="h-12 w-10 sm:h-16 sm:w-14 shrink-0 overflow-hidden rounded-lg sm:rounded-xl border border-white/10 bg-black"
+                              class="h-16 w-14 shrink-0 overflow-hidden bg-velnora-sand"
                             >
                               <img
                                 src={sku.image_url || FALLBACK_IMAGE}
@@ -215,30 +214,30 @@ export default function AiSellerWidget() {
                             <div class="min-w-0 flex-1">
                               <a
                                 href={`/produtos/${sku.product_slug}`}
-                                class="block truncate text-xs font-medium text-white hover:text-[#ff2438]"
+                                class="block truncate font-display text-xs font-normal uppercase text-velnora-forest hover:text-velnora-terracotta"
                               >
                                 {sku.name}
                               </a>
-                              <div class="mt-0.5 flex items-center gap-1.5 text-[11px] text-white/55">
+                              <div class="mt-0.5 flex items-center gap-1.5 text-[0.6875rem] text-velnora-forest/65">
                                 <span
-                                  class="inline-block h-2 w-2 rounded-full border border-white/30"
+                                  class="inline-block h-2.5 w-2.5 border border-velnora-forest/30"
                                   style={{ backgroundColor: sku.color_hex }}
                                 />
                                 <span class="truncate">{sku.color}</span>
                                 <span>·</span>
-                                <span class="font-mono text-white/80">Tam. {sku.size}</span>
+                                <span class="font-mono text-velnora-forest">Tam. {sku.size}</span>
                               </div>
-                              <div class="mt-1.5 flex items-center justify-between gap-2">
-                                <span class="hanzo-numeral text-sm sm:text-base text-white">
+                              <div class="mt-2 flex items-center justify-between gap-2">
+                                <span class="font-display text-sm font-medium tabular-nums text-velnora-forest">
                                   {formatBRL(sku.price)}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => handleQuickAdd(sku)}
-                                  class={`rounded-full px-2.5 py-1 sm:px-3 text-[10.5px] sm:text-[11px] font-medium transition cursor-pointer ${
+                                  class={`px-3 py-1 font-display text-[0.6875rem] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
                                     justAdded
-                                      ? 'bg-emerald-500 text-black'
-                                      : 'bg-[#ee0b1f] text-white hover:bg-[#ff2438]'
+                                      ? 'bg-velnora-terracotta text-velnora-cream'
+                                      : 'bg-velnora-forest text-velnora-cream hover:bg-velnora-terracotta'
                                   }`}
                                 >
                                   {justAdded ? '✓ Na sacola' : '+ Adicionar'}
@@ -252,7 +251,7 @@ export default function AiSellerWidget() {
                   </div>
                 )}
 
-                <span class="mt-1 px-1 font-mono text-[10px] text-white/30">
+                <span class="mt-1 auralis-counter text-[0.5625rem] text-velnora-forest/45">
                   {msg.timestamp}
                 </span>
               </div>
@@ -260,28 +259,25 @@ export default function AiSellerWidget() {
 
             {loading && (
               <div class="flex items-start">
-                <div class="flex items-center gap-2 rounded-2xl border border-white/10 bg-[#14141a] px-4 py-3 text-xs text-white/60">
-                  <span class="inline-block h-2 w-2 animate-bounce rounded-full bg-[#ee0b1f]" />
-                  <span class="inline-block h-2 w-2 animate-bounce rounded-full bg-[#ee0b1f] [animation-delay:120ms]" />
-                  <span class="inline-block h-2 w-2 animate-bounce rounded-full bg-[#ee0b1f] [animation-delay:240ms]" />
-                  <span class="ml-1 font-mono text-[11px]">Consultando banco de SKUs...</span>
+                <div class="flex items-center gap-2.5 border border-velnora-forest/15 bg-white px-4 py-3 text-xs text-velnora-forest">
+                  <span class="auralis-dot" aria-hidden="true" />
+                  <span class="font-mono text-[0.6875rem]">Consultando banco de SKUs...</span>
                 </div>
               </div>
             )}
 
-            {/* Quick Prompt Suggestions on first turn */}
             {messages.length <= 1 && !loading && (
-              <div class="pt-1 space-y-1.5">
-                <p class="px-1 font-mono text-[10px] uppercase tracking-widest text-white/35">
-                  Sugestões rápidas
+              <div class="pt-1 space-y-2">
+                <p class="auralis-counter text-[0.625rem] text-velnora-forest/60">
+                  SUGESTÕES RÁPIDAS
                 </p>
-                <div class="flex flex-wrap gap-1.5">
+                <div class="flex flex-col gap-1.5">
                   {QUICK_PROMPTS.map((q) => (
                     <button
                       key={q}
                       type="button"
                       onClick={() => void sendMessage(q)}
-                      class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-left text-[11.5px] text-white/75 transition hover:border-[#ee0b1f]/60 hover:bg-[#ee0b1f]/10 hover:text-white cursor-pointer"
+                      class="border border-velnora-forest/15 bg-white px-3 py-2 text-left text-[0.75rem] font-normal text-velnora-forest transition-colors hover:border-velnora-terracotta hover:bg-velnora-sand cursor-pointer"
                     >
                       {q}
                     </button>
@@ -297,21 +293,21 @@ export default function AiSellerWidget() {
               e.preventDefault();
               void sendMessage();
             }}
-            class="border-t border-white/10 bg-black/55 p-2.5 sm:p-3"
+            class="border-t border-velnora-forest/15 bg-white p-3"
           >
-            <div class="flex items-center gap-2 rounded-full border border-white/15 bg-[#121218] pl-3.5 sm:pl-4 pr-1 sm:pr-1.5 py-1 sm:py-1.5 focus-within:border-[#ee0b1f]/70 transition">
+            <div class="flex items-stretch border border-velnora-forest/25 bg-velnora-cream">
               <input
                 type="text"
                 value={input}
                 onInput={(e) => setInput((e.currentTarget as HTMLInputElement).value)}
                 placeholder="Pergunte sobre peças, medidas ou frete..."
-                class="min-w-0 flex-1 bg-transparent text-sm text-white placeholder-white/40 outline-none"
+                class="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 font-sans text-sm font-normal text-velnora-forest placeholder:text-velnora-forest/45 outline-none"
                 disabled={loading}
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                class="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-[#ee0b1f] text-sm text-white transition hover:bg-[#ff2438] disabled:opacity-35 cursor-pointer"
+                class="bg-velnora-forest px-4 text-sm text-velnora-cream transition-colors hover:bg-velnora-terracotta disabled:opacity-35 cursor-pointer"
                 aria-label="Enviar mensagem"
               >
                 ↑
@@ -321,27 +317,15 @@ export default function AiSellerWidget() {
         </div>
       )}
 
-      {/* Floating Hanzo Status Pill Trigger (sleek 40px orb on mobile, expanded pill on desktop) */}
+      {/* Deep Forest + Terracotta Live Button Trigger */}
       <button
         type="button"
         onClick={() => toggleChat()}
-        aria-label="Abrir Consultor IA BACCHI"
-        class="group relative flex items-center gap-2.5 rounded-full border border-[#ee0b1f]/60 bg-[#120a0d]/95 p-1.5 sm:pl-2.5 sm:pr-5 sm:py-2 text-white shadow-[0_8px_24px_rgba(0,0,0,0.7),0_0_16px_rgba(238,11,31,0.2)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff2438] cursor-pointer"
+        aria-label="Abrir Consultor IA VELNORA"
+        class="auralis-btn-solid shadow-[0_12px_32px_rgba(19,70,58,0.28)]"
       >
-        <span class="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#1d070a] border border-[#ee0b1f]/45">
-          <img
-            src="/images/bacchi-scorpion.png"
-            alt="BACCHI IA"
-            class="h-4 w-4 sm:h-5 sm:w-5 object-contain transition-transform duration-300 group-hover:scale-110"
-          />
-          <span class="hanzo-status-dot absolute -top-0.5 -right-0.5 border-2 border-[#120a0d]" />
-        </span>
-        <div class="hidden sm:block text-left leading-tight">
-          <span class="block text-xs font-semibold tracking-tight text-white">Consultor IA</span>
-          <span class="block font-mono text-[10px] text-white/55">
-            {isOpen ? 'Minimizar' : 'Online · Medidas & Estoque'}
-          </span>
-        </div>
+        <span>{isOpen ? 'Minimizar IA' : 'Consultor IA'}</span>
+        <span class="auralis-dot" aria-hidden="true" />
       </button>
     </div>
   );

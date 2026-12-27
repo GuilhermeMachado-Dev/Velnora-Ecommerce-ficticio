@@ -10,13 +10,13 @@ export interface ChatMessage {
   timestamp: string;
 }
 
-const SESSION_KEY = 'bacchi_chat_session_v1';
+const SESSION_KEY = 'velnora_chat_session_v1';
 
 export function getOrCreateSessionId(): string {
   if (typeof window === 'undefined') return 'ssr-session';
   let id = window.localStorage.getItem(SESSION_KEY);
   if (!id) {
-    id = `bacchi-${Math.random().toString(36).slice(2, 10)}-${Date.now().toString(36)}`;
+    id = `velnora-${Math.random().toString(36).slice(2, 10)}-${Date.now().toString(36)}`;
     window.localStorage.setItem(SESSION_KEY, id);
   }
   return id;
@@ -31,7 +31,7 @@ export const $chatMessages = atom<ChatMessage[]>([
     id: 'welcome',
     role: 'assistant',
     text:
-      'Olá. Sou o **Consultor Bacchi**. Consulto nosso estoque real por SKU, calculo seu tamanho ideal pela tabela de medidas e simulo frete na hora. Como posso elevar seu visual hoje?',
+      'Olá. Sou o **Consultor Velnora**. Consulto nosso estoque real por SKU, calculo seu tamanho ideal pela tabela de medidas e simulo frete na hora. Como posso ajudar na sua escolha hoje?',
     timestamp: 'Agora',
   },
 ]);

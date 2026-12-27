@@ -24,118 +24,110 @@ export default function NavbarActions({ currentPath = '/' }: Props) {
   }, []);
 
   return (
-    <div class="relative flex items-center gap-1.5 sm:gap-2.5">
-      {/* Cart floating pill */}
+    <div class="relative flex items-center gap-4 md:gap-5">
+      {/* Inline Architectural Cart Trigger */}
       <button
         type="button"
         onClick={() => toggleCart()}
         aria-label="Abrir sacola de compras"
-        class="hanzo-pill relative flex h-9 sm:h-11 items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-4 text-xs sm:text-sm font-medium text-white cursor-pointer"
+        class="flex items-center gap-2 whitespace-nowrap font-display text-[0.875rem] font-normal uppercase tracking-[0.06em] leading-[1.1] text-velnora-forest transition-colors hover:text-velnora-terracotta cursor-pointer"
       >
         <svg
-          class="h-3.5 w-3.5 sm:h-[17px] sm:w-[17px] text-white/90"
-          viewBox="0 0 256 256"
-          fill="currentColor"
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
           aria-hidden="true"
         >
-          <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z" />
+          <path d="M6 8h12l-1 12H7L6 8z" />
+          <path d="M9 8V6a3 3 0 016 0v2" />
         </svg>
-        <span class="hidden sm:inline tracking-tight">Sacola</span>
+        <span class="hidden sm:inline">Sacola</span>
         <span
-          class={`flex h-4 min-w-[16px] sm:h-5 sm:min-w-[20px] items-center justify-center rounded-full px-1 sm:px-1.5 text-[10px] sm:text-[11px] font-semibold transition-all ${
+          class={`inline-flex min-w-[1.45rem] items-center justify-center border px-1.5 py-0.5 text-[0.75rem] tabular-nums leading-none transition-colors ${
             count > 0
-              ? 'bg-[#ee0b1f] text-white shadow-[0_0_12px_rgba(238,11,31,0.6)]'
-              : 'bg-white/10 text-white/60'
+              ? 'border-velnora-terracotta bg-velnora-terracotta text-velnora-cream font-normal'
+              : 'border-velnora-forest/25 bg-velnora-forest/5 text-velnora-forest font-light'
           }`}
         >
-          {count}
+          {String(count).padStart(2, '0')}
         </span>
       </button>
 
-      {/* Hanzo Signature 2-Line Round Menu Toggle Button */}
+      {/* Mobile 2-Bar Menu Toggle */}
       <button
         type="button"
         onClick={() => setMenuOpen((prev) => !prev)}
         aria-expanded={menuOpen}
         aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-        class="hanzo-pill flex h-9 w-9 sm:h-11 sm:w-11 flex-col items-center justify-center gap-[4px] sm:gap-[5px] cursor-pointer"
+        class="relative z-[70] flex size-[1.75rem] flex-col items-center justify-center gap-[0.375rem] cursor-pointer md:hidden"
       >
         <span
-          class={`block h-[1.5px] sm:h-[1.8px] w-3.5 sm:w-4 rounded-full bg-white transition-transform duration-300 ${
-            menuOpen ? 'translate-y-[2.8px] sm:translate-y-[3.4px] rotate-45 bg-[#ee0b1f]' : ''
+          class={`block h-px w-[1.25rem] transition-transform duration-500 ease-auralis ${
+            menuOpen ? 'translate-y-[3.5px] rotate-45 bg-velnora-cream' : 'bg-velnora-forest'
           }`}
         />
         <span
-          class={`block h-[1.5px] sm:h-[1.8px] w-3.5 sm:w-4 rounded-full bg-white transition-transform duration-300 ${
-            menuOpen ? '-translate-y-[2.8px] sm:-translate-y-[3.4px] -rotate-45 bg-[#ee0b1f]' : ''
+          class={`block h-px w-[1.25rem] transition-transform duration-500 ease-auralis ${
+            menuOpen ? '-translate-y-[3.5px] -rotate-45 bg-velnora-cream' : 'bg-velnora-forest'
           }`}
         />
       </button>
 
-      {/* Hanzo Floating Glass Menu Panel */}
+      {/* Deep Forest Full-Screen Mobile Store Menu */}
       {menuOpen && (
-        <>
-          <div
-            class="fixed inset-0 z-40 bg-black/45 backdrop-blur-[2px]"
-            onClick={() => setMenuOpen(false)}
-          />
-          <div class="hanzo-glass absolute right-0 top-11 sm:top-14 z-50 w-[min(285px,calc(100vw-24px))] sm:w-[310px] rounded-[20px] sm:rounded-[24px] p-5 sm:p-7 animate-[fadeIn_0.2s_ease-out]">
-            <div class="mb-3.5 sm:mb-4 flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3">
-              <span class="hanzo-eyebrow text-base sm:text-lg text-white/60">Navegação</span>
-              <span class="flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/50">
-                <span class="hanzo-status-dot" />
-                Live Demo
-              </span>
-            </div>
+        <nav
+          aria-label="Menu mobile da loja"
+          class="fixed inset-0 z-[65] flex flex-col items-center justify-center gap-6 bg-velnora-forest font-display text-velnora-cream md:hidden"
+        >
+          <span class="auralis-counter text-[0.6875rem] text-velnora-terracotta mb-2">
+            DEPARTAMENTOS VELNORA
+          </span>
+          {[
+            { href: '/?cat=todos#colecao', label: 'Toda Coleção', cat: 'todos' },
+            { href: '/?cat=jaquetas#colecao', label: 'Jaquetas & Hoodies', cat: 'jaquetas' },
+            { href: '/?cat=camisetas#colecao', label: 'Camisetas', cat: 'camisetas' },
+            { href: '/?cat=calcados#colecao', label: 'Calçados', cat: 'calcados' },
+            { href: '/?cat=acessorios#colecao', label: 'Acessórios', cat: 'acessorios' },
+          ].map((link) => (
+            <a
+              key={link.cat}
+              href={link.href}
+              data-nav-category={link.cat}
+              onClick={() => setMenuOpen(false)}
+              class="text-[1.375rem] font-extralight uppercase tracking-[0.18em] text-velnora-cream transition-opacity hover:opacity-70"
+            >
+              {link.label}
+            </a>
+          ))}
 
-            <nav class="flex flex-col gap-1 sm:gap-1.5">
-              {[
-                { href: '/#colecao', label: 'Coleção Drop 04', tag: '11 peças' },
-                { href: '/#manifesto', label: 'Manifesto Bacchi', tag: '01' },
-                { href: '/#diferenciais', label: 'Experiência & IA', tag: '02' },
-                { href: '/#faq', label: 'Dúvidas & Trocas', tag: '03' },
-                { href: '/checkout', label: 'Checkout Express', tag: 'ViaCEP' },
-                { href: '/admin', label: 'Mini-Admin Estoque', tag: 'Live DB' },
-              ].map((link) => {
-                const isActive = currentPath === link.href;
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    class={`group flex items-center justify-between rounded-xl sm:rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 text-sm sm:text-[16px] tracking-tight transition-colors ${
-                      isActive
-                        ? 'bg-[#ee0b1f] text-white font-medium'
-                        : 'text-white/85 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    <span class="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider text-white/40 group-hover:text-[#ff2438]">
-                      {link.tag}
-                    </span>
-                  </a>
-                );
-              })}
-            </nav>
+          <div class="my-2 h-px w-24 bg-velnora-cream/20" />
 
-            <div class="mt-4 sm:mt-5 border-t border-white/10 pt-4 sm:pt-5">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openChat();
-                }}
-                class="hanzo-btn-primary w-full justify-between !py-2.5 sm:!py-3 !text-xs sm:!text-sm"
-              >
-                <span>Falar com Consultor IA</span>
-                <span class="hanzo-btn-arrow text-xs">↗</span>
-              </button>
-              <p class="mt-2.5 text-center font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/35">
-                5% OFF no Pix · Frete Grátis R$ 299+
-              </p>
-            </div>
+          <div class="flex items-center gap-6 text-[0.875rem] uppercase tracking-[0.14em] text-velnora-cream/80">
+            <a href="/checkout" onClick={() => setMenuOpen(false)}>
+              Checkout
+            </a>
+            <a
+              href="/admin"
+              onClick={() => setMenuOpen(false)}
+              class={currentPath === '/admin' ? 'text-velnora-cream underline underline-offset-4' : ''}
+            >
+              Admin
+            </a>
           </div>
-        </>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              openChat();
+            }}
+            class="mt-3 flex items-center gap-2.5 border border-velnora-terracotta bg-velnora-terracotta px-7 py-3 text-[0.875rem] font-normal uppercase tracking-[0.14em] text-velnora-cream"
+          >
+            <span>Consultor IA</span>
+          </button>
+        </nav>
       )}
     </div>
   );

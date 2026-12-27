@@ -16,10 +16,6 @@ import {
   type ShippingQuote,
 } from '../../lib/api';
 
-/**
- * Deterministic crisp SVG QR-like visual matrix derived from the Pix payload string
- * (works 100% offline during demos with authentic finder patterns).
- */
 function DemoPixQrSvg({ payload }: { payload: string }) {
   const size = 21;
   const cells: boolean[][] = [];
@@ -58,16 +54,16 @@ function DemoPixQrSvg({ payload }: { payload: string }) {
   return (
     <svg
       viewBox={`-2 -2 ${size + 4} ${size + 4}`}
-      class="h-40 w-40 sm:h-48 sm:w-48 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+      class="h-44 w-44 sm:h-48 sm:w-48 border border-overlay-line bg-white p-2"
       aria-label="QR Code Pix Demo"
     >
       <rect x="-2" y="-2" width={size + 4} height={size + 4} fill="#ffffff" />
       {cells.map((row, r) =>
         row.map((on, c) =>
-          on ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#070709" /> : null
+          on ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#13463A" /> : null
         )
       )}
-      <rect x="8.5" y="8.5" width="4" height="4" rx="0.8" fill="#ee0b1f" />
+      <rect x="8.5" y="8.5" width="4" height="4" fill="#B57249" />
     </svg>
   );
 }
@@ -98,7 +94,6 @@ export default function CheckoutForm() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Created order & demo simulation state
   const [createdOrder, setCreatedOrder] = useState<Order | null>(null);
   const [simulating, setSimulating] = useState(false);
   const [stockUpdates, setStockUpdates] = useState<
@@ -164,8 +159,8 @@ export default function CheckoutForm() {
   }
 
   function fillDemoData() {
-    setCustomerName('Guilherme Bacchi');
-    setCustomerEmail('contato@bacchi.studio');
+    setCustomerName('Guilherme Velnora');
+    setCustomerEmail('contato@velnora.store');
     setCustomerPhone('(11) 99888-7766');
     setNumber('1000');
     setComplement('Studio 42');
@@ -258,67 +253,54 @@ export default function CheckoutForm() {
     setTimeout(() => setCopiedPix(false), 2000);
   }
 
-  // =========================================================================
-  // POST-ORDER STATE: Pix Generated (Pending) -> Order Confirmed (Paid)
-  // =========================================================================
   if (createdOrder) {
     const isPaid = createdOrder.status === 'paid';
     const pixCode = createdOrder.payment_payload_json?.copy_paste_code || '';
 
     return (
-      <div class="mx-auto max-w-3xl space-y-6 sm:space-y-8">
-        <div
-          class={`hanzo-surface rounded-[22px] sm:rounded-[28px] p-5 sm:p-10 text-center space-y-5 sm:space-y-6 ${
-            isPaid ? 'border-emerald-400/40' : 'border-[#ee0b1f]/40'
-          }`}
-        >
+      <div class="mx-auto max-w-3xl space-y-6">
+        <div class="auralis-panel-strong p-6 sm:p-10 text-center space-y-6">
           <div class="flex justify-center">
-            <span
-              class={`inline-flex items-center gap-1.5 sm:gap-2 rounded-full border px-3 py-1 sm:px-4 sm:py-1.5 font-mono text-[9.5px] sm:text-xs uppercase tracking-widest ${
-                isPaid
-                  ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
-                  : 'border-[#ee0b1f]/45 bg-[#ee0b1f]/15 text-[#ff4d5e]'
-              }`}
-            >
-              <span
-                class={`h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full ${
-                  isPaid ? 'bg-emerald-400' : 'bg-[#ee0b1f] animate-ping'
-                }`}
-              />
-              {isPaid ? 'Pedido Confirmado · Estoque Baixado' : 'Aguardando Pagamento'}
+            <span class="inline-flex items-center gap-2 border border-overlay-edge bg-overlay-glass px-4 py-1.5 auralis-counter text-[0.6875rem] text-overlay-ink">
+              <span class="auralis-dot" aria-hidden="true" />
+              {isPaid ? 'PEDIDO CONFIRMADO · ESTOQUE BAIXADO' : 'AGUARDANDO PAGAMENTO'}
             </span>
           </div>
 
           <div>
-            <p class="hanzo-eyebrow text-lg sm:text-2xl text-white/60">Pedido {createdOrder.order_number}</p>
-            <h1 class="hanzo-h2 mt-1 text-2xl sm:text-5xl text-white">
-              {isPaid ? 'Pagamento Aprovado!' : 'Finalize seu Pagamento'}
+            <p class="auralis-counter text-[0.75rem] text-overlay-strong">
+              PEDIDO {createdOrder.order_number}
+            </p>
+            <h1 class="auralis-h2 mt-2 text-[2rem] sm:text-[3rem] text-overlay-ink">
+              {isPaid ? 'Pagamento Aprovado' : 'Finalize seu Pagamento'}
             </h1>
-            <p class="mt-2 text-xs sm:text-sm text-white/60">
+            <p class="auralis-body mt-2 text-sm text-overlay-strong">
               {isPaid
                 ? 'Sua compra foi confirmada e a baixa atômica no banco de dados de SKUs foi concluída.'
                 : 'Escaneie o QR Code Pix abaixo ou use o botão de demonstração para simular o webhook de aprovação.'}
             </p>
           </div>
 
-          <div class="hanzo-numeral text-4xl sm:text-5xl text-white">{formatBRL(createdOrder.total)}</div>
+          <div class="text-[2.5rem] sm:text-[3.5rem] font-extralight tabular-nums text-overlay-ink">
+            {formatBRL(createdOrder.total)}
+          </div>
 
           {!isPaid && createdOrder.payment_method === 'pix' && (
-            <div class="mx-auto max-w-md space-y-4 sm:space-y-5 rounded-[18px] sm:rounded-[24px] border border-white/10 bg-black/45 p-4 sm:p-6">
+            <div class="mx-auto max-w-md space-y-5 border border-velnora-forest/15 bg-white p-6">
               <div class="flex justify-center">
                 <DemoPixQrSvg payload={pixCode || createdOrder.order_number} />
               </div>
 
               <div class="text-left space-y-2">
-                <p class="font-mono text-[10px] uppercase tracking-widest text-white/45">
-                  Pix Copia e Cola (MockPixProvider)
+                <p class="auralis-counter text-[0.625rem] text-velnora-terracotta">
+                  PIX COPIA E COLA (MOCKPIXPROVIDER)
                 </p>
-                <div class="flex items-center gap-2 rounded-xl border border-white/10 bg-[#0c0c10] p-2.5">
-                  <code class="flex-1 truncate font-mono text-[11px] text-white/75">{pixCode}</code>
+                <div class="flex items-center gap-2 border border-velnora-forest/20 bg-velnora-cream p-2.5">
+                  <code class="flex-1 truncate font-mono text-[11px] text-velnora-forest">{pixCode}</code>
                   <button
                     type="button"
                     onClick={handleCopyPix}
-                    class="shrink-0 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] text-white hover:bg-[#ee0b1f] transition cursor-pointer"
+                    class="shrink-0 bg-velnora-forest px-3 py-1 text-[0.6875rem] uppercase tracking-[0.08em] text-velnora-cream transition-colors hover:bg-velnora-terracotta cursor-pointer"
                   >
                     {copiedPix ? '✓ Copiado' : 'Copiar'}
                   </button>
@@ -329,39 +311,40 @@ export default function CheckoutForm() {
 
           {!isPaid && (
             <div class="pt-2 space-y-3">
-              {errorMsg && <p class="text-xs text-[#ff4d5e]">{errorMsg}</p>}
+              {errorMsg && <p class="text-xs text-red-700">{errorMsg}</p>}
               <button
                 type="button"
                 onClick={handleSimulateApproval}
                 disabled={simulating}
-                class="hanzo-btn-primary mx-auto w-full sm:w-auto justify-between sm:justify-center"
+                class="auralis-btn-solid mx-auto w-full sm:w-auto justify-between sm:justify-center"
               >
                 <span>
                   {simulating
                     ? 'Processando baixa atômica...'
                     : '[Demo] Simular Pagamento Aprovado'}
                 </span>
-                <span class="hanzo-btn-arrow text-xs sm:text-sm">✓</span>
+                <span aria-hidden="true">✓</span>
               </button>
-              <p class="font-mono text-[9.5px] sm:text-[10.5px] break-words text-white/40">
-                Dispara POST /api/checkout/{'{order_id}'}/simulate-payment em transação SQL real
+              <p class="font-mono text-[0.6875rem] break-words text-velnora-forest/55">
+                POST /api/checkout/{'{order_id}'}/simulate-payment · transação SQL real
               </p>
             </div>
           )}
 
           {isPaid && (
-            <div class="space-y-5 pt-2">
+            <div class="space-y-6 pt-2">
               {stockUpdates.length > 0 && (
-                <div class="mx-auto max-w-lg rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.06] p-4 sm:p-5 text-left">
-                  <p class="font-mono text-[11px] uppercase tracking-widest text-emerald-300 mb-3">
-                    Baixa Atômica de Estoque Executada
+                <div class="mx-auto max-w-lg border border-velnora-forest/25 bg-white p-5 text-left">
+                  <p class="auralis-counter text-[0.6875rem] text-velnora-terracotta mb-3">
+                    BAIXA ATÔMICA DE ESTOQUE EXECUTADA
                   </p>
-                  <div class="space-y-2 font-mono text-[10.5px] sm:text-xs text-white/85">
+                  <div class="space-y-2 font-mono text-xs text-velnora-forest">
                     {stockUpdates.map((u) => (
                       <div key={u.sku_code} class="flex items-center justify-between">
                         <span>{u.sku_code}</span>
                         <span>
-                          {u.previous_stock} → <strong class="text-emerald-400">{u.new_stock} un.</strong> (-{u.decremented})
+                          {u.previous_stock} →{' '}
+                          <strong class="text-velnora-terracotta">{u.new_stock} un.</strong> (-{u.decremented})
                         </span>
                       </div>
                     ))}
@@ -369,13 +352,12 @@ export default function CheckoutForm() {
                 </div>
               )}
 
-              <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
-                <a href="/admin" class="hanzo-btn-primary">
-                  <span>Ver Pedido &amp; Estoque no Mini-Admin</span>
-                  <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                <a href="/admin" class="auralis-btn-solid">
+                  Ver Pedido &amp; Estoque no Admin ↗
                 </a>
-                <a href="/" class="hanzo-btn-secondary">
-                  <span>Voltar à Vitrine</span>
+                <a href="/" class="auralis-btn-glass">
+                  Voltar à Vitrine
                 </a>
               </div>
             </div>
@@ -385,57 +367,56 @@ export default function CheckoutForm() {
     );
   }
 
-  // =========================================================================
-  // EMPTY CART GUARD
-  // =========================================================================
   if (items.length === 0) {
     return (
-      <div class="mx-auto max-w-xl hanzo-surface rounded-[22px] sm:rounded-[28px] p-8 sm:p-12 text-center space-y-3.5 sm:space-y-4">
-        <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="mx-auto h-10 w-10 sm:h-14 sm:w-14 opacity-50" />
-        <h1 class="hanzo-h2 text-2xl sm:text-3xl text-white">Sua sacola está vazia</h1>
-        <p class="text-xs sm:text-sm text-white/55">
+      <div class="mx-auto max-w-xl auralis-panel p-10 sm:p-14 text-center space-y-4">
+        <span class="auralis-counter block text-[0.75rem] text-overlay-strong">SACOLA VAZIA</span>
+        <h1 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] text-overlay-ink">
+          Nenhum item selecionado
+        </h1>
+        <p class="auralis-body text-sm text-overlay-strong">
           Adicione peças da coleção Drop 04 para testar o Checkout Express com ViaCEP e Pix Simulado.
         </p>
-        <a href="/#colecao" class="hanzo-btn-primary mt-2">
-          <span>Ir para a Vitrine</span>
-          <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
-        </a>
+        <div class="pt-3">
+          <a href="/#colecao" class="auralis-btn-solid">
+            Ir para a Vitrine ↗
+          </a>
+        </div>
       </div>
     );
   }
 
-  // =========================================================================
-  // MAIN CHECKOUT FORM
-  // =========================================================================
   return (
-    <form onSubmit={handleSubmitOrder} class="grid grid-cols-1 gap-6 sm:gap-10 lg:grid-cols-12 lg:items-start">
+    <form onSubmit={handleSubmitOrder} class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       {/* Left: Customer, ViaCEP Address, Shipping & Payment */}
-      <div class="lg:col-span-7 space-y-4 sm:space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-velnora-forest/15 pb-5">
           <div>
-            <p class="hanzo-eyebrow text-base sm:text-xl text-[#ff2438]">Zero-Fricção</p>
-            <h1 class="hanzo-h2 text-2xl sm:text-4xl text-white">Checkout BACCHI</h1>
+            <span class="auralis-counter block text-[0.75rem] text-velnora-terracotta">ZERO-FRICÇÃO</span>
+            <h1 class="auralis-h2 mt-1 text-[2rem] sm:text-[3rem] text-velnora-forest">
+              Checkout VELNORA
+            </h1>
           </div>
           <button
             type="button"
             onClick={fillDemoData}
-            class="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[10px] sm:text-[11px] text-white/80 hover:border-[#ee0b1f] hover:text-white transition cursor-pointer"
+            class="auralis-btn-glass !py-2 !px-4 !text-xs uppercase tracking-[0.08em]"
           >
             ⚡ Preencher dados demo
           </button>
         </div>
 
-        {/* Step 1: Customer */}
-        <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-4 sm:p-7 space-y-3.5 sm:space-y-4">
-          <div class="flex items-center gap-2.5 sm:gap-3 border-b border-white/10 pb-2.5 sm:pb-3">
-            <span class="hanzo-numeral text-xl sm:text-2xl text-[#ee0b1f]">01</span>
-            <h2 class="text-base sm:text-lg font-medium text-white">Dados do Cliente</h2>
+        {/* Step 01: Customer */}
+        <div class="auralis-panel p-6 sm:p-8 space-y-5">
+          <div class="flex items-center gap-3 border-b border-overlay-line pb-3">
+            <span class="auralis-counter text-sm text-overlay-strong">01</span>
+            <h2 class="auralis-caps text-[0.9375rem] text-overlay-ink">Dados do Cliente</h2>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label class="block sm:col-span-2">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                Nome completo
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                NOME COMPLETO
               </span>
               <input
                 type="text"
@@ -443,12 +424,12 @@ export default function CheckoutForm() {
                 value={customerName}
                 onInput={(e) => setCustomerName((e.currentTarget as HTMLInputElement).value)}
                 placeholder="Ex: Rafael Mendes"
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
             <label class="block">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                E-mail
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                E-MAIL
               </span>
               <input
                 type="email"
@@ -456,12 +437,12 @@ export default function CheckoutForm() {
                 value={customerEmail}
                 onInput={(e) => setCustomerEmail((e.currentTarget as HTMLInputElement).value)}
                 placeholder="voce@email.com"
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
             <label class="block">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                WhatsApp / Telefone
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                WHATSAPP / TELEFONE
               </span>
               <input
                 type="tel"
@@ -469,29 +450,25 @@ export default function CheckoutForm() {
                 value={customerPhone}
                 onInput={(e) => setCustomerPhone((e.currentTarget as HTMLInputElement).value)}
                 placeholder="(11) 99999-9999"
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
           </div>
         </div>
 
-        {/* Step 2: ViaCEP Address & Shipping */}
-        <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-4 sm:p-7 space-y-3.5 sm:space-y-4">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3">
+        {/* Step 02: ViaCEP Address & Shipping */}
+        <div class="auralis-panel p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-overlay-line pb-3">
             <div class="flex items-center gap-3">
-              <span class="hanzo-numeral text-xl sm:text-2xl text-[#ee0b1f]">02</span>
-              <h2 class="text-base sm:text-lg font-medium text-white">Entrega &amp; ViaCEP</h2>
+              <span class="auralis-counter text-sm text-overlay-strong">02</span>
+              <h2 class="auralis-caps text-[0.9375rem] text-overlay-ink">Entrega &amp; ViaCEP</h2>
             </div>
-            <span class="font-mono text-[10px] uppercase tracking-widest text-white/45">
-              API Real ViaCEP
-            </span>
+            <span class="auralis-counter text-[0.625rem] text-overlay-strong/70">API REAL VIACEP</span>
           </div>
 
-          <div class="grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-6">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-6">
             <label class="block sm:col-span-3">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                CEP
-              </span>
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">CEP</span>
               <input
                 type="text"
                 required
@@ -499,97 +476,94 @@ export default function CheckoutForm() {
                 value={cep}
                 onInput={(e) => handleCepInput((e.currentTarget as HTMLInputElement).value)}
                 placeholder="01310-100"
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 font-mono text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="auralis-input font-mono"
               />
             </label>
-            <div class="sm:col-span-3 flex items-end pb-2">
-              <p class="font-mono text-[11px] text-white/55">
+            <div class="sm:col-span-3 flex items-end pb-2.5">
+              <p class="font-mono text-[0.6875rem] text-overlay-strong">
                 {cepLoading ? 'Buscando CEP...' : cepStatus || 'Digite 8 dígitos para autopreencher'}
               </p>
             </div>
 
             <label class="block sm:col-span-4">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                Rua / Avenida
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                RUA / AVENIDA
               </span>
               <input
                 type="text"
                 required
                 value={street}
                 onInput={(e) => setStreet((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
             <label class="block sm:col-span-2">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                Número
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                NÚMERO
               </span>
               <input
                 type="text"
                 required
                 value={number}
                 onInput={(e) => setNumber((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
 
             <label class="block sm:col-span-2">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                Bairro
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                BAIRRO
               </span>
               <input
                 type="text"
                 required
                 value={neighborhood}
                 onInput={(e) => setNeighborhood((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
             <label class="block sm:col-span-3">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                Cidade
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                CIDADE
               </span>
               <input
                 type="text"
                 required
                 value={city}
                 onInput={(e) => setCity((e.currentTarget as HTMLInputElement).value)}
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
             <label class="block sm:col-span-1">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                UF
-              </span>
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">UF</span>
               <input
                 type="text"
                 required
                 maxLength={2}
                 value={stateUf}
                 onInput={(e) => setStateUf((e.currentTarget as HTMLInputElement).value.toUpperCase())}
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3 py-2.5 sm:py-3 text-center font-mono text-sm uppercase text-white outline-none focus:border-[#ee0b1f]"
+                class="auralis-input text-center font-mono uppercase"
               />
             </label>
 
             <label class="block sm:col-span-6">
-              <span class="mb-1.5 block font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-white/50">
-                Complemento (opcional)
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
+                COMPLEMENTO (OPCIONAL)
               </span>
               <input
                 type="text"
                 value={complement}
                 onInput={(e) => setComplement((e.currentTarget as HTMLInputElement).value)}
                 placeholder="Apto, bloco, referência..."
-                class="w-full rounded-xl sm:rounded-2xl border border-white/15 bg-black/40 px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm text-white placeholder-white/30 outline-none focus:border-[#ee0b1f]"
+                class="auralis-input"
               />
             </label>
           </div>
 
-          {/* Shipping Options */}
           {shippingQuote && (
             <div class="pt-3 space-y-2.5">
-              <p class="font-mono text-[11px] uppercase tracking-widest text-white/50">
-                Modalidade de envio · {shippingQuote.region}
+              <p class="auralis-counter text-[0.6875rem] text-overlay-strong">
+                MODALIDADE DE ENVIO · {shippingQuote.region}
               </p>
               <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {shippingQuote.options.map((opt) => {
@@ -599,21 +573,25 @@ export default function CheckoutForm() {
                       key={opt.code}
                       type="button"
                       onClick={() => setShippingMethod(opt.code as 'PAC' | 'SEDEX')}
-                      class={`flex items-center justify-between rounded-xl sm:rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer ${
+                      class={`flex items-center justify-between border p-4 text-left transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
-                          : 'border-white/12 bg-black/35 hover:border-white/25'
+                          ? 'border-velnora-forest bg-velnora-forest text-velnora-cream'
+                          : 'border-velnora-forest/20 bg-white text-velnora-forest hover:border-velnora-terracotta'
                       }`}
                     >
                       <div>
-                        <p class="text-sm font-medium text-white">{opt.code}</p>
-                        <p class="text-xs text-white/50">
+                        <p class="text-sm font-normal uppercase">{opt.code}</p>
+                        <p class={`text-xs font-light ${active ? 'text-velnora-cream/75' : 'text-velnora-forest/70'}`}>
                           {opt.estimated_days_min} a {opt.estimated_days_max} dias úteis
                         </p>
                       </div>
                       <span
-                        class={`font-mono text-sm font-semibold ${
-                          opt.is_free ? 'text-emerald-400' : 'text-white'
+                        class={`text-sm tabular-nums ${
+                          opt.is_free
+                            ? active
+                              ? 'font-medium text-velnora-terracotta-bright'
+                              : 'font-medium text-velnora-terracotta'
+                            : 'font-light'
                         }`}
                       >
                         {opt.is_free ? 'GRÁTIS' : formatBRL(opt.price)}
@@ -626,30 +604,40 @@ export default function CheckoutForm() {
           )}
         </div>
 
-        {/* Step 3: Payment */}
-        <div class="hanzo-surface rounded-[20px] sm:rounded-[24px] p-4 sm:p-7 space-y-3.5 sm:space-y-4">
-          <div class="flex items-center gap-2.5 sm:gap-3 border-b border-white/10 pb-2.5 sm:pb-3">
-            <span class="hanzo-numeral text-xl sm:text-2xl text-[#ee0b1f]">03</span>
-            <h2 class="text-base sm:text-lg font-medium text-white">Pagamento</h2>
+        {/* Step 03: Payment */}
+        <div class="auralis-panel p-6 sm:p-8 space-y-5">
+          <div class="flex items-center gap-3 border-b border-overlay-line pb-3">
+            <span class="auralis-counter text-sm text-overlay-strong">03</span>
+            <h2 class="auralis-caps text-[0.9375rem] text-overlay-ink">Pagamento</h2>
           </div>
 
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setPaymentMethod('pix')}
-              class={`rounded-xl sm:rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer ${
+              class={`border p-4 text-left transition-colors cursor-pointer ${
                 paymentMethod === 'pix'
-                  ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
-                  : 'border-white/12 bg-black/35 hover:border-white/25'
+                  ? 'border-velnora-forest bg-velnora-forest text-velnora-cream'
+                  : 'border-velnora-forest/20 bg-white text-velnora-forest hover:border-velnora-terracotta'
               }`}
             >
               <div class="flex items-center justify-between">
-                <span class="text-sm font-semibold text-white">Pix Instantâneo</span>
-                <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                <span class="text-sm font-normal uppercase">Pix Instantâneo</span>
+                <span
+                  class={`px-2 py-0.5 text-[0.6875rem] ${
+                    paymentMethod === 'pix'
+                      ? 'bg-velnora-terracotta text-velnora-cream'
+                      : 'border border-velnora-terracotta text-velnora-terracotta'
+                  }`}
+                >
                   -5% OFF
                 </span>
               </div>
-              <p class="mt-1.5 text-xs text-white/55">
+              <p
+                class={`mt-2 text-xs font-light ${
+                  paymentMethod === 'pix' ? 'text-velnora-cream/80' : 'text-velnora-forest/70'
+                }`}
+              >
                 Aprovação imediata + QR Code demo com baixa real de estoque.
               </p>
             </button>
@@ -657,17 +645,21 @@ export default function CheckoutForm() {
             <button
               type="button"
               onClick={() => setPaymentMethod('credit_card')}
-              class={`rounded-xl sm:rounded-2xl border p-3.5 sm:p-4 text-left transition cursor-pointer ${
+              class={`border p-4 text-left transition-colors cursor-pointer ${
                 paymentMethod === 'credit_card'
-                  ? 'border-[#ee0b1f] bg-[#ee0b1f]/14'
-                  : 'border-white/12 bg-black/35 hover:border-white/25'
+                  ? 'border-velnora-forest bg-velnora-forest text-velnora-cream'
+                  : 'border-velnora-forest/20 bg-white text-velnora-forest hover:border-velnora-terracotta'
               }`}
             >
               <div class="flex items-center justify-between">
-                <span class="text-sm font-semibold text-white">Cartão de Crédito</span>
-                <span class="font-mono text-[10px] text-white/55">6x s/ juros</span>
+                <span class="text-sm font-normal uppercase">Cartão de Crédito</span>
+                <span class="text-[0.6875rem] uppercase tracking-[0.08em] opacity-75">6x s/ juros</span>
               </div>
-              <p class="mt-1.5 text-xs text-white/55">
+              <p
+                class={`mt-2 text-xs font-light ${
+                  paymentMethod === 'credit_card' ? 'text-velnora-cream/80' : 'text-velnora-forest/70'
+                }`}
+              >
                 Simulação plug-and-play pronta para Asaas / Pagar.me.
               </p>
             </button>
@@ -676,48 +668,52 @@ export default function CheckoutForm() {
       </div>
 
       {/* Right: Sticky Summary Card */}
-      <aside class="lg:col-span-5 lg:sticky lg:top-28">
-        <div class="hanzo-surface rounded-[20px] sm:rounded-[28px] p-5 sm:p-8 space-y-5 sm:space-y-6">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3 sm:pb-4">
-            <span class="hanzo-eyebrow text-base sm:text-xl text-white/75">Resumo do Pedido</span>
-            <span class="font-mono text-[11px] sm:text-xs text-white/45">{items.length} SKU(s)</span>
+      <aside class="lg:col-span-5 lg:sticky lg:top-16">
+        <div class="auralis-panel-strong p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-overlay-line pb-4">
+            <span class="auralis-caps text-[0.875rem] text-overlay-ink">Resumo do Pedido</span>
+            <span class="auralis-counter text-[0.6875rem] text-overlay-strong">
+              {String(items.length).padStart(2, '0')} SKU(S)
+            </span>
           </div>
 
           <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
             {items.map((item) => (
-              <div key={item.variant_id} class="flex items-center gap-3 sm:gap-3.5">
+              <div key={item.variant_id} class="flex items-center gap-3.5">
                 <img
                   src={item.image_url || FALLBACK_IMAGE}
                   alt={item.name}
-                  class="h-12 w-10 sm:h-16 sm:w-14 shrink-0 rounded-lg sm:rounded-xl border border-white/10 object-cover"
+                  class="h-16 w-14 shrink-0 border border-overlay-line object-cover"
                 />
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-xs sm:text-sm font-medium text-white">{item.name}</p>
-                  <p class="font-mono text-[10px] sm:text-[11px] text-white/50">
+                  <p class="truncate text-xs sm:text-sm font-normal uppercase text-overlay-ink">
+                    {item.name}
+                  </p>
+                  <p class="text-[0.75rem] font-light text-overlay-strong">
                     {item.color_name} · Tam. {item.size} · Qtd {item.quantity}
                   </p>
                 </div>
-                <span class="shrink-0 font-mono text-[11px] sm:text-xs text-white/90">
+                <span class="shrink-0 text-xs font-light tabular-nums text-overlay-ink">
                   {formatBRL(item.price * item.quantity)}
                 </span>
               </div>
             ))}
           </div>
 
-          <div class="space-y-2 sm:space-y-2.5 border-y border-white/10 py-3.5 sm:py-4 text-xs sm:text-sm">
-            <div class="flex justify-between text-white/65">
+          <div class="space-y-2.5 border-y border-overlay-line py-4 text-sm font-light">
+            <div class="flex justify-between text-overlay-strong">
               <span>Subtotal</span>
-              <span class="font-mono text-white">{formatBRL(subtotal)}</span>
+              <span class="tabular-nums text-overlay-ink">{formatBRL(subtotal)}</span>
             </div>
             {pixDiscount > 0 && (
-              <div class="flex justify-between text-emerald-400">
+              <div class="flex justify-between text-overlay-accent">
                 <span>Desconto Pix (5%)</span>
-                <span class="font-mono">− {formatBRL(pixDiscount)}</span>
+                <span class="tabular-nums">− {formatBRL(pixDiscount)}</span>
               </div>
             )}
-            <div class="flex justify-between text-white/65">
+            <div class="flex justify-between text-overlay-strong">
               <span>Frete ({shippingMethod})</span>
-              <span class="font-mono text-white">
+              <span class="tabular-nums text-overlay-ink">
                 {shippingQuote
                   ? selectedShippingOption?.is_free
                     ? 'GRÁTIS'
@@ -728,17 +724,19 @@ export default function CheckoutForm() {
           </div>
 
           <div class="flex items-baseline justify-between">
-            <span class="font-mono text-xs uppercase tracking-widest text-white/50">Total</span>
-            <span class="hanzo-numeral text-3xl sm:text-4xl text-white">{formatBRL(grandTotal)}</span>
+            <span class="auralis-counter text-[0.75rem] text-overlay-strong">TOTAL</span>
+            <span class="text-[2rem] sm:text-[2.5rem] font-extralight tabular-nums text-overlay-ink">
+              {formatBRL(grandTotal)}
+            </span>
           </div>
 
           {errorMsg && (
-            <div class="rounded-2xl border border-[#ee0b1f]/50 bg-[#ee0b1f]/15 px-4 py-3 text-xs text-[#ff6b79]">
+            <div class="border border-red-400 bg-red-50 px-4 py-3 text-xs text-red-800">
               {errorMsg}
             </div>
           )}
 
-          <button type="submit" disabled={submitting} class="hanzo-btn-primary w-full justify-between">
+          <button type="submit" disabled={submitting} class="auralis-btn-solid w-full justify-between">
             <span>
               {submitting
                 ? 'Gerando pedido...'
@@ -746,8 +744,12 @@ export default function CheckoutForm() {
                 ? 'Gerar QR Code Pix'
                 : 'Finalizar Pedido'}
             </span>
-            <span class="hanzo-btn-arrow text-xs sm:text-sm">↗</span>
+            <span aria-hidden="true">↗</span>
           </button>
+
+          <p class="text-center auralis-counter text-[0.625rem] text-overlay-strong/55">
+            AMBIENTE SEGURO · ESTOQUE RESERVADO NA APROVAÇÃO
+          </p>
         </div>
       </aside>
     </form>

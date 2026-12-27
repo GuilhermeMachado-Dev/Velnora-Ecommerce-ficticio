@@ -11,17 +11,17 @@ interface Props {
 }
 
 const {
-  title = 'BACCHI — Dark Luxury & Streetwear Contemporâneo',
-  description = 'E-commerce premium BACCHI com controle real de estoque por SKU, checkout ViaCEP e Vendedor Consultivo IA.',
+  title = 'VELNORA — Loja Oficial | Moda Contemporânea',
+  description = 'Loja oficial VELNORA. Jaquetas, camisetas, calçados e acessórios com 5% OFF no Pix, frete grátis acima de R$ 299 e consultor de medidas por IA.',
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const navLinks = [
-  { href: '/#colecao', label: 'Coleção' },
-  { href: '/#manifesto', label: 'Manifesto' },
-  { href: '/#diferenciais', label: 'Experiência' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/admin', label: 'Admin' },
+const shopCategories = [
+  { href: '/?cat=todos#colecao', label: 'Novidades', cat: 'todos' },
+  { href: '/?cat=jaquetas#colecao', label: 'Jaquetas', cat: 'jaquetas' },
+  { href: '/?cat=camisetas#colecao', label: 'Camisetas', cat: 'camisetas' },
+  { href: '/?cat=calcados#colecao', label: 'Calçados', cat: 'calcados' },
+  { href: '/?cat=acessorios#colecao', label: 'Acessórios', cat: 'acessorios' },
 ];
 ---
 
@@ -31,116 +31,132 @@ const navLinks = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/images/bacchi-scorpion.png" />
+    <link rel="icon" type="image/svg+xml" href="/images/velnora-favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="relative min-h-screen bg-[#070709] text-[#f6f6f7] antialiased">
-    <!-- Hanzo Atmosphere Layers: Gradient + Light Sweeps + 4% Film Grain -->
-    <div class="hanzo-atmosphere" aria-hidden="true">
-      <div class="hanzo-page-gradient"></div>
-      <div class="hanzo-light-ray hanzo-light-ray--a"></div>
-      <div class="hanzo-light-ray hanzo-light-ray--b"></div>
+  <body class="relative min-h-screen bg-scene-backdrop font-display text-overlay-ink antialiased">
+    <!-- VELNORA Warm Ivory Atmospheric Scene -->
+    <div class="auralis-scene" aria-hidden="true">
+      <div class="auralis-sky-bloom"></div>
+      <div class="auralis-wireframe"></div>
     </div>
-    <div class="hanzo-grain" aria-hidden="true"></div>
+    <div class="auralis-grain" aria-hidden="true"></div>
 
-    <!-- Custom Hanzo Floating Gallery Cursor Badge -->
+    <!-- Hanzo-inspired Floating VELNORA Gallery Cursor Badge -->
     <div
-      id="hanzo-cursor-badge"
+      id="velnora-cursor-badge"
       aria-hidden="true"
-      class="hidden lg:flex items-center gap-1.5 rounded-full bg-[#ee0b1f] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-[0_0_0_6px_rgba(238,11,31,0.22),0_12px_28px_rgba(0,0,0,0.65)]"
+      class="hidden lg:flex items-center gap-2 bg-velnora-terracotta px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-velnora-cream shadow-[0_0_0_6px_rgba(181,114,73,0.22),0_12px_28px_rgba(9,36,29,0.45)]"
     >
-      <span id="hanzo-cursor-label">VER PEÇA ↗</span>
+      <span id="velnora-cursor-label">VER PEÇA ↗</span>
     </div>
 
-    <!-- Fixed Hanzo Floating Pill Navbar -->
-    <header class="hanzo-nav-enter fixed inset-x-0 top-0 z-30 px-3 sm:px-8 lg:px-14 pt-2.5 sm:pt-4 pointer-events-none">
-      <div class="mx-auto flex max-w-[1380px] items-center justify-between gap-2 sm:gap-3">
-        <!-- Wordmark Pill with Red Scorpion Logo -->
+    <!-- Fixed Storefront Top Shell: Deep Forest Announcement Bar + Frosted Ivory Header -->
+    <div class="fixed inset-x-0 top-0 z-30">
+      <div class="flex h-7 items-center justify-center gap-3 bg-velnora-forest px-4 text-center text-[0.6875rem] font-light uppercase tracking-[0.14em] text-velnora-cream">
+        <span class="auralis-dot" aria-hidden="true"></span>
+        <span class="truncate">
+          5% OFF no Pix · Frete Grátis acima de R$ 299 · Até 6x sem juros
+        </span>
+      </div>
+
+      <header class="auralis-header relative flex h-[3.25rem] items-center justify-between px-5 font-display text-[0.875rem] leading-[1.1] text-velnora-forest md:h-[3.25rem] md:px-[1.875rem]">
+        <!-- Left: VELNORA Emblem + Wordmark -->
         <a
           href="/"
-          class="hanzo-pill pointer-events-auto flex h-9 sm:h-11 items-center gap-2 sm:gap-2.5 pl-1.5 pr-3.5 sm:pl-2.5 sm:pr-5 text-white no-underline"
+          class="flex items-center gap-2.5 whitespace-nowrap text-velnora-forest no-underline transition-opacity hover:opacity-80"
         >
-          <span class="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-[#1a0709] border border-[#ee0b1f]/40">
-            <img
-              src="/images/bacchi-scorpion.png"
-              alt="BACCHI Escorpião"
-              class="h-3.5 w-3.5 sm:h-5 sm:w-5 object-contain"
-            />
-          </span>
-          <span class="font-display text-[13px] sm:text-[15px] font-semibold tracking-[-0.03em] text-white">
-            BACCHI
-          </span>
-          <span class="hidden md:inline-block h-1 w-1 rounded-full bg-[#ee0b1f]"></span>
-          <span class="hidden md:inline-block hanzo-eyebrow text-sm text-white/55">Studio</span>
+          <svg
+            class="h-6 w-6 shrink-0"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M10 18H21.5L30.5 39.5L26 48.5L10 18Z" fill="#13463A" />
+            <path d="M26 48.5L32.5 36.2C36 29.8 41.2 25.4 48.2 24.4L34.2 52L26 48.5Z" fill="#13463A" />
+            <path d="M29.8 34.8C32.2 25.5 40.5 18.2 54 14.5C50.6 20.8 48.2 24.2 46.8 26.2C40.2 26.5 34.4 29.4 29.8 34.8Z" fill="#B57249" />
+          </svg>
+          <span class="auralis-wordmark text-[0.9375rem] text-velnora-forest">VELNORA</span>
         </a>
 
-        <!-- Center Floating Pill Links (Desktop) -->
+        <!-- Center: Shop Categories Navigation (Desktop) -->
         <nav
-          aria-label="Navegação principal"
-          class="hidden lg:flex items-center gap-2 pointer-events-auto"
+          aria-label="Categorias da loja"
+          class="hidden items-center gap-5 lg:gap-7 xl:flex xl:absolute xl:left-1/2 xl:-translate-x-1/2"
         >
-          {navLinks.map((item) => {
-            const isActive = item.href === '/admin' ? currentPath === '/admin' : false;
-            return (
-              <a
-                href={item.href}
-                class={`hanzo-pill flex h-11 items-center px-5 text-[14px] tracking-tight no-underline ${
-                  isActive
-                    ? '!bg-[#ee0b1f] !border-[#ff3b4c] text-white font-medium'
-                    : 'text-white/80 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
+          {shopCategories.map((item) => (
+            <a
+              href={item.href}
+              data-nav-category={item.cat}
+              class="whitespace-nowrap font-normal uppercase tracking-[0.06em] text-velnora-forest transition-colors hover:text-velnora-terracotta"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        <!-- Right Actions Island (Cart Pill + Hanzo 2-Line Menu) -->
-        <div class="pointer-events-auto">
+        <!-- Tablet Centered Compact Navigation -->
+        <nav
+          aria-label="Navegação loja"
+          class="hidden items-center gap-5 md:flex xl:hidden md:absolute md:left-1/2 md:-translate-x-1/2"
+        >
+          <a
+            href="/#colecao"
+            class="whitespace-nowrap font-normal uppercase tracking-[0.06em] text-velnora-forest transition-colors hover:text-velnora-terracotta"
+          >
+            Catálogo
+          </a>
+          <a
+            href="/#categorias"
+            class="whitespace-nowrap font-normal uppercase tracking-[0.06em] text-velnora-forest transition-colors hover:text-velnora-terracotta"
+          >
+            Categorias
+          </a>
+        </nav>
+
+        <!-- Right: Utility Links + Cart / Mobile Menu Island -->
+        <div class="flex items-center gap-5 lg:gap-6">
+          <nav aria-label="Atendimento e conta" class="hidden items-center gap-5 lg:gap-6 md:flex">
+            <a
+              href="#consultor-ia"
+              data-open-ai
+              class="inline-flex items-center gap-1.5 whitespace-nowrap uppercase tracking-[0.06em] text-velnora-forest underline decoration-velnora-terracotta underline-offset-4 transition-colors hover:text-velnora-terracotta"
+            >
+              <span class="auralis-dot" aria-hidden="true"></span>
+              <span>Consultor IA</span>
+            </a>
+            <a
+              href="/admin"
+              class={`whitespace-nowrap uppercase tracking-[0.06em] text-velnora-forest/70 transition-colors hover:text-velnora-forest ${
+                currentPath === '/admin' ? '!text-velnora-forest underline decoration-velnora-terracotta underline-offset-4' : ''
+              }`}
+            >
+              Admin
+            </a>
+          </nav>
+
           <NavbarActions client:load currentPath={currentPath} />
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
 
     <!-- Main Content -->
-    <main class="relative z-10 pt-16 sm:pt-28">
+    <main class="relative z-10 pt-[5rem]">
       <slot />
     </main>
 
-    <!-- Full-Impact Hanzo Dark Footer -->
+    <!-- Storefront Footer -->
     <Footer />
 
     <!-- Global Interactive Islands -->
     <CartDrawer client:load />
     <AiSellerWidget client:load />
 
-    <!-- Lightweight Hanzo Motion Runtime: Scroll Word Reveal, Scribble Draw & Gallery Cursor -->
+    <!-- Runtime: Category Dispatch, AI Trigger Bus, Scribble Draw & Floating Cursor -->
     <script is:inline>
       (() => {
-        // 1. Word-by-word scroll reveal (Hanzo Lead .hanzo-reveal-word)
-        const revealContainer = document.querySelector('[data-hanzo-word-reveal]');
-        if (revealContainer) {
-          const words = Array.from(revealContainer.querySelectorAll('.hanzo-reveal-word'));
-          const updateWords = () => {
-            const rect = revealContainer.getBoundingClientRect();
-            const vh = window.innerHeight || 800;
-            const start = vh * 0.88;
-            const end = vh * 0.25;
-            const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end + rect.height * 0.45)));
-            const litCount = Math.floor(progress * (words.length + 1));
-            words.forEach((el, idx) => {
-              if (idx < litCount) el.classList.add('is-lit');
-              else el.classList.remove('is-lit');
-            });
-          };
-          updateWords();
-          window.addEventListener('scroll', updateWords, { passive: true });
-          window.addEventListener('resize', updateWords, { passive: true });
-        }
-
-        // 2. Drawn SVG scribbles (IntersectionObserver)
-        const scribbles = document.querySelectorAll('.hanzo-scribble');
+        // 1. Hand-drawn SVG scribbles
+        const scribbles = document.querySelectorAll('.velnora-scribble');
         if (scribbles.length && 'IntersectionObserver' in window) {
           const io = new IntersectionObserver(
             (entries) => {
@@ -151,22 +167,24 @@ const navLinks = [
                 }
               });
             },
-            { threshold: 0.25 }
+            { threshold: 0.2 }
           );
           scribbles.forEach((s) => io.observe(s));
+        } else {
+          scribbles.forEach((s) => s.classList.add('is-drawn'));
         }
 
-        // 3. Custom Hanzo Gallery Cursor Badge (fine pointer only)
-        const badge = document.getElementById('hanzo-cursor-badge');
-        const badgeLabel = document.getElementById('hanzo-cursor-label');
+        // 2. Floating VELNORA gallery cursor badge (fine pointer)
+        const badge = document.getElementById('velnora-cursor-badge');
+        const badgeLabel = document.getElementById('velnora-cursor-label');
         if (badge && window.matchMedia('(pointer: fine)').matches) {
           let active = false;
           document.addEventListener('pointermove', (e) => {
-            const target = e.target && e.target.closest ? e.target.closest('[data-hanzo-cursor]') : null;
+            const target = e.target && e.target.closest ? e.target.closest('[data-velnora-cursor]') : null;
             if (target) {
-              const label = target.getAttribute('data-hanzo-cursor') || 'EXPLORAR ↗';
+              const label = target.getAttribute('data-velnora-cursor') || 'VER PEÇA ↗';
               if (badgeLabel) badgeLabel.textContent = label;
-              badge.style.transform = `translate3d(${e.clientX + 16}px, ${e.clientY + 16}px, 0) scale(1)`;
+              badge.style.transform = `translate3d(${e.clientX + 18}px, ${e.clientY + 18}px, 0) scale(1)`;
               if (!active) {
                 badge.classList.add('is-visible');
                 active = true;
@@ -178,13 +196,25 @@ const navLinks = [
           });
         }
 
-        // 4. Global triggers for opening the AI Consultant from static Astro buttons
+        // 3. AI Consultant & Category navigation event bus
         document.addEventListener('click', (e) => {
           const trigger = e.target && e.target.closest ? e.target.closest('[data-open-ai]') : null;
           if (trigger) {
             e.preventDefault();
             const customPrompt = trigger.getAttribute('data-open-ai-prompt') || '';
             window.dispatchEvent(new CustomEvent('bacchi:open-ai', { detail: { prompt: customPrompt } }));
+            return;
+          }
+
+          const catTrigger = e.target && e.target.closest ? e.target.closest('[data-nav-category]') : null;
+          if (catTrigger && window.location.pathname === '/') {
+            const cat = catTrigger.getAttribute('data-nav-category');
+            if (cat) {
+              e.preventDefault();
+              window.dispatchEvent(new CustomEvent('bacchi:select-category', { detail: { category: cat } }));
+              const target = document.getElementById('colecao');
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
         });
       })();

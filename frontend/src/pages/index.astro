@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCarousel from '../components/islands/HeroCarousel';
 import CatalogExplorer from '../components/islands/CatalogExplorer';
 import {
   FALLBACK_IMAGE,
@@ -22,243 +23,136 @@ try {
   apiOffline = true;
 }
 
-const featuredProducts = products.filter((p) => p.featured);
-const marqueeItems = (featuredProducts.length >= 4 ? featuredProducts : products).slice(0, 6);
-
-const manifestoWords =
-  'Criamos silhuetas em preto absoluto e detalhes carmesim para quem exige arquitetura têxtil, caimento preciso e atendimento inteligente em tempo real — sem fricção, do primeiro olhar à entrega.'.split(
-    ' '
-  );
+const categoryMeta = [
+  { key: 'jaquetas', label: 'Jaquetas & Hoodies', subtitle: 'Peças estruturadas' },
+  { key: 'camisetas', label: 'Camisetas', subtitle: 'Algodão pima pesado' },
+  { key: 'calcados', label: 'Calçados', subtitle: 'Couro & sola tratorada' },
+  { key: 'acessorios', label: 'Acessórios', subtitle: 'Detalhes assinatura' },
+].map((cat) => {
+  const items = products.filter((p) => p.category === cat.key);
+  return {
+    ...cat,
+    count: items.length,
+    cover: items[0]?.primary_image || FALLBACK_IMAGE,
+    minPrice: items.length ? Math.min(...items.map((i) => Number(i.min_price))) : null,
+  };
+});
 
 const faqs = [
   {
-    q: 'Como o Consultor IA recomenda o meu tamanho exato?',
-    a: 'Nosso assistente lê a tabela estruturada de medidas (cm, altura e peso recomendados) direto do banco de dados de cada peça e cruza exclusivamente com SKUs que têm estoque positivo naquele instante.',
+    q: 'Como sei qual tamanho escolher?',
+    a: 'Cada peça possui tabela oficial de medidas em centímetros na página do produto. Você também pode informar sua altura e peso ao Consultor IA VELNORA para receber a indicação exata apenas entre tamanhos em estoque.',
   },
   {
-    q: 'Qual o desconto no Pix e o valor mínimo para Frete Grátis?',
-    a: 'Pedidos pagos via Pix recebem 5% de desconto automático no checkout. Compras a partir de R$ 299,00 desbloqueiam Frete Grátis PAC para todo o Brasil — acompanhado em tempo real pela barra da sacola.',
+    q: 'Como funciona o desconto no Pix e o Frete Grátis?',
+    a: 'Pagamentos via Pix recebem 5% de desconto automático no checkout. Compras a partir de R$ 299,00 ganham Frete Grátis PAC para todo o Brasil, acompanhado em tempo real na barra da sacola.',
   },
   {
-    q: 'Como funciona a política de trocas e devoluções?',
-    a: 'Você conta com 30 dias corridos após o recebimento para solicitar troca de tamanho ou devolução sem burocracia. Caso precise, nosso Consultor IA direciona instantaneamente para o WhatsApp de pós-venda.',
+    q: 'Posso trocar o tamanho se não servir?',
+    a: 'Sim. Você tem 30 dias corridos após o recebimento para solicitar troca de tamanho ou devolução sem burocracia pelo nosso atendimento.',
   },
   {
-    q: 'Os gateways de pagamento e frete desta demo já estão prontos para produção?',
-    a: 'Sim. A arquitetura utiliza interfaces plug-and-play (PaymentProvider e ShippingProvider). Hoje rodam MockPix e MockShipping para demonstração segura com baixa atômica real no estoque; em produção, basta plugar Asaas/Pagar.me e Melhor Envio.',
+    q: 'Qual o prazo de envio e formas de pagamento?',
+    a: 'Você pode simular PAC e SEDEX informando seu CEP na página do produto ou no checkout. Aceitamos Pix (5% OFF) e cartão de crédito em até 6x sem juros.',
   },
 ];
-
 ---
 
-<BaseLayout title="BACCHI — Dark Luxury & Streetwear | Drop 04">
+<BaseLayout title="VELNORA — Loja Oficial | Moda Contemporânea">
   <!-- ========================================================================
-       HERO SECTION — Hanzo Status Tab + Split-Letter Display + Inline Media Pills + Marquee Dark Frame
+       DOBRA 1 · CARROSSEL EDITORIAL AUTOMÁTICO (01 PAGAMENTO · 02 PROMOÇÕES · 03 DESTAQUES)
        ======================================================================== -->
-  <section class="relative px-4 pt-3 pb-14 sm:pt-6 sm:pb-20 sm:px-8 lg:px-14">
-    <div class="mx-auto max-w-[1380px]">
-      <!-- Top Status Pill + Brand Badge -->
-      <div class="flex flex-col items-center text-center">
-        <h1 class="sr-only">BACCHI — Obsidian Luxury Street Craft · Drop 04</h1>
-
-        <!-- Offer Card (hero) -->
-        <div class="w-full max-w-[1100px] rounded-[20px] sm:rounded-[28px] border border-white/10 bg-[#0c0c10]/85 p-4 sm:p-8 lg:p-10 text-left shadow-[0_18px_40px_rgba(0,0,0,0.45)] backdrop-blur-md">
-          <div class="grid grid-cols-1 gap-3.5 sm:gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
-            <div>
-              <span class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#ee0b1f] px-3 py-1 sm:px-4 sm:py-1.5 font-display text-[11px] sm:text-sm font-bold uppercase tracking-wide text-white shadow-[0_6px_18px_rgba(238,11,31,0.4)]">
-                <svg class="h-3 w-3 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2c.6 3.2-1.6 5-3 6.8C7.6 10.6 6 12.4 6 15a6 6 0 0012 0c0-2.4-1.2-4.2-2.4-5.4-.2 1.6-1 2.8-2.2 3.4.4-2.8-.2-6.6-1.4-11z" />
-                </svg>
-                Oferta Drop 04
-              </span>
-
-              <p class="mt-3 sm:mt-5 font-mono text-[11px] sm:text-sm uppercase tracking-[0.22em] text-white/70">
-                Pagamento via Pix
-              </p>
-              <p class="hanzo-display mt-0.5 sm:mt-1 text-[52px] sm:text-[96px] lg:text-[112px] leading-[0.95] text-white">
-                5% OFF
-              </p>
-              <p class="mt-1.5 sm:mt-3 text-[13px] sm:text-lg text-white/70">
-                Em toda a coleção Obsidian &amp; Crimson pagando no Pix.
-              </p>
-
-              <div class="mt-3.5 sm:mt-6 inline-flex w-full sm:w-auto items-center gap-2.5 sm:gap-3 rounded-full bg-[#f3efe9] px-3.5 py-2.5 sm:px-5 sm:py-3 text-[#18181b]">
-                <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#ee0b1f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.12em]">
-                  Desconto aplicado automaticamente no checkout
-                </span>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 overflow-hidden rounded-xl sm:rounded-2xl border border-white/10">
-              {[
-                { title: 'Frete grátis', sub: 'acima de R$ 299' },
-                { title: 'Até 6x sem juros', sub: 'no cartão de crédito' },
-                { title: 'Troca em 30 dias', sub: 'sem burocracia' },
-                { title: 'Consultor IA', sub: 'te ajuda 24/7' },
-              ].map((b, i) => (
-                <div class={`px-3 py-2.5 sm:px-6 sm:py-6 ${i < 2 ? 'border-b border-white/10' : ''} ${i % 2 === 0 ? 'border-r border-white/10' : ''}`}>
-                  <p class="font-display text-[13px] sm:text-xl font-bold uppercase tracking-tight text-white">{b.title}</p>
-                  <p class="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-white/55">{b.sub}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <!-- Primary CTAs + Hanzo Avatar Stack -->
-        <div class="mt-5 sm:mt-9 flex w-full sm:w-auto flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
-          <a href="#colecao" class="hanzo-btn-primary">
-            <span>Explorar Coleção</span>
-            <span class="hanzo-btn-arrow">↗</span>
-          </a>
-
-          <button
-            type="button"
-            data-open-ai
-            data-open-ai-prompt="Me ajude a escolher uma peça de destaque da coleção BACCHI disponível agora."
-            class="hanzo-btn-secondary"
-          >
-            <span>Perguntar ao Consultor IA</span>
-            <span class="text-[#ff2438]">✦</span>
-          </button>
-        </div>
-
-        <!-- Hanzo Avatar Stack Social Proof -->
-        <div class="mt-6 sm:mt-8 flex items-center gap-2.5 sm:gap-3.5">
-          <div class="flex -space-x-2 sm:-space-x-2.5">
-            {[
-              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80',
-              'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80',
-              'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80',
-              'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80',
-            ].map((src) => (
-              <img
-                src={src}
-                alt="Cliente BACCHI"
-                loading="lazy"
-                class="h-7 w-7 sm:h-9 sm:w-9 rounded-full border-2 border-[#070709] object-cover"
-              />
-            ))}
-          </div>
-          <div class="text-left leading-tight">
-            <div class="flex items-center gap-1 text-[10.5px] sm:text-xs text-[#ff2438]">
-              ★★★★★ <span class="font-mono text-white/85 ml-1">4.9</span>
-            </div>
-            <p class="font-mono text-[10px] sm:text-[11px] text-white/45">+1.400 clientes vestem BACCHI</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hanzo Dark Media Frame with Infinite Lookbook Marquee/Ticker -->
-      {marqueeItems.length > 0 && (
-        <div class="hanzo-marquee-wrap hanzo-surface mt-8 sm:mt-14 overflow-hidden rounded-[20px] sm:rounded-[26px] p-2.5 sm:p-5">
-          <div class="mb-2.5 sm:mb-3 flex items-center justify-between px-1.5 sm:px-2">
-            <div class="flex items-center gap-1.5 sm:gap-2">
-              <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="h-3.5 w-3.5 sm:h-5 sm:w-5 object-contain" />
-              <span class="hanzo-eyebrow text-sm sm:text-lg text-white/80">Lookbook em Movimento</span>
-            </div>
-            <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-white/40">
-              Passe o mouse para pausar · Clique para abrir
-            </span>
-          </div>
-
-          <div class="overflow-hidden rounded-[14px] sm:rounded-[18px]">
-            <div class="hanzo-marquee-track">
-              {[...marqueeItems, ...marqueeItems].map((item) => (
-                <a
-                  href={`/produtos/${item.slug}`}
-                  data-hanzo-cursor="EXPLORAR ↗"
-                  class="group relative block h-[190px] w-[170px] sm:h-[310px] sm:w-[280px] shrink-0 overflow-hidden rounded-[14px] sm:rounded-[18px] border border-white/10 bg-[#111116]"
-                >
-                  <img
-                    src={item.primary_image || FALLBACK_IMAGE}
-                    alt={item.name}
-                    loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-                  <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
-                    <div class="min-w-0">
-                      <p class="font-mono text-[10px] uppercase tracking-widest text-[#ff2438]">
-                        {item.category}
-                      </p>
-                      <p class="truncate text-sm font-medium text-white">{item.name}</p>
-                    </div>
-                    <span class="hanzo-numeral shrink-0 text-base text-white/95">
-                      {formatBRL(item.min_price)}
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+  <section class="relative px-3.5 pt-4 pb-10 sm:px-6 md:px-[1.875rem] md:pt-6 md:pb-14">
+    <div class="mx-auto max-w-[1440px]">
+      <HeroCarousel client:load products={products} />
     </div>
   </section>
 
   <!-- ========================================================================
-       01 · MANIFESTO — Hanzo Word-by-Word Scroll Reveal Lead + Drawn Crimson Scribble
+       2. SHOP BY CATEGORY — 4 Visual Department Tiles
        ======================================================================== -->
-  <section id="manifesto" class="relative px-4 py-10 sm:py-20 sm:px-8 lg:px-14">
-    <div class="relative mx-auto max-w-[1040px] text-center">
-      <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438] mb-3.5 sm:mb-5">01 — Manifesto</p>
-
-      <p
-        data-hanzo-word-reveal
-        class="font-display text-[21px] sm:text-[38px] lg:text-[46px] font-normal leading-[1.34] tracking-[-0.035em] text-white"
-      >
-        {manifestoWords.map((word) => (
-          <span class="hanzo-reveal-word">{word}{' '}</span>
-        ))}
-      </p>
-
-      <!-- Exact Hanzo Hand-Drawn Scribble Curve in Scorpion Crimson -->
-      <div class="mt-6 sm:mt-10 flex justify-center">
-        <svg
-          class="hanzo-scribble h-7 w-28 sm:h-12 sm:w-48 text-[#ee0b1f]"
-          viewBox="0 0 247 69"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M 10.716 56.236 C 10.716 56.236 38.876 9.087 88.573 3.406 C 138.271 -2.276 172.885 11.384 233.016 57.669"
-            stroke="currentColor"
-            stroke-width="3.2"
-            stroke-linecap="round"
-          />
-          <circle cx="10.586" cy="57.197" r="5.5" fill="currentColor" />
-          <circle cx="232.886" cy="57.197" r="5.5" fill="currentColor" />
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       02 · VITRINE INTERATIVA — Hanzo Service Chips + Case Study Product Cards
-       ======================================================================== -->
-  <section id="colecao" class="relative px-4 py-10 sm:py-16 sm:px-8 lg:px-14">
-    <div class="mx-auto max-w-[1380px]">
-      <div class="mb-7 sm:mb-10 flex flex-col gap-2.5 sm:gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <section id="categorias" class="relative border-t border-velnora-forest/15 px-5 py-10 md:px-[1.875rem] md:py-12">
+    <div class="mx-auto max-w-[1440px]">
+      <div class="mb-6 flex items-end justify-between gap-4">
         <div>
-          <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438]">02 — Catálogo Live</p>
-          <h2 class="hanzo-h2 mt-0.5 sm:mt-1 text-[28px] sm:text-5xl text-white">
-            Drop 04 <span class="text-white/45">Obsidian &amp; Crimson</span>
+          <span class="auralis-counter block text-[0.6875rem] text-velnora-terracotta">
+            DEPARTAMENTOS
+          </span>
+          <h2 class="auralis-h2 mt-1 text-[1.5rem] sm:text-[2.25rem] text-velnora-forest">
+            Compre por categoria
           </h2>
         </div>
-        <p class="max-w-[38ch] text-xs sm:text-sm text-white/55">
-          Estoque sincronizado por cor e tamanho. Clique em qualquer peça para trocar variantes e testar tamanhos esgotados.
+        <a
+          href="/?cat=todos#colecao"
+          data-nav-category="todos"
+          class="text-[0.8125rem] uppercase tracking-[0.08em] text-velnora-forest underline decoration-velnora-terracotta underline-offset-4 transition-colors hover:text-velnora-terracotta"
+        >
+          Ver tudo
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {categoryMeta.map((cat) => (
+          <a
+            href={`/?cat=${cat.key}#colecao`}
+            data-nav-category={cat.key}
+            class="group relative flex h-[150px] sm:h-[190px] flex-col justify-between overflow-hidden border border-velnora-forest/15 bg-velnora-forest p-4 transition-colors hover:border-velnora-terracotta"
+          >
+            <img
+              src={cat.cover}
+              alt={cat.label}
+              loading="lazy"
+              class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 ease-auralis group-hover:scale-105 group-hover:opacity-75"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-velnora-forest-dark/90 via-velnora-forest/35 to-velnora-forest/20" />
+
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="auralis-counter text-[0.625rem] text-velnora-cream/85">
+                {String(cat.count).padStart(2, '0')} {cat.count === 1 ? 'PEÇA' : 'PEÇAS'}
+              </span>
+              <span class="text-xs text-velnora-terracotta transition-transform group-hover:translate-x-0.5">
+                ↗
+              </span>
+            </div>
+
+            <div class="relative z-10">
+              <h3 class="auralis-caps text-[0.9375rem] sm:text-[1.125rem] text-velnora-cream">
+                {cat.label}
+              </h3>
+              <p class="mt-0.5 text-[0.75rem] font-light text-velnora-cream/80">
+                {cat.minPrice ? `A partir de ${formatBRL(cat.minPrice)}` : cat.subtitle}
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. MAIN E-COMMERCE CATALOG
+       ======================================================================== -->
+  <section id="colecao" class="relative scroll-mt-24 border-t border-velnora-forest/15 px-5 py-12 md:px-[1.875rem] md:py-16">
+    <div class="mx-auto max-w-[1440px]">
+      <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span class="auralis-counter block text-[0.6875rem] text-velnora-terracotta">
+            LOJA OFICIAL VELNORA · ESTOQUE EM TEMPO REAL
+          </span>
+          <h2 class="auralis-h2 mt-1 text-[1.75rem] sm:text-[2.75rem] text-velnora-forest">
+            Todos os produtos
+          </h2>
+        </div>
+        <p class="auralis-body max-w-[42ch] text-[0.875rem] text-velnora-forest/75">
+          Filtre por categoria, tamanho ou faixa de preço. Adicione à sacola em 1 clique ou abra a peça para ver medidas.
         </p>
       </div>
 
       {apiOffline ? (
-        <div class="hanzo-surface rounded-[26px] p-10 text-center space-y-3">
-          <p class="hanzo-eyebrow text-xl text-[#ff2438]">Back-end FastAPI desconectado</p>
-          <p class="text-white/75 text-sm">
-            Inicie o servidor FastAPI em <code class="font-mono text-white">http://127.0.0.1:8000</code> para carregar os produtos em tempo real.
+        <div class="auralis-panel p-10 text-center space-y-3">
+          <p class="auralis-counter text-[0.875rem] text-velnora-forest">BACK-END FASTAPI DESCONECTADO</p>
+          <p class="text-sm font-light text-velnora-forest/75">
+            Inicie o servidor FastAPI em <code class="font-mono text-velnora-forest">http://127.0.0.1:8000</code> para carregar os produtos em tempo real.
           </p>
         </div>
       ) : (
@@ -268,128 +162,120 @@ const faqs = [
   </section>
 
   <!-- ========================================================================
-       03 · EXPERIÊNCIA & PROCESSO — Hanzo Iconic Tilted Step Cards + Light-300 Numerals
+       4. AI PERSONAL SHOPPER BANNER (Deep Forest Emerald Spotlight)
        ======================================================================== -->
-  <section id="diferenciais" class="relative px-4 py-12 sm:py-24 sm:px-8 lg:px-14">
-    <div class="mx-auto max-w-[1380px]">
-      <div class="mb-8 sm:mb-14 flex flex-col items-center text-center">
-        <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438]">03 — Experiência BACCHI</p>
-        <h2 class="hanzo-h2 mt-1 sm:mt-2 text-[28px] sm:text-6xl text-white">
-          Do corte <span class="text-white/45">ao checkout</span><span class="text-[#ee0b1f]">.</span>
-        </h2>
-      </div>
+  <section class="relative border-t border-velnora-forest/15 px-5 py-12 md:px-[1.875rem] md:py-16">
+    <div class="mx-auto max-w-[1440px]">
+      <div class="grid grid-cols-1 gap-8 border border-velnora-forest bg-velnora-forest p-6 sm:p-10 text-velnora-cream lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-flex items-center gap-2 auralis-counter text-[0.6875rem] text-velnora-terracotta">
+            <span class="auralis-dot" aria-hidden="true"></span>
+            ATENDIMENTO PERSONALIZADO · IA CONECTADA AO ESTOQUE
+          </span>
+          <h2 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] text-velnora-cream">
+            Não sabe qual tamanho ou peça escolher?
+          </h2>
+          <p class="auralis-body max-w-[54ch] text-[0.9375rem] text-velnora-cream/80">
+            Informe sua altura, peso ou ocasião para o Consultor VELNORA. Ele lê a tabela real de medidas, sugere apenas tamanhos em estoque e simula o frete na hora.
+          </p>
+        </div>
 
-      <div class="grid grid-cols-1 gap-4 sm:gap-8 lg:grid-cols-3 lg:gap-10 items-stretch">
-        <!-- Tilted Card 1 -->
-        <article class="hanzo-surface hanzo-tilted-card hanzo-tilted-1 flex min-h-0 sm:min-h-[360px] flex-col justify-between gap-5 sm:gap-8 rounded-[20px] sm:rounded-[24px] p-5 sm:p-8">
-          <div class="flex items-start justify-between">
-            <span class="hanzo-numeral text-[42px] sm:text-[74px] leading-none text-white">1</span>
-            <span class="rounded-full border border-[#ee0b1f]/40 bg-[#ee0b1f]/12 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-[#ff3b4c]">
-              Ateliê
-            </span>
-          </div>
-          <div>
-            <h3 class="text-lg sm:text-2xl font-medium tracking-tight text-white">Arquitetura Têxtil</h3>
-            <p class="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-white/55">
-              Nylon balístico, couro full-grain e algodão pima 280g–520g selecionados para caimento escultórico e durabilidade real.
-            </p>
-          </div>
-        </article>
-
-        <!-- Tilted Card 2 -->
-        <article class="hanzo-surface hanzo-tilted-card hanzo-tilted-2 flex min-h-0 sm:min-h-[360px] flex-col justify-between gap-5 sm:gap-8 rounded-[20px] sm:rounded-[24px] p-5 sm:p-8 border-[#ee0b1f]/35">
-          <div class="flex items-start justify-between">
-            <span class="hanzo-numeral text-[42px] sm:text-[74px] leading-none text-[#ee0b1f]">2</span>
-            <span class="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/80">
-              <span class="hanzo-status-dot"></span>
-              LangChain + Gemini
-            </span>
-          </div>
-          <div>
-            <h3 class="text-lg sm:text-2xl font-medium tracking-tight text-white">Vendedor Consultivo IA</h3>
-            <p class="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-white/55">
-              Consulta o banco real de SKUs, lê a tabela oficial de medidas e simula seu frete dentro do chat — sem inventar preços ou estoque.
-            </p>
-            <button
-              type="button"
-              data-open-ai
-              data-open-ai-prompt="Tenho 1,78m e 75kg. Quais jaquetas e camisetas você indica em estoque?"
-              class="mt-4 sm:mt-5 inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs uppercase tracking-wider text-[#ff2438] hover:text-white transition cursor-pointer"
-            >
-              Testar Consultor IA ↗
-            </button>
-          </div>
-        </article>
-
-        <!-- Tilted Card 3 -->
-        <article class="hanzo-surface hanzo-tilted-card hanzo-tilted-3 flex min-h-0 sm:min-h-[360px] flex-col justify-between gap-5 sm:gap-8 rounded-[20px] sm:rounded-[24px] p-5 sm:p-8">
-          <div class="flex items-start justify-between">
-            <span class="hanzo-numeral text-[42px] sm:text-[74px] leading-none text-white">3</span>
-            <span class="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-widest text-white/75">
-              Zero Fricção
-            </span>
-          </div>
-          <div>
-            <h3 class="text-lg sm:text-2xl font-medium tracking-tight text-white">Pix 5% OFF &amp; Baixa Real</h3>
-            <p class="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-white/55">
-              Autopreenchimento de endereço via ViaCEP, cálculo dinâmico de frete grátis e aprovação Pix com baixa atômica instantânea no estoque.
-            </p>
-          </div>
-        </article>
+        <div class="lg:col-span-5 flex flex-col gap-2.5">
+          <button
+            type="button"
+            data-open-ai
+            data-open-ai-prompt="Tenho 1,78m e 75kg. Quais jaquetas e camisetas em estoque você indica para mim?"
+            class="auralis-btn-terracotta w-full justify-between"
+          >
+            <span>Descobrir meu tamanho ideal</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <button
+            type="button"
+            data-open-ai
+            data-open-ai-prompt="Quero montar um look completo da VELNORA. Quais peças combinam?"
+            class="flex w-full items-center justify-between border border-velnora-cream/30 bg-velnora-cream/5 px-6 py-3 text-[0.875rem] text-velnora-cream transition-colors hover:bg-velnora-cream/15 cursor-pointer"
+          >
+            <span>Montar look completo com IA</span>
+            <span class="auralis-dot" aria-hidden="true"></span>
+          </button>
+          <button
+            type="button"
+            data-open-ai
+            data-open-ai-prompt="Simule o frete para o CEP 01310-100"
+            class="flex w-full items-center justify-between border border-velnora-cream/30 bg-velnora-cream/5 px-6 py-3 text-[0.875rem] text-velnora-cream transition-colors hover:bg-velnora-cream/15 cursor-pointer"
+          >
+            <span>Simular frete e prazo pelo CEP</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       04 · FAQ DISCLOSURE ACCORDION + FROSTED GLASS AI CONTACT CARD
+       5. STORE TRUST & GUARANTEES STRIP
        ======================================================================== -->
-  <section id="faq" class="relative px-4 py-10 sm:py-20 sm:px-8 lg:px-14">
-    <div class="mx-auto grid max-w-[1380px] grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:items-start">
-      <!-- Left: Frosted Glass Contact Card (Hanzo Signature) -->
-      <div class="lg:col-span-5 space-y-4 sm:space-y-6">
-        <div>
-          <p class="hanzo-eyebrow text-lg sm:text-2xl text-[#ff2438]">04 — Dúvidas</p>
-          <h2 class="hanzo-h2 mt-1 text-[28px] sm:text-5xl text-white">
-            Perguntas <span class="text-white/45">frequentes</span>
-          </h2>
-        </div>
-
-        <div class="hanzo-glass rounded-[20px] sm:rounded-[26px] p-5 sm:p-7 space-y-4 sm:space-y-5">
-          <div class="flex items-center gap-3">
-            <span class="flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-[#1a0709] border border-[#ee0b1f]/45">
-              <img src="/images/bacchi-scorpion.png" alt="BACCHI" class="h-4 w-4 sm:h-6 sm:w-6 object-contain" />
-            </span>
-            <div>
-              <p class="text-sm sm:text-base font-medium text-white">Ainda em dúvida sobre tamanho?</p>
-              <p class="text-[11px] sm:text-xs text-white/55">Nosso consultor responde em segundos.</p>
-            </div>
+  <section class="relative border-t border-velnora-forest/15 px-5 py-10 md:px-[1.875rem] md:py-14">
+    <div class="mx-auto max-w-[1440px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        {
+          code: '01',
+          title: '5% OFF no Pix',
+          desc: 'Desconto automático aplicado direto no checkout com aprovação instantânea.',
+        },
+        {
+          code: '02',
+          title: 'Frete Grátis Brasil',
+          desc: 'PAC grátis para pedidos acima de R$ 299 ou envio expresso via SEDEX.',
+        },
+        {
+          code: '03',
+          title: 'Troca em 30 Dias',
+          desc: 'Primeira troca descomplicada para garantir o caimento perfeito da sua peça.',
+        },
+        {
+          code: '04',
+          title: 'Estoque Real por SKU',
+          desc: 'Cada cor e tamanho exibido na vitrine reflete a disponibilidade real em tempo real.',
+        },
+      ].map((perk) => (
+        <div class="auralis-panel p-5 sm:p-6">
+          <div class="auralis-stat">
+            <span class="auralis-counter text-[0.6875rem] text-velnora-terracotta">{perk.code}</span>
+            <h3 class="auralis-caps mt-1.5 text-[0.9375rem] text-velnora-forest">{perk.title}</h3>
+            <p class="auralis-body mt-2 text-[0.8125rem] text-velnora-forest/75">{perk.desc}</p>
           </div>
-          <button
-            type="button"
-            data-open-ai
-            data-open-ai-prompt="Quero ajuda para escolher o tamanho certo e simular meu frete."
-            class="hanzo-btn-primary w-full justify-between !py-2.5 sm:!py-3 !text-xs sm:!text-sm"
-          >
-            <span>Abrir Consultor Bacchi IA</span>
-            <span class="hanzo-btn-arrow text-xs">↗</span>
-          </button>
         </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. SHOPPER FAQ
+       ======================================================================== -->
+  <section id="faq" class="relative border-t border-velnora-forest/15 px-5 py-12 md:px-[1.875rem] md:py-16">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-4 space-y-3">
+        <span class="auralis-counter block text-[0.6875rem] text-velnora-terracotta">ATENDIMENTO</span>
+        <h2 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] text-velnora-forest">
+          Dúvidas frequentes
+        </h2>
+        <p class="auralis-body text-[0.875rem] text-velnora-forest/75">
+          Tudo sobre envio, trocas, medidas e pagamento na loja oficial VELNORA.
+        </p>
       </div>
 
-      <!-- Right: Hanzo FAQ Disclosure Accordion -->
-      <div class="lg:col-span-7 space-y-2.5 sm:space-y-3">
+      <div class="lg:col-span-8 border-t border-velnora-forest/15">
         {faqs.map((item, idx) => (
-          <details
-            open={idx === 0}
-            class="group hanzo-surface rounded-[18px] sm:rounded-[22px] px-4 py-3.5 sm:px-6 sm:py-5 transition open:border-[#ee0b1f]/45"
-          >
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-left text-sm sm:text-lg font-medium tracking-tight text-white">
+          <details open={idx === 0} class="auralis-faq-item border-b border-velnora-forest/15 py-4 sm:py-5">
+            <summary class="flex items-center justify-between gap-4 text-left text-[0.9375rem] sm:text-[1.0625rem] font-normal text-velnora-forest">
               <span>{item.q}</span>
-              <span class="flex h-6 w-6 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-base sm:text-xl font-light text-[#ee0b1f] transition-transform duration-300 group-open:rotate-45">
+              <span class="auralis-faq-plus flex h-7 w-7 shrink-0 items-center justify-center border border-velnora-forest/25 text-lg font-extralight text-velnora-forest transition-transform duration-300">
                 +
               </span>
             </summary>
-            <p class="mt-3 sm:mt-4 border-t border-white/10 pt-3 sm:pt-4 text-xs sm:text-sm leading-relaxed text-white/60">
+            <p class="auralis-body mt-3 pr-8 text-[0.875rem] leading-relaxed text-velnora-forest/75">
               {item.a}
             </p>
           </details>
