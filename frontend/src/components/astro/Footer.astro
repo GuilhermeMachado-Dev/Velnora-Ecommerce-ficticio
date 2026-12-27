@@ -2,95 +2,184 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative z-10 mt-16 border-t border-velnora-forest/15 bg-velnora-forest text-velnora-cream">
-  <div class="mx-auto max-w-[1440px] px-5 py-12 sm:px-[1.875rem] sm:py-16">
+<footer class="relative z-10 mt-16 overflow-hidden border-t border-velnora-light-lavender/15 bg-velnora-midnight text-velnora-light-lavender">
+  <!-- Subtle Architectural Grid & Violet Ambient Glow -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 opacity-25"
+    style="background-image: linear-gradient(to right, rgba(216, 205, 240, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(216, 205, 240, 0.05) 1px, transparent 1px); background-size: 80px 80px;"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-32 right-0 h-80 w-80 rounded-full bg-velnora-royal/20 blur-3xl"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-velnora-lavender/10 blur-3xl"
+  />
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 pt-14 pb-10 sm:px-[1.875rem] sm:pt-16 sm:pb-12">
     <!-- Top: VIP Drop Newsletter Bar -->
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-xl">
-        <div class="mb-3 inline-flex items-center gap-2 auralis-counter text-[0.6875rem] text-velnora-terracotta">
-          <span class="auralis-dot" aria-hidden="true"></span>
+        <div class="mb-3 inline-flex items-center gap-2 auralis-counter text-[0.6875rem] text-velnora-lavender">
+          <span class="h-1.5 w-1.5 rounded-full bg-velnora-lavender animate-pulse" aria-hidden="true"></span>
           <span>LISTA VIP VELNORA · PRÓXIMOS DROPS</span>
         </div>
-        <h2 class="auralis-h2 text-[1.5rem] sm:text-[2.25rem] text-velnora-cream">
-          Acesso antecipado às novas coleções
+        <h2 class="auralis-h2 text-[1.65rem] sm:text-[2.35rem] text-white">
+          Acesso antecipado às novas{' '}
+          <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-lavender">
+            coleções
+          </span>
         </h2>
+        <p class="auralis-body mt-2 text-[0.875rem] text-velnora-light-lavender/75">
+          Receba convites de pré-venda, reposições de grade e benefícios exclusivos antes do público geral.
+        </p>
       </div>
 
       <form
         onsubmit="event.preventDefault(); this.querySelector('[data-vip-msg]').textContent = '✓ E-mail cadastrado na Lista VIP VELNORA';"
         class="w-full lg:w-auto"
       >
-        <div class="flex flex-col gap-2 border border-velnora-cream/25 bg-velnora-forest-dark/70 p-2 sm:flex-row sm:items-center sm:gap-0 sm:p-1">
+        <div class="flex flex-col gap-2 border border-velnora-light-lavender/20 bg-velnora-dark-plum/85 p-2 sm:flex-row sm:items-center sm:gap-0 sm:p-1.5">
           <input
             type="email"
             required
             aria-label="Seu melhor e-mail"
             placeholder="Seu melhor e-mail"
-            class="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[0.875rem] font-light text-velnora-cream placeholder:text-velnora-cream/55 outline-none sm:w-[16rem]"
+            class="min-w-0 flex-1 bg-transparent px-3.5 py-2.5 text-[0.875rem] font-light text-white placeholder:text-velnora-light-lavender/50 outline-none sm:w-[17rem]"
           />
           <button
             type="submit"
-            class="bg-velnora-terracotta px-6 py-2.5 text-[0.8125rem] font-normal uppercase tracking-[0.08em] text-velnora-cream transition-opacity hover:opacity-90 cursor-pointer"
+            class="inline-flex items-center justify-center gap-2 bg-velnora-lavender px-6 py-2.5 text-[0.8125rem] font-medium uppercase tracking-[0.1em] text-velnora-midnight transition-colors duration-300 hover:bg-velnora-light-lavender cursor-pointer"
           >
-            Entrar na Lista
+            <span>Entrar na Lista</span>
+            <span aria-hidden="true">↗</span>
           </button>
         </div>
-        <p data-vip-msg class="mt-2 auralis-counter text-[0.625rem] text-velnora-terracotta min-h-[1rem]"></p>
+        <p data-vip-msg class="mt-2 auralis-counter text-[0.625rem] text-velnora-lavender min-h-[1rem]"></p>
       </form>
     </div>
 
-    <div class="my-10 h-px bg-velnora-cream/15"></div>
+    <div class="my-10 h-px bg-velnora-light-lavender/15"></div>
 
     <!-- Storefront Columns -->
     <div class="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="col-span-2 sm:col-span-1 space-y-3">
-        <div class="flex items-center gap-2.5">
+      <div class="col-span-2 sm:col-span-1 space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5 text-white no-underline transition-opacity hover:opacity-85">
           <svg class="h-6 w-6 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M10 18H21.5L30.5 39.5L26 48.5L10 18Z" fill="#F4F2F6" />
             <path d="M26 48.5L32.5 36.2C36 29.8 41.2 25.4 48.2 24.4L34.2 52L26 48.5Z" fill="#F4F2F6" />
             <path d="M29.8 34.8C32.2 25.5 40.5 18.2 54 14.5C50.6 20.8 48.2 24.2 46.8 26.2C40.2 26.5 34.4 29.4 29.8 34.8Z" fill="#A995DC" />
           </svg>
-          <span class="auralis-wordmark text-[0.9375rem] text-velnora-cream">VELNORA</span>
-        </div>
-        <p class="auralis-body text-[0.8125rem] text-velnora-cream/75 max-w-[28ch]">
-          Moda contemporânea e alfaiataria urbana. Peças autorais com estoque real por SKU.
+          <span class="auralis-wordmark text-[0.9375rem] text-white">VELNORA</span>
+        </a>
+        <p class="auralis-body text-[0.8125rem] leading-relaxed text-velnora-light-lavender/75 max-w-[28ch]">
+          Moda contemporânea e alfaiataria urbana. Peças autorais com estoque sincronizado em tempo real por SKU.
         </p>
+        <div class="inline-flex items-center gap-2 border border-velnora-light-lavender/15 bg-velnora-dark-plum/80 px-3 py-1.5 text-[0.625rem] uppercase tracking-[0.12em] text-velnora-light-lavender">
+          <span class="h-1.5 w-1.5 rounded-full bg-velnora-lavender" aria-hidden="true"></span>
+          <span>Loja Fictícia · Brasil</span>
+        </div>
       </div>
 
       <div>
-        <p class="auralis-caps mb-3.5 text-[0.75rem] text-velnora-terracotta">Loja</p>
-        <ul class="space-y-2 text-[0.8125rem] font-light text-velnora-cream/80">
-          <li><a href="/?cat=todos#colecao" data-nav-category="todos" class="hover:text-velnora-cream transition-colors">Toda Coleção</a></li>
-          <li><a href="/?cat=jaquetas#colecao" data-nav-category="jaquetas" class="hover:text-velnora-cream transition-colors">Jaquetas &amp; Hoodies</a></li>
-          <li><a href="/?cat=camisetas#colecao" data-nav-category="camisetas" class="hover:text-velnora-cream transition-colors">Camisetas</a></li>
-          <li><a href="/?cat=calcados#colecao" data-nav-category="calcados" class="hover:text-velnora-cream transition-colors">Calçados</a></li>
-          <li><a href="/?cat=acessorios#colecao" data-nav-category="acessorios" class="hover:text-velnora-cream transition-colors">Acessórios</a></li>
+        <p class="auralis-caps mb-4 text-[0.75rem] text-velnora-lavender">Loja</p>
+        <ul class="space-y-2.5 text-[0.8125rem] font-light text-velnora-light-lavender/80">
+          <li><a href="/?cat=todos#colecao" data-nav-category="todos" class="hover:text-white transition-colors">Toda Coleção</a></li>
+          <li><a href="/?cat=jaquetas#colecao" data-nav-category="jaquetas" class="hover:text-white transition-colors">Jaquetas &amp; Hoodies</a></li>
+          <li><a href="/?cat=camisetas#colecao" data-nav-category="camisetas" class="hover:text-white transition-colors">Camisetas</a></li>
+          <li><a href="/?cat=calcados#colecao" data-nav-category="calcados" class="hover:text-white transition-colors">Calçados</a></li>
+          <li><a href="/?cat=acessorios#colecao" data-nav-category="acessorios" class="hover:text-white transition-colors">Acessórios</a></li>
         </ul>
       </div>
 
       <div>
-        <p class="auralis-caps mb-3.5 text-[0.75rem] text-velnora-terracotta">Atendimento</p>
-        <ul class="space-y-2 text-[0.8125rem] font-light text-velnora-cream/80">
-          <li><a href="#consultor-ia" data-open-ai class="hover:text-velnora-cream transition-colors">Consultor de Medidas IA</a></li>
-          <li><a href="/#faq" class="hover:text-velnora-cream transition-colors">Trocas &amp; Devoluções (30d)</a></li>
-          <li><a href="/checkout" class="hover:text-velnora-cream transition-colors">Finalizar Pedido</a></li>
-          <li><a href="/admin" class="hover:text-velnora-cream transition-colors">Painel Admin (Estoque)</a></li>
+        <p class="auralis-caps mb-4 text-[0.75rem] text-velnora-lavender">Atendimento</p>
+        <ul class="space-y-2.5 text-[0.8125rem] font-light text-velnora-light-lavender/80">
+          <li><a href="#consultor-ia" data-open-ai class="hover:text-white transition-colors">Consultor de Medidas IA</a></li>
+          <li><a href="/#faq" class="hover:text-white transition-colors">Trocas &amp; Devoluções (30d)</a></li>
+          <li><a href="/checkout" class="hover:text-white transition-colors">Finalizar Pedido</a></li>
+          <li><a href="/admin" class="hover:text-white transition-colors">Painel Admin (Estoque)</a></li>
         </ul>
       </div>
 
       <div class="col-span-2 sm:col-span-1">
-        <p class="auralis-caps mb-3.5 text-[0.75rem] text-velnora-terracotta">Pagamento &amp; Envio</p>
-        <div class="flex flex-wrap gap-1.5">
+        <p class="auralis-caps mb-4 text-[0.75rem] text-velnora-lavender">Pagamento &amp; Envio</p>
+        <div class="flex flex-wrap gap-2">
           {['PIX -5%', 'CARTÃO 6X', 'PAC GRÁTIS R$ 299+', 'SEDEX'].map((badge) => (
-            <span class="border border-velnora-cream/25 bg-velnora-cream/5 px-2.5 py-1 auralis-counter text-[0.625rem] text-velnora-cream">
+            <span class="border border-velnora-light-lavender/18 bg-velnora-dark-plum/85 px-2.5 py-1 auralis-counter text-[0.625rem] text-velnora-light-lavender">
               {badge}
             </span>
           ))}
         </div>
-        <p class="mt-5 auralis-counter text-[0.625rem] text-velnora-cream/50">
-          © {year} VELNORA · TODOS OS DIREITOS RESERVADOS
+        <p class="mt-5 text-[0.75rem] font-light text-velnora-light-lavender/65">
+          Ambiente protegido · Simulação de frete em tempo real por CEP.
         </p>
       </div>
     </div>
+
+    <!-- Bottom Signature Bar -->
+    <div class="mt-12 flex flex-col gap-4 border-t border-velnora-light-lavender/15 pt-6 md:flex-row md:items-center md:justify-between">
+      <p class="auralis-counter text-[0.625rem] text-velnora-light-lavender/55">
+        © {year} VELNORA · TODOS OS DIREITOS RESERVADOS
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 text-[0.6875rem] text-velnora-light-lavender/70">
+        <span class="uppercase tracking-[0.12em] text-velnora-light-lavender/55">
+          Desenvolvido por
+        </span>
+        <a
+          href="https://senarasolucoes.com.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 font-normal uppercase tracking-[0.12em] text-velnora-lavender underline decoration-velnora-lavender/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+        >
+          <span>Senara Soluções</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <span aria-hidden="true" class="text-velnora-light-lavender/25">·</span>
+        <a
+          href="https://www.instagram.com/use.senara/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram da Senara Soluções (@use.senara)"
+          title="Instagram @use.senara"
+          class="inline-flex items-center gap-1.5 border border-velnora-light-lavender/20 bg-velnora-dark-plum/80 px-2.5 py-1 text-[0.625rem] uppercase tracking-[0.1em] text-velnora-light-lavender transition-colors hover:border-velnora-lavender hover:text-white"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            class="h-3.5 w-3.5 shrink-0"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@use.senara</span>
+        </a>
+      </div>
+
+      <a
+        href="#"
+        class="inline-flex w-fit items-center gap-2 auralis-counter text-[0.625rem] text-velnora-lavender transition-colors hover:text-white"
+      >
+        <span>Voltar ao topo</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Subtle Monumental Brand Watermark -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none select-none overflow-hidden text-center leading-none"
+  >
+    <span class="block font-display text-[15vw] font-extralight uppercase tracking-[0.26em] text-velnora-light-lavender/[0.04] translate-y-[22%]">
+      VELNORA
+    </span>
   </div>
 </footer>
