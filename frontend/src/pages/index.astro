@@ -1,10 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroCarousel from '../components/islands/HeroCarousel';
+import CategoryShowcase from '../components/astro/CategoryShowcase.astro';
 import CatalogExplorer from '../components/islands/CatalogExplorer';
 import {
-  FALLBACK_IMAGE,
-  formatBRL,
   getServerApiUrl,
   type ProductListItem,
 } from '../lib/api';
@@ -22,21 +21,6 @@ try {
 } catch {
   apiOffline = true;
 }
-
-const categoryMeta = [
-  { key: 'jaquetas', label: 'Jaquetas & Hoodies', subtitle: 'Peças estruturadas' },
-  { key: 'camisetas', label: 'Camisetas', subtitle: 'Algodão pima pesado' },
-  { key: 'calcados', label: 'Calçados', subtitle: 'Couro & sola tratorada' },
-  { key: 'acessorios', label: 'Acessórios', subtitle: 'Detalhes assinatura' },
-].map((cat) => {
-  const items = products.filter((p) => p.category === cat.key);
-  return {
-    ...cat,
-    count: items.length,
-    cover: items[0]?.primary_image || FALLBACK_IMAGE,
-    minPrice: items.length ? Math.min(...items.map((i) => Number(i.min_price))) : null,
-  };
-});
 
 const faqs = [
   {
@@ -69,64 +53,10 @@ const faqs = [
   </section>
 
   <!-- ========================================================================
-       2. SHOP BY CATEGORY — 4 Visual Department Tiles
+       DOBRA 2 · DEPARTAMENTOS (Bento Grid Assimétrico)
        ======================================================================== -->
-  <section id="categorias" class="relative border-t border-velnora-forest/15 px-5 py-10 md:px-[1.875rem] md:py-12">
-    <div class="mx-auto max-w-[1440px]">
-      <div class="mb-6 flex items-end justify-between gap-4">
-        <div>
-          <span class="auralis-counter block text-[0.6875rem] text-velnora-terracotta">
-            DEPARTAMENTOS
-          </span>
-          <h2 class="auralis-h2 mt-1 text-[1.5rem] sm:text-[2.25rem] text-velnora-forest">
-            Compre por categoria
-          </h2>
-        </div>
-        <a
-          href="/?cat=todos#colecao"
-          data-nav-category="todos"
-          class="text-[0.8125rem] uppercase tracking-[0.08em] text-velnora-forest underline decoration-velnora-terracotta underline-offset-4 transition-colors hover:text-velnora-terracotta"
-        >
-          Ver tudo
-        </a>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {categoryMeta.map((cat) => (
-          <a
-            href={`/?cat=${cat.key}#colecao`}
-            data-nav-category={cat.key}
-            class="group relative flex h-[150px] sm:h-[190px] flex-col justify-between overflow-hidden border border-velnora-forest/15 bg-velnora-forest p-4 transition-colors hover:border-velnora-terracotta"
-          >
-            <img
-              src={cat.cover}
-              alt={cat.label}
-              loading="lazy"
-              class="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 ease-auralis group-hover:scale-105 group-hover:opacity-75"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-velnora-forest-dark/90 via-velnora-forest/35 to-velnora-forest/20" />
-
-            <div class="relative z-10 flex items-center justify-between">
-              <span class="auralis-counter text-[0.625rem] text-velnora-cream/85">
-                {String(cat.count).padStart(2, '0')} {cat.count === 1 ? 'PEÇA' : 'PEÇAS'}
-              </span>
-              <span class="text-xs text-velnora-terracotta transition-transform group-hover:translate-x-0.5">
-                ↗
-              </span>
-            </div>
-
-            <div class="relative z-10">
-              <h3 class="auralis-caps text-[0.9375rem] sm:text-[1.125rem] text-velnora-cream">
-                {cat.label}
-              </h3>
-              <p class="mt-0.5 text-[0.75rem] font-light text-velnora-cream/80">
-                {cat.minPrice ? `A partir de ${formatBRL(cat.minPrice)}` : cat.subtitle}
-              </p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
+  <section id="categorias" class="relative border-t border-velnora-forest/15 px-5 py-12 md:px-[1.875rem] md:py-16">
+    <CategoryShowcase products={products} />
   </section>
 
   <!-- ========================================================================
