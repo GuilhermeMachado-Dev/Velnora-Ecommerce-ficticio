@@ -1,0 +1,105 @@
+---
+const FAQS = [
+  {
+    code: '01',
+    q: 'Como sei qual tamanho escolher?',
+    a: 'Cada peça possui tabela oficial de medidas em centímetros na página do produto. Você também pode informar sua altura e peso ao Consultor IA VELNORA para receber a indicação exata apenas entre tamanhos em estoque.',
+  },
+  {
+    code: '02',
+    q: 'Como funciona o desconto no Pix e o Frete Grátis?',
+    a: 'Pagamentos via Pix recebem 5% de desconto automático no checkout. Compras a partir de R$ 299,00 ganham Frete Grátis PAC para todo o Brasil, acompanhado em tempo real na barra da sacola.',
+  },
+  {
+    code: '03',
+    q: 'Posso trocar o tamanho se não servir?',
+    a: 'Sim. Você tem 30 dias corridos após o recebimento para solicitar a primeira troca de tamanho ou devolução sem burocracia pelo nosso atendimento.',
+  },
+  {
+    code: '04',
+    q: 'Qual o prazo de envio e formas de pagamento?',
+    a: 'Você pode simular PAC e SEDEX informando seu CEP na página do produto ou no checkout. Aceitamos Pix (5% OFF) e cartão de crédito em até 6x sem juros.',
+  },
+  {
+    code: '05',
+    q: 'Como acompanho o envio e o código de rastreio?',
+    a: 'Assim que o pedido é confirmado e despachado, o código de rastreio dos Correios é disponibilizado automaticamente para você acompanhar cada etapa da entrega até sua porta.',
+  },
+];
+---
+
+<div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+  <!-- Left Column: Title + Light Lavender Contact Callout -->
+  <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+    <div class="space-y-3">
+      <span class="auralis-counter block text-[0.6875rem] text-velnora-royal">
+        06 · ATENDIMENTO VELNORA
+      </span>
+      <h2 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] lg:text-[2.75rem] text-velnora-plum">
+        Dúvidas{' '}
+        <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-royal">
+          frequentes
+        </span>
+      </h2>
+      <p class="auralis-body max-w-[40ch] text-[0.875rem] text-velnora-muted">
+        Tudo sobre envio, trocas, medidas e pagamento na loja oficial VELNORA.
+      </p>
+    </div>
+
+    <!-- Chamada para contato (Light Lavender #D8CDF0 + Deep Plum #30243D CTA) -->
+    <div class="border border-velnora-plum/15 bg-velnora-light-lavender p-6 text-velnora-plum space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-2 auralis-counter text-[0.625rem] text-velnora-plum">
+          <span class="h-1.5 w-1.5 rounded-full bg-velnora-royal" aria-hidden="true"></span>
+          PRECISA DE AJUDA AGORA?
+        </span>
+        <span class="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-velnora-plum/70">
+          24/7
+        </span>
+      </div>
+
+      <p class="auralis-body text-[0.875rem] leading-relaxed text-velnora-plum/85">
+        Não encontrou sua resposta? Converse direto com o <strong>Consultor IA VELNORA</strong> para tirar dúvidas sobre medidas, estoque ou prazo para o seu CEP.
+      </p>
+
+      <button
+        type="button"
+        data-open-ai
+        data-open-ai-prompt="Tenho uma dúvida sobre envio, troca ou tamanho na VELNORA. Pode me ajudar?"
+        class="flex w-full items-center justify-between bg-velnora-plum px-5 py-3 text-[0.8125rem] font-normal uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-velnora-royal cursor-pointer"
+      >
+        <span>Falar com Consultor IA</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Right Column: Architectural Accordion Cards -->
+  <div class="lg:col-span-7 space-y-3">
+    {FAQS.map((item, idx) => (
+      <details
+        open={idx === 0}
+        class="auralis-faq-item group border border-velnora-plum/12 bg-white px-5 py-4 sm:px-6 sm:py-5 transition-colors duration-300 hover:border-velnora-royal/45"
+      >
+        <summary class="flex items-center justify-between gap-4 text-left">
+          <div class="flex items-baseline gap-3.5 sm:gap-4">
+            <span class="auralis-counter shrink-0 text-[0.6875rem] text-velnora-royal">
+              {item.code}
+            </span>
+            <span class="text-[0.9375rem] sm:text-[1.0625rem] font-normal leading-snug text-velnora-obsidian transition-colors group-hover:text-velnora-royal">
+              {item.q}
+            </span>
+          </div>
+
+          <span class="auralis-faq-plus flex h-7 w-7 shrink-0 items-center justify-center border border-velnora-plum/20 bg-velnora-pearl text-lg font-extralight text-velnora-plum transition-all duration-300">
+            +
+          </span>
+        </summary>
+
+        <p class="auralis-body mt-3.5 border-t border-velnora-plum/10 pt-3.5 pl-8 sm:pl-9 pr-4 text-[0.875rem] leading-relaxed text-velnora-muted">
+          {item.a}
+        </p>
+      </details>
+    ))}
+  </div>
+</div>

@@ -5,6 +5,7 @@ import CategoryShowcase from '../components/astro/CategoryShowcase.astro';
 import CatalogExplorer from '../components/islands/CatalogExplorer';
 import AiConsultantBanner from '../components/astro/AiConsultantBanner.astro';
 import StoreGuarantees from '../components/astro/StoreGuarantees.astro';
+import ShopperFaq from '../components/astro/ShopperFaq.astro';
 import {
   getServerApiUrl,
   type ProductListItem,
@@ -24,24 +25,6 @@ try {
   apiOffline = true;
 }
 
-const faqs = [
-  {
-    q: 'Como sei qual tamanho escolher?',
-    a: 'Cada peça possui tabela oficial de medidas em centímetros na página do produto. Você também pode informar sua altura e peso ao Consultor IA VELNORA para receber a indicação exata apenas entre tamanhos em estoque.',
-  },
-  {
-    q: 'Como funciona o desconto no Pix e o Frete Grátis?',
-    a: 'Pagamentos via Pix recebem 5% de desconto automático no checkout. Compras a partir de R$ 299,00 ganham Frete Grátis PAC para todo o Brasil, acompanhado em tempo real na barra da sacola.',
-  },
-  {
-    q: 'Posso trocar o tamanho se não servir?',
-    a: 'Sim. Você tem 30 dias corridos após o recebimento para solicitar troca de tamanho ou devolução sem burocracia pelo nosso atendimento.',
-  },
-  {
-    q: 'Qual o prazo de envio e formas de pagamento?',
-    a: 'Você pode simular PAC e SEDEX informando seu CEP na página do produto ou no checkout. Aceitamos Pix (5% OFF) e cartão de crédito em até 6x sem juros.',
-  },
-];
 ---
 
 <BaseLayout title="VELNORA — Loja Oficial | Moda Contemporânea">
@@ -111,36 +94,10 @@ const faqs = [
   </section>
 
   <!-- ========================================================================
-       6. SHOPPER FAQ
+       DOBRA 6 · DÚVIDAS FREQUENTES (FAQ + Chamada de Contato Light Lavender)
        ======================================================================== -->
-  <section id="faq" class="relative border-t border-velnora-forest/15 px-5 py-12 md:px-[1.875rem] md:py-16">
-    <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-      <div class="lg:col-span-4 space-y-3">
-        <span class="auralis-counter block text-[0.6875rem] text-velnora-terracotta">ATENDIMENTO</span>
-        <h2 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] text-velnora-forest">
-          Dúvidas frequentes
-        </h2>
-        <p class="auralis-body text-[0.875rem] text-velnora-forest/75">
-          Tudo sobre envio, trocas, medidas e pagamento na loja oficial VELNORA.
-        </p>
-      </div>
-
-      <div class="lg:col-span-8 border-t border-velnora-forest/15">
-        {faqs.map((item, idx) => (
-          <details open={idx === 0} class="auralis-faq-item border-b border-velnora-forest/15 py-4 sm:py-5">
-            <summary class="flex items-center justify-between gap-4 text-left text-[0.9375rem] sm:text-[1.0625rem] font-normal text-velnora-forest">
-              <span>{item.q}</span>
-              <span class="auralis-faq-plus flex h-7 w-7 shrink-0 items-center justify-center border border-velnora-forest/25 text-lg font-extralight text-velnora-forest transition-transform duration-300">
-                +
-              </span>
-            </summary>
-            <p class="auralis-body mt-3 pr-8 text-[0.875rem] leading-relaxed text-velnora-forest/75">
-              {item.a}
-            </p>
-          </details>
-        ))}
-      </div>
-    </div>
+  <section id="faq" class="relative border-t border-velnora-plum/12 px-5 py-12 md:px-[1.875rem] md:py-16">
+    <ShopperFaq />
   </section>
 </BaseLayout>
 
