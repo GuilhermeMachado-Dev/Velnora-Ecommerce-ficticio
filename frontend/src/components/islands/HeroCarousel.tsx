@@ -302,7 +302,7 @@ export default function HeroCarousel({ products }: Props) {
                       key={item.id}
                       href={`/produtos/${item.slug}`}
                       data-velnora-cursor="APROVEITAR ↗"
-                      class="group flex items-center gap-3 border border-velnora-cream/18 bg-velnora-cream/[0.06] p-2.5 backdrop-blur-md transition-all hover:border-velnora-terracotta-bright hover:bg-velnora-cream/[0.12]"
+                      class="group flex items-center gap-3 border border-velnora-cream/20 bg-velnora-cream/[0.06] p-2.5 backdrop-blur-md transition-all hover:border-velnora-terracotta-bright hover:bg-velnora-cream/[0.12]"
                     >
                       <img
                         src={item.primary_image || FALLBACK_IMAGE}
@@ -527,7 +527,7 @@ export default function HeroCarousel({ products }: Props) {
                     key={item.id}
                     href={`/produtos/${item.slug}`}
                     data-velnora-cursor="EXPLORAR ↗"
-                    class="group sm:col-span-6 flex items-center gap-3 border border-velnora-cream/18 bg-velnora-cream/[0.06] p-2.5 backdrop-blur-md transition-all duration-300 hover:border-velnora-terracotta-bright hover:bg-velnora-cream/[0.12]"
+                    class="group sm:col-span-6 flex items-center gap-3 border border-velnora-cream/20 bg-velnora-cream/[0.06] p-2.5 backdrop-blur-md transition-all duration-300 hover:border-velnora-terracotta-bright hover:bg-velnora-cream/[0.12]"
                   >
                     <div class="h-16 w-14 shrink-0 overflow-hidden bg-velnora-midnight">
                       <img

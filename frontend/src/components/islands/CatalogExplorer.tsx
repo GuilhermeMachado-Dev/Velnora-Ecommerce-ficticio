@@ -22,6 +22,26 @@ const CATEGORIES = [
 ];
 
 const QUICK_SIZES = ['Todos', 'P', 'M', 'G', 'GG', '40', '42', 'U'];
+const SIZE_RANK: Record<string, number> = {
+  PP: 1,
+  P: 2,
+  M: 3,
+  G: 4,
+  GG: 5,
+  XG: 6,
+  U: 99,
+};
+
+function compareSizes(a: string, b: string): number {
+  const numA = Number(a);
+  const numB = Number(b);
+  if (!Number.isNaN(numA) && !Number.isNaN(numB)) return numA - numB;
+  const rankA = SIZE_RANK[a.toUpperCase()] ?? 50;
+  const rankB = SIZE_RANK[b.toUpperCase()] ?? 50;
+  if (rankA !== rankB) return rankA - rankB;
+  return a.localeCompare(b);
+}
+
 const DEFAULT_MAX_PRICE = 1600;
 
 export default function CatalogExplorer({ initialProducts }: Props) {
@@ -172,7 +192,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                 class={`inline-flex shrink-0 items-center gap-2 px-3.5 py-2 text-[0.75rem] sm:text-[0.8125rem] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                   active
                     ? 'bg-velnora-forest text-velnora-cream border border-velnora-forest font-normal'
-                    : 'bg-white text-velnora-forest border border-velnora-forest/18 font-light hover:border-velnora-forest hover:bg-velnora-sand/70'
+                    : 'bg-white text-velnora-forest border border-velnora-forest/20 font-light hover:border-velnora-forest hover:bg-velnora-sand/70'
                 }`}
               >
                 <span>{cat.label}</span>
@@ -237,7 +257,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
           <div
             role="group"
             aria-label="Densidade da vitrine"
-            class="hidden lg:inline-flex items-center border border-velnora-forest/18 bg-white p-1"
+            class="hidden lg:inline-flex items-center border border-velnora-forest/20 bg-white p-1"
           >
             <button
               type="button"
@@ -292,7 +312,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
               class={`shrink-0 px-2.5 py-1 text-[0.75rem] tabular-nums transition-colors cursor-pointer ${
                 size === s
                   ? 'bg-velnora-terracotta text-velnora-cream border border-velnora-terracotta font-normal'
-                  : 'border border-velnora-forest/18 bg-white text-velnora-forest font-light hover:border-velnora-forest'
+                  : 'border border-velnora-forest/20 bg-white text-velnora-forest font-light hover:border-velnora-forest'
               }`}
             >
               {s}
@@ -413,19 +433,22 @@ export default function CatalogExplorer({ initialProducts }: Props) {
               : product.variants;
             const scopedVariants = colorVariants.length > 0 ? colorVariants : product.variants;
 
-            // Build unique sizes for quick-add bar (preserving variant order)
-            const seenSizes = new Set<string>();
-            const sizeOptions: { size: string; variant: ProductVariant; inStock: boolean }[] = [];
-            for (const v of scopedVariants) {
-              if (!seenSizes.has(v.size)) {
-                seenSizes.add(v.size);
-                sizeOptions.push({
-                  size: v.size,
-                  variant: v,
-                  inStock: v.stock_quantity > 0,
-                });
-              }
+            // Build complete canonical size grid across all colors of this product
+            // so no size disappears when switching swatches in the catalog card.
+            const allSizesSet = new Set<string>();
+            for (const v of product.variants) {
+              allSizesSet.add(v.size);
             }
+            const allProductSizes = Array.from(allSizesSet).sort(compareSizes);
+            const sizeOptions: { size: string; variant: ProductVariant | null; inStock: boolean }[] =
+              allProductSizes.map((sz) => {
+                const match = scopedVariants.find((v) => v.size === sz) || null;
+                return {
+                  size: sz,
+                  variant: match,
+                  inStock: Boolean(match && match.stock_quantity > 0),
+                };
+              });
 
             const firstInStock =
               scopedVariants.find((v) => v.stock_quantity > 0) ||
@@ -452,7 +475,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
             return (
               <article
                 key={product.id}
-                class="group flex flex-col border border-velnora-forest/12 bg-white text-velnora-obsidian transition-all duration-500 ease-auralis hover:-translate-y-1 hover:border-velnora-royal/70"
+                class="group flex flex-col border border-velnora-forest/15 bg-white text-velnora-obsidian transition-all duration-500 ease-auralis hover:-translate-y-1 hover:border-velnora-royal/70"
               >
                 {/* Product Media Wrapper (link separate from quick-add buttons for clean UX & HTML) */}
                 <div class="relative aspect-[4/5] w-full overflow-hidden bg-velnora-sand">
@@ -496,7 +519,7 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                   {/* Desktop Hover Quick-Add by Exact Size */}
                   {sizeOptions.length > 0 && !isSoldOut && (
                     <div class="hidden sm:block absolute inset-x-2.5 bottom-2.5 translate-y-3 opacity-0 transition-all duration-300 ease-auralis group-hover:translate-y-0 group-hover:opacity-100">
-                      <div class="border border-velnora-cream/15 bg-velnora-forest-dark/92 p-2.5 backdrop-blur-md">
+                      <div class="border border-velnora-light-lavender/20 bg-velnora-midnight/95 p-2.5 shadow-[0_12px_28px_rgba(23,18,31,0.35)] backdrop-blur-md">
                         <div class="mb-2 flex items-center justify-between">
                           <span
                             class={`text-[0.5625rem] uppercase tracking-[0.14em] ${
@@ -517,11 +540,11 @@ export default function CatalogExplorer({ initialProducts }: Props) {
                               key={opt.size}
                               type="button"
                               disabled={!opt.inStock}
-                              onClick={(e) => handleQuickAdd(e, product, opt.variant)}
+                              onClick={(e) => opt.variant && handleQuickAdd(e, product, opt.variant)}
                               title={
                                 opt.inStock
                                   ? `Adicionar tamanho ${opt.size} à sacola`
-                                  : `Tamanho ${opt.size} esgotado`
+                                  : `Tamanho ${opt.size} esgotado nesta cor`
                               }
                               class={`min-w-[2rem] flex-1 px-1.5 py-1 text-[0.6875rem] tabular-nums transition-colors ${
                                 opt.inStock

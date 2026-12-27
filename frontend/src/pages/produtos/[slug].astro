@@ -6,6 +6,7 @@ import {
   FALLBACK_IMAGE,
   formatBRL,
   getServerApiUrl,
+  pixPrice,
   type ProductDetail,
   type ProductListItem,
 } from '../../lib/api';
@@ -43,24 +44,27 @@ const craftRows = product ? getCraftRows(product.slug, product.category) : [];
   title={product ? `${product.name} — VELNORA` : 'Produto não encontrado — VELNORA'}
   description={product?.description || 'Catálogo VELNORA'}
 >
-  <section class="px-5 py-8 md:px-[1.875rem] md:py-12">
+  <section class="px-5 pt-8 pb-20 sm:pb-12 md:px-[1.875rem] md:pt-10 md:pb-16">
     <div class="mx-auto max-w-[1440px]">
       <!-- Breadcrumb Bar -->
-      <nav aria-label="Breadcrumb" class="mb-7 flex flex-wrap items-center gap-2 text-[0.75rem] font-light uppercase tracking-[0.12em] text-velnora-forest/70">
+      <nav aria-label="Breadcrumb" class="mb-7 flex flex-wrap items-center gap-2 text-[0.75rem] font-light uppercase tracking-[0.12em] text-velnora-muted">
         <a
           href="/"
-          class="border border-velnora-forest/20 bg-white px-3 py-1.5 text-velnora-forest transition-colors hover:border-velnora-terracotta hover:text-velnora-terracotta"
+          class="border border-velnora-plum/20 bg-white px-3 py-1.5 text-velnora-plum transition-colors hover:border-velnora-royal hover:text-velnora-royal"
         >
           ← Vitrine
         </a>
-        <span class="text-velnora-forest/35">/</span>
+        <span class="text-velnora-plum/30">/</span>
         {product && (
           <>
-            <span class="border border-velnora-forest/15 bg-velnora-sand/70 px-3 py-1.5 text-velnora-forest/80">
+            <a
+              href={`/?cat=${product.category}#colecao`}
+              class="border border-velnora-plum/15 bg-velnora-ice-lavender px-3 py-1.5 text-velnora-plum transition-colors hover:border-velnora-royal hover:text-velnora-royal"
+            >
               {CATEGORY_LABELS[product.category] || product.category}
-            </span>
-            <span class="text-velnora-forest/35">/</span>
-            <span class="text-velnora-forest font-normal truncate max-w-[200px] sm:max-w-[360px]">
+            </a>
+            <span class="text-velnora-plum/30">/</span>
+            <span class="text-velnora-obsidian font-normal truncate max-w-[200px] sm:max-w-[360px]">
               {product.name}
             </span>
           </>
@@ -68,14 +72,14 @@ const craftRows = product ? getCraftRows(product.slug, product.category) : [];
       </nav>
 
       {!product ? (
-        <div class="auralis-panel p-10 sm:p-16 text-center space-y-4">
-          <p class="auralis-counter text-[0.875rem] text-velnora-terracotta">404 · NÃO ENCONTRADO</p>
-          <h1 class="auralis-h2 text-[2rem] sm:text-[3rem] text-velnora-forest">Peça não encontrada</h1>
-          <p class="auralis-body text-sm text-velnora-forest/75">
+        <div class="border border-velnora-plum/15 bg-white p-10 sm:p-16 text-center space-y-4">
+          <p class="auralis-counter text-[0.875rem] text-velnora-royal">404 · NÃO ENCONTRADO</p>
+          <h1 class="auralis-h2 text-[2rem] sm:text-[3rem] text-velnora-plum">Peça não encontrada</h1>
+          <p class="auralis-body text-sm text-velnora-muted">
             Verifique o link ou explore o catálogo completo da VELNORA.
           </p>
           <div class="pt-3">
-            <a href="/#colecao" class="auralis-btn-solid">Voltar à Coleção</a>
+            <a href="/#colecao" class="auralis-btn-terracotta">Voltar à Coleção</a>
           </div>
         </div>
       ) : (
@@ -83,30 +87,40 @@ const craftRows = product ? getCraftRows(product.slug, product.category) : [];
           <VariantSelector client:load product={product} />
 
           {craftRows.length > 0 && (
-            <div class="mt-16 sm:mt-24 border-t border-velnora-forest/15 pt-12">
-              <span class="auralis-counter block text-[0.75rem] text-velnora-terracotta">
-                PADRÃO TÉCNICO
-              </span>
-              <h2 class="auralis-h2 mt-1.5 mb-8 text-[1.75rem] sm:text-[3rem] text-velnora-forest">
-                Detalhes construídos para durar
-              </h2>
+            <div class="mt-16 sm:mt-24 border border-velnora-plum/15 bg-velnora-ice-lavender/75 p-6 sm:p-10 lg:p-12">
+              <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <span class="auralis-counter block text-[0.6875rem] text-velnora-royal">
+                    PADRÃO TÉCNICO VELNORA
+                  </span>
+                  <h2 class="auralis-h2 mt-1.5 text-[1.75rem] sm:text-[2.65rem] text-velnora-plum">
+                    Detalhes construídos para{' '}
+                    <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-royal">
+                      durar
+                    </span>
+                  </h2>
+                </div>
+                <p class="auralis-body max-w-[38ch] text-[0.8125rem] text-velnora-muted">
+                  Acabamento, gramatura e construção revisados peça a peça antes do despacho.
+                </p>
+              </div>
 
-              <div class="divide-y divide-velnora-forest/15 border-y border-velnora-forest/15">
+              <div class="space-y-2.5">
                 {craftRows.map((row, idx) => (
-                  <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-center">
+                  <div class="grid grid-cols-1 gap-2 border border-velnora-plum/15 bg-white px-5 py-4 sm:grid-cols-12 sm:items-center">
                     <div class="sm:col-span-5 flex items-baseline gap-3">
-                      <span class="auralis-counter text-[0.75rem] text-velnora-terracotta">
+                      <span class="auralis-counter text-[0.6875rem] text-velnora-royal">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span class="text-[0.9375rem] font-normal uppercase tracking-[0.04em] text-velnora-forest">
+                      <span class="text-[0.9375rem] font-normal uppercase tracking-[0.04em] text-velnora-obsidian">
                         {row.label}
                       </span>
                     </div>
-                    <div class="sm:col-span-5 auralis-body text-[0.875rem] text-velnora-forest/75">
+                    <div class="sm:col-span-5 auralis-body text-[0.875rem] text-velnora-muted">
                       {row.detail}
                     </div>
                     <div class="sm:col-span-2 sm:text-right pt-1 sm:pt-0">
-                      <span class="auralis-tag text-[0.6875rem] uppercase tracking-[0.12em]">
+                      <span class="inline-block border border-velnora-plum/15 bg-velnora-pearl px-2.5 py-1 text-[0.625rem] uppercase tracking-[0.12em] text-velnora-plum">
                         {row.tag}
                       </span>
                     </div>
@@ -117,19 +131,22 @@ const craftRows = product ? getCraftRows(product.slug, product.category) : [];
           )}
 
           {related.length > 0 && (
-            <div class="mt-16 sm:mt-24 border-t border-velnora-forest/15 pt-12">
+            <div class="mt-16 sm:mt-24 border-t border-velnora-plum/15 pt-12">
               <div class="mb-8 flex items-end justify-between gap-4">
                 <div>
-                  <span class="auralis-counter block text-[0.75rem] text-velnora-terracotta">
+                  <span class="auralis-counter block text-[0.6875rem] text-velnora-royal">
                     COMPLETE O VISUAL
                   </span>
-                  <h2 class="auralis-h2 mt-1.5 text-[1.75rem] sm:text-[2.75rem] text-velnora-forest">
-                    Peças relacionadas
+                  <h2 class="auralis-h2 mt-1.5 text-[1.75rem] sm:text-[2.65rem] text-velnora-plum">
+                    Peças{' '}
+                    <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-royal">
+                      relacionadas
+                    </span>
                   </h2>
                 </div>
                 <a
                   href="/#colecao"
-                  class="shrink-0 text-[0.8125rem] uppercase tracking-[0.1em] text-velnora-forest underline decoration-velnora-terracotta underline-offset-4 transition-colors hover:text-velnora-terracotta"
+                  class="shrink-0 text-[0.8125rem] uppercase tracking-[0.1em] text-velnora-plum underline decoration-velnora-royal underline-offset-4 transition-colors hover:text-velnora-royal"
                 >
                   Ver todas ↗
                 </a>
@@ -139,26 +156,39 @@ const craftRows = product ? getCraftRows(product.slug, product.category) : [];
                 {related.map((item) => (
                   <a
                     href={`/produtos/${item.slug}`}
-                    class="group flex flex-col border border-velnora-forest/15 bg-white text-velnora-forest transition-all duration-500 ease-auralis hover:-translate-y-1 hover:border-velnora-terracotta/60"
+                    data-velnora-cursor="VER PEÇA ↗"
+                    class="group flex flex-col border border-velnora-plum/15 bg-white text-velnora-obsidian transition-all duration-500 ease-auralis hover:-translate-y-1 hover:border-velnora-royal/60"
                   >
-                    <div class="aspect-[4/3] overflow-hidden bg-velnora-sand">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-velnora-ice-lavender">
                       <img
                         src={item.primary_image || FALLBACK_IMAGE}
                         alt={item.name}
                         loading="lazy"
                         class="h-full w-full object-cover transition-transform duration-700 ease-auralis group-hover:scale-105"
                       />
+                      {item.secondary_image && item.secondary_image !== item.primary_image && (
+                        <img
+                          src={item.secondary_image}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                        />
+                      )}
                     </div>
-                    <div class="flex items-end justify-between gap-3 p-4">
+                    <div class="flex items-end justify-between gap-3 p-4 sm:p-5">
                       <div class="min-w-0">
-                        <p class="text-[0.6875rem] font-light uppercase tracking-[0.12em] text-velnora-terracotta">
+                        <p class="text-[0.625rem] font-normal uppercase tracking-[0.14em] text-velnora-royal">
                           {CATEGORY_LABELS[item.category] || item.category}
                         </p>
-                        <h3 class="mt-1 truncate text-[0.9375rem] font-normal uppercase text-velnora-forest">
+                        <h3 class="mt-1 truncate text-[0.9375rem] font-normal uppercase text-velnora-obsidian group-hover:text-velnora-royal transition-colors">
                           {item.name}
                         </h3>
+                        <p class="mt-1 text-[0.6875rem] font-medium text-velnora-royal">
+                          {formatBRL(pixPrice(item.min_price, 5))} no Pix (-5%)
+                        </p>
                       </div>
-                      <span class="shrink-0 text-[1.125rem] font-normal tabular-nums text-velnora-forest">
+                      <span class="shrink-0 text-[1.125rem] font-normal tabular-nums text-velnora-plum">
                         {formatBRL(item.min_price)}
                       </span>
                     </div>
