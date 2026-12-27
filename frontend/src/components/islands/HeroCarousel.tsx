@@ -15,9 +15,9 @@ interface Props {
 const SLIDE_DURATION_MS = 6500;
 
 const SLIDE_TABS = [
-  { id: 0, num: '01', label: 'Pagamento & Benefícios' },
-  { id: 1, num: '02', label: 'Promoções do Dia' },
-  { id: 2, num: '03', label: 'Peças em Destaque' },
+  { id: 0, num: '01', shortLabel: 'Benefícios', label: 'Pagamento & Benefícios' },
+  { id: 1, num: '02', shortLabel: 'Ofertas', label: 'Promoções do Dia' },
+  { id: 2, num: '03', shortLabel: 'Destaques', label: 'Peças em Destaque' },
 ];
 
 const TICKER_ITEMS = [
@@ -107,10 +107,10 @@ export default function HeroCarousel({ products }: Props) {
       </svg>
 
       {/* Main Stage Content */}
-      <div class="relative z-10 p-5 sm:p-9 lg:p-12 xl:p-14">
+      <div class="relative z-10 p-4 sm:p-9 lg:p-12 xl:p-14">
         {/* Top Interactive Carousel Navigation Strip */}
-        <div class="flex flex-col gap-3 border-b border-velnora-cream/15 pb-4 lg:flex-row lg:items-center lg:justify-between">
-          <div class="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-3">
+        <div class="flex flex-col gap-3 border-b border-velnora-cream/15 pb-3 sm:pb-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-3">
             {SLIDE_TABS.map((tab) => {
               const isActive = activeSlide === tab.id;
               return (
@@ -118,13 +118,13 @@ export default function HeroCarousel({ products }: Props) {
                   key={tab.id}
                   type="button"
                   onClick={() => goToSlide(tab.id)}
-                  class={`relative overflow-hidden border px-2.5 py-2 sm:px-4 sm:py-2 text-left transition-colors cursor-pointer ${
+                  class={`relative overflow-hidden border px-2 py-1.5 sm:px-4 sm:py-2 text-left transition-colors cursor-pointer ${
                     isActive
                       ? 'border-velnora-terracotta-bright bg-velnora-cream/[0.11] text-velnora-cream'
                       : 'border-velnora-cream/15 bg-velnora-cream/[0.03] text-velnora-cream/60 hover:border-velnora-cream/35 hover:text-velnora-cream'
                   }`}
                 >
-                  <div class="flex items-center gap-2">
+                  <div class="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
                     <span
                       class={`font-mono text-[0.625rem] sm:text-[0.6875rem] ${
                         isActive ? 'text-velnora-lavender' : 'text-velnora-cream/45'
@@ -132,7 +132,10 @@ export default function HeroCarousel({ products }: Props) {
                     >
                       {tab.num}
                     </span>
-                    <span class="truncate text-[0.625rem] sm:text-[0.75rem] uppercase tracking-[0.08em]">
+                    <span class="sm:hidden truncate text-[0.625rem] uppercase tracking-[0.06em]">
+                      {tab.shortLabel}
+                    </span>
+                    <span class="hidden sm:inline truncate text-[0.75rem] uppercase tracking-[0.08em]">
                       {tab.label}
                     </span>
                   </div>
@@ -180,31 +183,31 @@ export default function HeroCarousel({ products }: Props) {
         {activeSlide === 0 && (
           <div
             key="slide-0"
-            class="mt-8 lg:mt-10 grid min-h-[460px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
+            class="mt-4 sm:mt-8 lg:mt-10 grid lg:min-h-[460px] grid-cols-1 gap-5 sm:gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
           >
-            <div class="lg:col-span-7 space-y-6">
-              <span class="inline-flex items-center gap-2 border border-velnora-cream/20 bg-velnora-cream/[0.06] px-3 py-1 auralis-counter text-[0.6875rem] text-velnora-lavender">
+            <div class="lg:col-span-7 space-y-3.5 sm:space-y-6">
+              <span class="inline-flex items-center gap-2 border border-velnora-cream/20 bg-velnora-cream/[0.06] px-2.5 py-0.5 sm:px-3 sm:py-1 auralis-counter text-[0.5625rem] sm:text-[0.6875rem] text-velnora-lavender">
                 <span class="auralis-dot" aria-hidden="true" />
                 01 · CONDIÇÕES DE PAGAMENTO VELNORA
               </span>
 
-              <h1 class="space-y-1">
-                <span class="block auralis-display text-[2.25rem] sm:text-[3.4rem] xl:text-[4.3rem] leading-[1.03] text-velnora-cream">
+              <h1 class="space-y-0.5 sm:space-y-1">
+                <span class="block auralis-display text-[1.65rem] sm:text-[3.4rem] xl:text-[4.3rem] leading-[1.03] text-velnora-cream">
                   COMPRA SEGURA
                 </span>
-                <span class="relative inline-block velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
+                <span class="relative inline-block velnora-serif text-[2.1rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
                   sem fricção
                 </span>
-                <span class="block pt-1 auralis-display text-[2.15rem] sm:text-[3.2rem] xl:text-[4rem] leading-[1.04] text-velnora-cream">
+                <span class="block pt-0.5 sm:pt-1 auralis-display text-[1.6rem] sm:text-[3.2rem] xl:text-[4rem] leading-[1.04] text-velnora-cream">
                   DO PIX À ENTREGA.
                 </span>
               </h1>
 
-              <p class="auralis-body max-w-[48ch] text-[0.9375rem] sm:text-[1.0625rem] text-velnora-cream/80">
+              <p class="auralis-body max-w-[48ch] text-[0.8125rem] sm:text-[1.0625rem] line-clamp-2 sm:line-clamp-none text-velnora-cream/80">
                 Pague no Pix com 5% de desconto automático ou parcele em até 6x sem juros no cartão. Compras acima de R$ 299 ganham Frete Grátis PAC para todo o Brasil.
               </p>
 
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 pt-1">
                 <a href="#colecao" class="velnora-btn-magnetic sm:min-w-[15rem]">
                   <span>Comprar com 5% OFF</span>
                   <span class="velnora-arrow-chip" aria-hidden="true">↗</span>
@@ -212,7 +215,7 @@ export default function HeroCarousel({ products }: Props) {
                 <button
                   type="button"
                   onClick={() => openChatWithPrompt('Simule o frete para o CEP 01310-100')}
-                  class="velnora-emerald-glass inline-flex items-center justify-center gap-3 px-6 py-3.5 text-[0.8125rem] uppercase tracking-[0.08em] text-velnora-cream transition-all hover:border-velnora-terracotta-bright hover:bg-velnora-cream/15 cursor-pointer"
+                  class="velnora-emerald-glass inline-flex items-center justify-center gap-3 px-5 py-2.5 sm:px-6 sm:py-3.5 text-[0.75rem] sm:text-[0.8125rem] uppercase tracking-[0.08em] text-velnora-cream transition-all hover:border-velnora-terracotta-bright hover:bg-velnora-cream/15 cursor-pointer"
                 >
                   <span>Simular Frete pelo CEP</span>
                   <span class="auralis-dot" aria-hidden="true" />
@@ -222,20 +225,20 @@ export default function HeroCarousel({ products }: Props) {
 
             {/* Right: Architectural Payment Matrix Card */}
             <div class="lg:col-span-5">
-              <div class="border border-velnora-cream/20 bg-velnora-midnight/85 p-6 sm:p-8 shadow-[0_0_0_6px_rgba(216,205,240,0.06),0_24px_56px_rgba(0,0,0,0.42)] backdrop-blur-md space-y-6">
-                <div class="flex items-end justify-between border-b border-velnora-cream/15 pb-5">
+              <div class="border border-velnora-cream/20 bg-velnora-midnight/85 p-4 sm:p-8 shadow-[0_0_0_6px_rgba(216,205,240,0.06),0_24px_56px_rgba(0,0,0,0.42)] backdrop-blur-md space-y-3.5 sm:space-y-6">
+                <div class="flex items-end justify-between border-b border-velnora-cream/15 pb-3 sm:pb-5">
                   <div>
-                    <span class="auralis-counter text-[0.625rem] text-velnora-lavender">PAGAMENTO VIA PIX</span>
-                    <p class="auralis-display mt-1 text-[3.25rem] sm:text-[4.25rem] leading-none text-velnora-cream">
+                    <span class="auralis-counter text-[0.5625rem] sm:text-[0.625rem] text-velnora-lavender">PAGAMENTO VIA PIX</span>
+                    <p class="auralis-display mt-0.5 sm:mt-1 text-[2.25rem] sm:text-[4.25rem] leading-none text-velnora-cream">
                       5% OFF
                     </p>
                   </div>
-                  <span class="border border-velnora-terracotta/50 bg-velnora-terracotta/20 px-3 py-1.5 auralis-counter text-[0.625rem] text-velnora-lavender">
+                  <span class="border border-velnora-terracotta/50 bg-velnora-terracotta/20 px-2.5 py-1 sm:px-3 sm:py-1.5 auralis-counter text-[0.5625rem] sm:text-[0.625rem] text-velnora-lavender">
                     AUTOMÁTICO
                   </span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-2 sm:gap-3">
                   {[
                     { code: 'PIX', title: '5% de Desconto', sub: 'Aprovação instantânea + QR Code' },
                     { code: 'CARTÃO', title: 'Até 6x sem juros', sub: 'Parcelamento direto no checkout' },
@@ -244,16 +247,16 @@ export default function HeroCarousel({ products }: Props) {
                   ].map((item) => (
                     <div
                       key={item.code}
-                      class="border border-velnora-cream/15 bg-velnora-cream/[0.04] p-3.5"
+                      class="border border-velnora-cream/15 bg-velnora-cream/[0.04] p-2.5 sm:p-3.5"
                     >
                       <span class="auralis-counter text-[0.5625rem] text-velnora-lavender">{item.code}</span>
-                      <p class="mt-1 text-sm font-normal uppercase text-velnora-cream">{item.title}</p>
-                      <p class="mt-1 text-[0.75rem] font-light text-velnora-cream/65">{item.sub}</p>
+                      <p class="mt-0.5 sm:mt-1 text-xs sm:text-sm font-normal uppercase text-velnora-cream">{item.title}</p>
+                      <p class="hidden sm:block mt-1 text-[0.75rem] font-light text-velnora-cream/65">{item.sub}</p>
                     </div>
                   ))}
                 </div>
 
-                <div class="flex items-center justify-between border-t border-velnora-cream/15 pt-4 text-xs text-velnora-cream/75">
+                <div class="hidden sm:flex items-center justify-between border-t border-velnora-cream/15 pt-4 text-xs text-velnora-cream/75">
                   <span>Ambiente seguro · Baixa real de SKU</span>
                   <span class="text-velnora-lavender">★★★★★ 4.9</span>
                 </div>
@@ -268,32 +271,32 @@ export default function HeroCarousel({ products }: Props) {
         {activeSlide === 1 && (
           <div
             key="slide-1"
-            class="mt-8 lg:mt-10 grid min-h-[460px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
+            class="mt-4 sm:mt-8 lg:mt-10 grid lg:min-h-[460px] grid-cols-1 gap-5 sm:gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
           >
-            <div class="lg:col-span-6 space-y-6">
-              <span class="inline-flex items-center gap-2 border border-velnora-terracotta-bright/50 bg-velnora-terracotta/20 px-3 py-1 auralis-counter text-[0.6875rem] text-velnora-light-lavender">
+            <div class="lg:col-span-6 space-y-3.5 sm:space-y-6">
+              <span class="inline-flex items-center gap-2 border border-velnora-terracotta-bright/50 bg-velnora-terracotta/20 px-2.5 py-0.5 sm:px-3 sm:py-1 auralis-counter text-[0.5625rem] sm:text-[0.6875rem] text-velnora-light-lavender">
                 <span class="auralis-dot" aria-hidden="true" />
-                02 · PROMOÇÕES DO DIA · CONDIÇÃO PIX ATIVA
+                02 · PROMOÇÕES DO DIA · PIX -5%
               </span>
 
-              <h1 class="space-y-1">
-                <span class="block auralis-display text-[2.25rem] sm:text-[3.4rem] xl:text-[4.25rem] leading-[1.03] text-velnora-cream">
+              <h1 class="space-y-0.5 sm:space-y-1">
+                <span class="block auralis-display text-[1.65rem] sm:text-[3.4rem] xl:text-[4.25rem] leading-[1.03] text-velnora-cream">
                   SELEÇÃO COM
                 </span>
-                <span class="block velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
+                <span class="block velnora-serif text-[2.1rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
                   desconto exclusivo
                 </span>
-                <span class="block pt-1 auralis-display text-[2.15rem] sm:text-[3.2rem] xl:text-[4rem] leading-[1.04] text-velnora-cream">
+                <span class="block pt-0.5 sm:pt-1 auralis-display text-[1.6rem] sm:text-[3.2rem] xl:text-[4rem] leading-[1.04] text-velnora-cream">
                   HOJE NO PIX.
                 </span>
               </h1>
 
-              <p class="auralis-body max-w-[46ch] text-[0.9375rem] sm:text-[1.0625rem] text-velnora-cream/80">
+              <p class="auralis-body max-w-[46ch] text-[0.8125rem] sm:text-[1.0625rem] line-clamp-2 sm:line-clamp-none text-velnora-cream/80">
                 Peças selecionadas da coleção VELNORA com 5% OFF imediato no Pix e Frete Grátis PAC desbloqueado. Estoque limitado por tamanho.
               </p>
 
-              {/* Daily Offer Mini Strip */}
-              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {/* Daily Offer Mini Strip (Desktop / Tablet only to keep mobile compact) */}
+              <div class="hidden sm:grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {sidePromos.map((item) => {
                   const pVal = pixPrice(item.min_price, 5);
                   const savings = Math.max(0, Number(item.min_price) - pVal);
@@ -346,7 +349,7 @@ export default function HeroCarousel({ products }: Props) {
                   data-velnora-cursor="COMPRAR COM -5% ↗"
                   class="group relative block overflow-hidden border border-velnora-lavender/45 bg-velnora-midnight shadow-[0_0_0_6px_rgba(169,149,220,0.16),0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-auralis hover:-translate-y-1"
                 >
-                  <div class="relative aspect-[4/3.6] w-full overflow-hidden">
+                  <div class="relative aspect-[16/10] sm:aspect-[4/3.6] w-full overflow-hidden">
                     <img
                       src={mainPromo.primary_image || FALLBACK_IMAGE}
                       alt={mainPromo.name}
@@ -399,17 +402,17 @@ export default function HeroCarousel({ products }: Props) {
         {activeSlide === 2 && (
           <div
             key="slide-2"
-            class="mt-8 lg:mt-10 grid min-h-[460px] grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
+            class="mt-4 sm:mt-8 lg:mt-10 grid lg:min-h-[460px] grid-cols-1 gap-5 sm:gap-10 lg:grid-cols-12 lg:items-center auralis-enter"
           >
-            <div class="lg:col-span-7 space-y-6">
-              <span class="inline-flex items-center gap-2 border border-velnora-cream/20 bg-velnora-cream/[0.06] px-3 py-1 auralis-counter text-[0.6875rem] text-velnora-cream">
+            <div class="lg:col-span-7 space-y-3.5 sm:space-y-6">
+              <span class="inline-flex items-center gap-2 border border-velnora-cream/20 bg-velnora-cream/[0.06] px-2.5 py-0.5 sm:px-3 sm:py-1 auralis-counter text-[0.5625rem] sm:text-[0.6875rem] text-velnora-cream">
                 <span class="auralis-dot" aria-hidden="true" />
                 03 · PEÇAS EM DESTAQUE · DROP 04
               </span>
 
-              <h1 class="space-y-1">
+              <h1 class="space-y-0.5 sm:space-y-1">
                 <span class="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span class="auralis-display text-[2.25rem] sm:text-[3.5rem] xl:text-[4.35rem] leading-[1.02] text-velnora-cream">
+                  <span class="auralis-display text-[1.65rem] sm:text-[3.5rem] xl:text-[4.35rem] leading-[1.02] text-velnora-cream">
                     ALFAIATARIA
                   </span>
                   {mainFeatured && (
@@ -427,25 +430,25 @@ export default function HeroCarousel({ products }: Props) {
                   )}
                 </span>
 
-                <span class="inline-flex flex-wrap items-baseline gap-x-3">
-                  <span class="velnora-serif text-[2.85rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
+                <span class="inline-flex flex-wrap items-baseline gap-x-2 sm:gap-x-3">
+                  <span class="velnora-serif text-[2.1rem] sm:text-[4.4rem] xl:text-[5.25rem] leading-[0.95] text-velnora-lavender">
                     essência botânica
                   </span>
-                  <span class="auralis-display text-[1.75rem] sm:text-[2.6rem] text-velnora-cream/55">
+                  <span class="auralis-display text-[1.35rem] sm:text-[2.6rem] text-velnora-cream/55">
                     &amp;
                   </span>
                 </span>
 
-                <span class="block pt-1 auralis-display text-[2.15rem] sm:text-[3.3rem] xl:text-[4.2rem] leading-[1.04] text-velnora-cream">
+                <span class="block pt-0.5 sm:pt-1 auralis-display text-[1.6rem] sm:text-[3.3rem] xl:text-[4.2rem] leading-[1.04] text-velnora-cream">
                   CONTEMPORÂNEA.
                 </span>
               </h1>
 
-              <p class="auralis-body max-w-[48ch] text-[0.9375rem] sm:text-[1.0625rem] text-velnora-cream/80">
+              <p class="auralis-body max-w-[48ch] text-[0.8125rem] sm:text-[1.0625rem] line-clamp-2 sm:line-clamp-none text-velnora-cream/80">
                 Silhuetas de precisão, tecidos nobres de alta gramatura e consultoria de medidas por IA sincronizada ao estoque real de cada SKU.
               </p>
 
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 pt-1">
                 <a href="#colecao" class="velnora-btn-magnetic sm:min-w-[15rem]">
                   <span>Explorar Coleção</span>
                   <span class="velnora-arrow-chip" aria-hidden="true">↗</span>
@@ -455,7 +458,7 @@ export default function HeroCarousel({ products }: Props) {
                   onClick={() =>
                     openChatWithPrompt('Quero ajuda para escolher uma peça da VELNORA no meu tamanho.')
                   }
-                  class="velnora-emerald-glass inline-flex items-center justify-center gap-3 px-6 py-3.5 text-[0.8125rem] uppercase tracking-[0.08em] text-velnora-cream transition-all hover:border-velnora-terracotta-bright hover:bg-velnora-cream/15 cursor-pointer"
+                  class="velnora-emerald-glass inline-flex items-center justify-center gap-3 px-5 py-2.5 sm:px-6 sm:py-3.5 text-[0.75rem] sm:text-[0.8125rem] uppercase tracking-[0.08em] text-velnora-cream transition-all hover:border-velnora-terracotta-bright hover:bg-velnora-cream/15 cursor-pointer"
                 >
                   <span>Consultor de Medidas IA</span>
                   <span class="auralis-dot" aria-hidden="true" />
@@ -472,7 +475,7 @@ export default function HeroCarousel({ products }: Props) {
                     data-velnora-cursor="VER PEÇA ↗"
                     class="group sm:col-span-12 relative block overflow-hidden border border-velnora-cream/20 bg-velnora-midnight shadow-[0_0_0_6px_rgba(216,205,240,0.06),0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-auralis hover:-translate-y-1"
                   >
-                    <div class="relative aspect-[4/3.7] w-full overflow-hidden">
+                    <div class="relative aspect-[16/10] sm:aspect-[4/3.7] w-full overflow-hidden">
                       <img
                         src={mainFeatured.primary_image || FALLBACK_IMAGE}
                         alt={mainFeatured.name}
@@ -527,7 +530,7 @@ export default function HeroCarousel({ products }: Props) {
                     key={item.id}
                     href={`/produtos/${item.slug}`}
                     data-velnora-cursor="EXPLORAR ↗"
-                    class="group sm:col-span-6 flex items-center gap-3 border border-velnora-cream/20 bg-velnora-cream/[0.06] p-2.5 backdrop-blur-md transition-all duration-300 hover:border-velnora-terracotta-bright hover:bg-velnora-cream/[0.12]"
+                    class="hidden sm:flex group sm:col-span-6 items-center gap-3 border border-velnora-cream/20 bg-velnora-cream/[0.06] p-2.5 backdrop-blur-md transition-all duration-300 hover:border-velnora-terracotta-bright hover:bg-velnora-cream/[0.12]"
                   >
                     <div class="h-16 w-14 shrink-0 overflow-hidden bg-velnora-midnight">
                       <img
