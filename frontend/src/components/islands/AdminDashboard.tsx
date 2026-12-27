@@ -205,6 +205,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
   const [adminUser, setAdminUser] = useState<string>('');
   const [loginUsername, setLoginUsername] = useState<string>('admin');
   const [loginPassword, setLoginPassword] = useState<string>('');
+  const [showPassword, setShowPassword] = useState<boolean>(false);
   const [loginLoading, setLoginLoading] = useState<boolean>(false);
   const [loginError, setLoginError] = useState<string>('');
 
@@ -222,7 +223,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
 
   // Inventory filters
   const [search, setSearch] = useState('');
-  const [onlyOutOfStock, setOnlyOutOfStock] = useState(false);
+  const [stockFilter, setStockFilter] = useState<'all' | 'low' | 'out'>('all');
   const [savingId, setSavingId] = useState<string | null>(null);
   const [toast, setToast] = useState<string>('');
 
@@ -570,17 +571,28 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
     [inventory]
   );
 
+  const inventoryCounts = useMemo(() => {
+    let low = 0;
+    let out = 0;
+    for (const row of inventory) {
+      if (row.stock_quantity === 0) out += 1;
+      else if (row.stock_quantity <= 3) low += 1;
+    }
+    return { all: inventory.length, low, out };
+  }, [inventory]);
+
   const filteredInventory = useMemo(() => {
     const q = search.trim().toLowerCase();
     return inventory.filter((row) => {
-      if (onlyOutOfStock && row.stock_quantity > 0) return false;
+      if (stockFilter === 'out' && row.stock_quantity > 0) return false;
+      if (stockFilter === 'low' && (row.stock_quantity === 0 || row.stock_quantity > 3)) return false;
       if (q) {
         const hay = `${row.product_name} ${row.sku_code} ${row.color_name} ${row.size} ${row.category}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [inventory, search, onlyOutOfStock]);
+  }, [inventory, search, stockFilter]);
 
   const maxProductVal =
     analytics.topProducts.length > 0
@@ -605,63 +617,97 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
 
   if (authStatus !== 'authenticated') {
     return (
-      <div class="mx-auto max-w-md auralis-panel-strong p-8 sm:p-10 space-y-6">
-        <div class="border-b border-velnora-forest/15 pb-4">
-          <span class="inline-flex items-center gap-2 auralis-counter text-[0.6875rem] text-velnora-terracotta">
-            <span class="auralis-dot" aria-hidden="true" />
-            ACESSO RESTRITO · VELNORA ADMIN
-          </span>
-          <h1 class="auralis-h2 mt-2 text-[1.75rem] text-velnora-forest">Autenticação</h1>
-          <p class="auralis-body mt-1.5 text-xs text-velnora-forest/75">
-            Faça login para acessar pedidos, dados de clientes, dashboard financeira e controle de estoque.
-          </p>
+      <div class="mx-auto max-w-md overflow-hidden border border-velnora-plum/15 bg-white">
+        {/* Midnight Editorial Header */}
+        <div class="relative overflow-hidden bg-velnora-midnight px-7 py-8 text-white">
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-velnora-royal/35 blur-3xl"
+          />
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-2 auralis-counter text-[0.625rem] text-velnora-lavender">
+                <span class="h-1.5 w-1.5 rounded-full bg-velnora-lavender animate-pulse" aria-hidden="true" />
+                ACESSO RESTRITO · VELNORA
+              </span>
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M10 18H21.5L30.5 39.5L26 48.5L10 18Z" fill="#F4F2F6" />
+                <path d="M26 48.5L32.5 36.2C36 29.8 41.2 25.4 48.2 24.4L34.2 52L26 48.5Z" fill="#F4F2F6" />
+                <path d="M29.8 34.8C32.2 25.5 40.5 18.2 54 14.5C50.6 20.8 48.2 24.2 46.8 26.2C40.2 26.5 34.4 29.4 29.8 34.8Z" fill="#A995DC" />
+              </svg>
+            </div>
+            <h1 class="auralis-h2 text-[1.85rem] text-white">
+              Acesso{' '}
+              <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-lavender">
+                administrativo
+              </span>
+            </h1>
+            <p class="auralis-body text-xs text-velnora-light-lavender/80">
+              Faça login para gerenciar pedidos reais, dashboard financeira e estoque ao vivo por SKU.
+            </p>
+          </div>
         </div>
 
-        <form onSubmit={handleLoginSubmit} class="space-y-4">
-          <label class="block">
-            <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
-              USUÁRIO
-            </span>
-            <input
-              type="text"
-              required
-              autoComplete="username"
-              value={loginUsername}
-              onInput={(e) => setLoginUsername((e.currentTarget as HTMLInputElement).value)}
-              class="auralis-input"
-            />
-          </label>
+        <div class="p-7 sm:p-8 space-y-5">
+          <form onSubmit={handleLoginSubmit} class="space-y-4">
+            <label class="block">
+              <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-velnora-muted">
+                USUÁRIO
+              </span>
+              <input
+                type="text"
+                required
+                autoComplete="username"
+                value={loginUsername}
+                onInput={(e) => setLoginUsername((e.currentTarget as HTMLInputElement).value)}
+                class="auralis-input"
+              />
+            </label>
 
-          <label class="block">
-            <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-overlay-strong">
-              SENHA
-            </span>
-            <input
-              type="password"
-              required
-              autoComplete="current-password"
-              value={loginPassword}
-              onInput={(e) => setLoginPassword((e.currentTarget as HTMLInputElement).value)}
-              placeholder="Digite a senha administrativa"
-              class="auralis-input"
-            />
-          </label>
+            <label class="block">
+              <div class="mb-1.5 flex items-center justify-between">
+                <span class="auralis-counter text-[0.6875rem] text-velnora-muted">
+                  SENHA
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  class="text-[0.625rem] uppercase tracking-[0.12em] text-velnora-royal hover:text-velnora-plum cursor-pointer"
+                >
+                  {showPassword ? 'Ocultar' : 'Mostrar'}
+                </button>
+              </div>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                value={loginPassword}
+                onInput={(e) => setLoginPassword((e.currentTarget as HTMLInputElement).value)}
+                placeholder="Digite a senha administrativa"
+                class="auralis-input"
+              />
+            </label>
 
-          {loginError && (
-            <div class="border border-red-400 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
-              {loginError}
-            </div>
-          )}
+            {loginError && (
+              <div class="border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
+                {loginError}
+              </div>
+            )}
 
-          <button type="submit" disabled={loginLoading} class="auralis-btn-solid w-full justify-between">
-            <span>{loginLoading ? 'Autenticando...' : 'Entrar no Painel Admin'}</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={loginLoading}
+              class="flex w-full items-center justify-between bg-velnora-royal px-5 py-3.5 text-[0.8125rem] font-normal uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-velnora-soft-violet disabled:opacity-45 cursor-pointer"
+            >
+              <span>{loginLoading ? 'Autenticando...' : 'Entrar no Painel Admin'}</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </form>
 
-        <p class="auralis-counter text-[0.625rem] text-overlay-strong/55 text-center">
-          SESSÃO ASSINADA HMAC-SHA256 · PROTEÇÃO CONTRA BRUTE-FORCE ATIVA
-        </p>
+          <p class="auralis-counter text-[0.625rem] text-velnora-muted/75 text-center border-t border-velnora-plum/10 pt-4">
+            SESSÃO ASSINADA HMAC-SHA256 · PROTEÇÃO BRUTE-FORCE ATIVA
+          </p>
+        </div>
       </div>
     );
   }
@@ -669,13 +715,16 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
   return (
     <div class="space-y-8">
       {/* Header */}
-      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-overlay-line pb-6">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-velnora-plum/15 pb-6">
         <div>
-          <span class="auralis-counter block text-[0.75rem] text-overlay-strong">
+          <span class="auralis-counter block text-[0.6875rem] text-velnora-royal">
             PAINEL EXECUTIVO &amp; ESTOQUE LIVE · SESSÃO: {adminUser.toUpperCase()}
           </span>
-          <h1 class="auralis-h2 mt-1.5 text-[2rem] sm:text-[3.25rem] text-velnora-forest">
-            Admin VELNORA
+          <h1 class="auralis-h2 mt-1.5 text-[2rem] sm:text-[3rem] text-velnora-plum">
+            Admin{' '}
+            <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-royal">
+              VELNORA
+            </span>
           </h1>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
@@ -687,8 +736,8 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
             }}
             class={`px-4 py-2.5 text-[0.75rem] uppercase tracking-[0.08em] border transition-colors cursor-pointer ${
               previewMode
-                ? 'border-velnora-terracotta bg-velnora-terracotta text-velnora-cream'
-                : 'border-velnora-forest/20 bg-white text-velnora-forest hover:border-velnora-forest'
+                ? 'border-velnora-royal bg-velnora-royal text-white'
+                : 'border-velnora-plum/20 bg-white text-velnora-plum hover:border-velnora-royal'
             }`}
           >
             {previewMode ? '● Prévia Simulada Ativa' : 'Simular Dados no Dashboard'}
@@ -704,7 +753,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
           <button
             type="button"
             onClick={handleLogout}
-            class="border border-velnora-forest/20 bg-white px-4 py-2.5 text-[0.75rem] uppercase tracking-[0.08em] text-velnora-forest/75 hover:border-velnora-forest hover:text-velnora-forest transition-colors cursor-pointer"
+            class="border border-velnora-plum/20 bg-white px-4 py-2.5 text-[0.75rem] uppercase tracking-[0.08em] text-velnora-muted hover:border-velnora-plum hover:text-velnora-plum transition-colors cursor-pointer"
           >
             Sair
           </button>
@@ -712,8 +761,8 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
       </div>
 
       {toast && (
-        <div class="border border-velnora-terracotta bg-velnora-forest px-4 py-3 font-mono text-xs text-velnora-cream">
-          ✓ {toast}
+        <div class="border border-velnora-lavender/40 bg-velnora-midnight px-4 py-3 font-mono text-xs text-velnora-light-lavender">
+          <span class="text-velnora-lavender">✓</span> {toast}
         </div>
       )}
 
@@ -928,13 +977,13 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
 
               {/* Row 2: Top Seller Spotlight + Top Products Interactive Bar Chart */}
               <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                {/* Best Seller Spotlight */}
-                <div class="lg:col-span-5 flex flex-col border border-velnora-forest bg-velnora-forest text-velnora-cream">
-                  <div class="flex items-center justify-between border-b border-velnora-cream/15 px-5 py-3.5">
-                    <span class="auralis-counter text-[0.6875rem] text-velnora-terracotta">
+                {/* Best Seller Spotlight (Midnight + Lavender High-Contrast) */}
+                <div class="lg:col-span-5 flex flex-col border border-velnora-light-lavender/15 bg-velnora-midnight text-white">
+                  <div class="flex items-center justify-between border-b border-velnora-light-lavender/15 px-5 py-3.5">
+                    <span class="auralis-counter text-[0.6875rem] text-velnora-lavender">
                       PEÇA CAMPEÃ DE VENDAS
                     </span>
-                    <span class="inline-flex items-center gap-1.5 bg-velnora-terracotta px-2.5 py-0.5 text-[0.625rem] uppercase tracking-[0.12em] text-velnora-cream">
+                    <span class="inline-flex items-center gap-1.5 bg-velnora-lavender px-2.5 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-velnora-midnight">
                       #01
                     </span>
                   </div>
@@ -944,7 +993,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                       <div class="flex gap-4 items-start">
                         <a
                           href={`/produtos/${analytics.bestSeller.slug}`}
-                          class="h-28 w-24 shrink-0 overflow-hidden bg-velnora-forest-dark border border-velnora-cream/20"
+                          class="h-28 w-24 shrink-0 overflow-hidden bg-velnora-dark-plum border border-velnora-light-lavender/20"
                         >
                           <img
                             src={analytics.bestSeller.image}
@@ -953,19 +1002,19 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                           />
                         </a>
                         <div class="min-w-0 flex-1">
-                          <span class="text-[0.6875rem] uppercase tracking-[0.12em] text-velnora-terracotta">
+                          <span class="text-[0.6875rem] uppercase tracking-[0.12em] text-velnora-lavender">
                             {CATEGORY_LABELS[analytics.bestSeller.category] ||
                               analytics.bestSeller.category}
                           </span>
                           <a
                             href={`/produtos/${analytics.bestSeller.slug}`}
-                            class="mt-1 block text-[1.125rem] font-normal uppercase leading-tight text-velnora-cream hover:opacity-80"
+                            class="mt-1 block text-[1.125rem] font-normal uppercase leading-tight text-white hover:text-velnora-lavender transition-colors"
                           >
                             {analytics.bestSeller.name}
                           </a>
-                          <p class="mt-2 font-sans text-xs text-velnora-cream/80">
+                          <p class="mt-2 font-sans text-xs text-velnora-light-lavender/80">
                             Representa{' '}
-                            <strong class="text-velnora-cream">
+                            <strong class="text-white">
                               {Math.round(
                                 (analytics.bestSeller.units / Math.max(1, analytics.totalUnits)) * 100
                               )}
@@ -977,28 +1026,28 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                         </div>
                       </div>
 
-                      <div class="grid grid-cols-3 gap-3 border-t border-velnora-cream/15 pt-4">
+                      <div class="grid grid-cols-3 gap-3 border-t border-velnora-light-lavender/15 pt-4">
                         <div>
-                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-cream/65">
+                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-light-lavender/65">
                             Saíram
                           </p>
-                          <p class="mt-1 text-[1.25rem] font-light tabular-nums text-velnora-cream">
+                          <p class="mt-1 text-[1.25rem] font-light tabular-nums text-white">
                             {analytics.bestSeller.units} un.
                           </p>
                         </div>
                         <div>
-                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-cream/65">
+                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-light-lavender/65">
                             Receita
                           </p>
-                          <p class="mt-1 text-[1.125rem] font-light tabular-nums text-velnora-cream">
+                          <p class="mt-1 text-[1.125rem] font-light tabular-nums text-white">
                             {formatBRL(analytics.bestSeller.revenue)}
                           </p>
                         </div>
                         <div>
-                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-terracotta">
+                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-lavender">
                             Lucro ({profitMargin}%)
                           </p>
-                          <p class="mt-1 text-[1.125rem] font-medium tabular-nums text-velnora-terracotta">
+                          <p class="mt-1 text-[1.125rem] font-medium tabular-nums text-velnora-lavender">
                             {formatBRL(analytics.bestSeller.revenue * (profitMargin / 100))}
                           </p>
                         </div>
@@ -1255,7 +1304,7 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                       <button
                         type="button"
                         onClick={() => {
-                          setOnlyOutOfStock(true);
+                          setStockFilter('out');
                           setTab('inventory');
                         }}
                         class="w-full border border-red-300 bg-red-50 px-3.5 py-2.5 text-left text-xs text-red-800 hover:bg-red-100 transition-colors cursor-pointer flex items-center justify-between"
@@ -1382,24 +1431,45 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
          ===================================================================== */}
       {tab === 'inventory' && (
         <div class="auralis-panel p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <input
               type="text"
               value={search}
               onInput={(e) => setSearch((e.currentTarget as HTMLInputElement).value)}
               placeholder="Filtrar por SKU, peça, cor ou tamanho..."
-              class="auralis-input sm:w-80"
+              class="auralis-input lg:w-80"
             />
 
-            <label class="inline-flex items-center gap-2.5 text-xs font-light text-overlay-ink cursor-pointer">
-              <input
-                type="checkbox"
-                checked={onlyOutOfStock}
-                onChange={(e) => setOnlyOutOfStock((e.currentTarget as HTMLInputElement).checked)}
-                class="accent-black"
-              />
-              <span>Mostrar apenas SKUs esgotados (0)</span>
-            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              {[
+                { key: 'all', label: 'Todos', count: inventoryCounts.all },
+                { key: 'low', label: 'Estoque baixo (≤ 3)', count: inventoryCounts.low },
+                { key: 'out', label: 'Esgotados (0)', count: inventoryCounts.out },
+              ].map((pill) => {
+                const active = stockFilter === pill.key;
+                return (
+                  <button
+                    key={pill.key}
+                    type="button"
+                    onClick={() => setStockFilter(pill.key as 'all' | 'low' | 'out')}
+                    class={`inline-flex items-center gap-2 border px-3 py-1.5 text-[0.75rem] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+                      active
+                        ? 'border-velnora-royal bg-velnora-royal text-white font-normal'
+                        : 'border-velnora-plum/20 bg-white text-velnora-plum font-light hover:border-velnora-royal'
+                    }`}
+                  >
+                    <span>{pill.label}</span>
+                    <span
+                      class={`font-mono text-[0.625rem] ${
+                        active ? 'text-velnora-light-lavender' : 'text-velnora-muted'
+                      }`}
+                    >
+                      {String(pill.count).padStart(2, '0')}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div class="overflow-x-auto">

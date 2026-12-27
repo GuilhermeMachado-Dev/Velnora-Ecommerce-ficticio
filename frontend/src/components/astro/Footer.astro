@@ -18,7 +18,17 @@ const year = new Date().getFullYear();
     class="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-velnora-lavender/10 blur-3xl"
   />
 
-  <div class="relative z-10 mx-auto max-w-[1440px] px-5 pt-14 pb-10 sm:px-[1.875rem] sm:pt-16 sm:pb-12">
+  <!-- Subtle Monumental Brand Watermark Behind Footer Content -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
+  >
+    <span class="whitespace-nowrap pl-[0.14em] font-display text-[13vw] font-extralight uppercase leading-none tracking-[0.14em] text-velnora-light-lavender/[0.045]">
+      VELNORA
+    </span>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-5 pt-10 pb-8 sm:px-[1.875rem] sm:pt-12 sm:pb-10">
     <!-- Top: VIP Drop Newsletter Bar -->
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-xl">
@@ -61,7 +71,7 @@ const year = new Date().getFullYear();
       </form>
     </div>
 
-    <div class="my-10 h-px bg-velnora-light-lavender/15"></div>
+    <div class="my-7 h-px bg-velnora-light-lavender/15"></div>
 
     <!-- Storefront Columns -->
     <div class="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -120,7 +130,7 @@ const year = new Date().getFullYear();
     </div>
 
     <!-- Bottom Signature Bar -->
-    <div class="mt-12 flex flex-col gap-4 border-t border-velnora-light-lavender/15 pt-6 md:flex-row md:items-center md:justify-between">
+    <div class="mt-8 flex flex-col gap-4 border-t border-velnora-light-lavender/15 pt-5 md:flex-row md:items-center md:justify-between">
       <p class="auralis-counter text-[0.625rem] text-velnora-light-lavender/55">
         © {year} VELNORA · TODOS OS DIREITOS RESERVADOS
       </p>
@@ -171,15 +181,5 @@ const year = new Date().getFullYear();
         <span aria-hidden="true">↑</span>
       </a>
     </div>
-  </div>
-
-  <!-- Subtle Monumental Brand Watermark -->
-  <div
-    aria-hidden="true"
-    class="pointer-events-none select-none overflow-hidden text-center leading-none"
-  >
-    <span class="block font-display text-[15vw] font-extralight uppercase tracking-[0.26em] text-velnora-light-lavender/[0.04] translate-y-[22%]">
-      VELNORA
-    </span>
   </div>
 </footer>
