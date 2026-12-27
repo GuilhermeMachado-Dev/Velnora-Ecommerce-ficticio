@@ -4,6 +4,7 @@ import HeroCarousel from '../components/islands/HeroCarousel';
 import CategoryShowcase from '../components/astro/CategoryShowcase.astro';
 import CatalogExplorer from '../components/islands/CatalogExplorer';
 import AiConsultantBanner from '../components/astro/AiConsultantBanner.astro';
+import StoreGuarantees from '../components/astro/StoreGuarantees.astro';
 import {
   getServerApiUrl,
   type ProductListItem,
@@ -103,41 +104,10 @@ const faqs = [
   </section>
 
   <!-- ========================================================================
-       5. STORE TRUST & GUARANTEES STRIP
+       DOBRA 5 · GARANTIAS & BENEFÍCIOS (Faixa Alternativa Ice Lavender)
        ======================================================================== -->
-  <section class="relative border-t border-velnora-forest/15 px-5 py-10 md:px-[1.875rem] md:py-14">
-    <div class="mx-auto max-w-[1440px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        {
-          code: '01',
-          title: '5% OFF no Pix',
-          desc: 'Desconto automático aplicado direto no checkout com aprovação instantânea.',
-        },
-        {
-          code: '02',
-          title: 'Frete Grátis Brasil',
-          desc: 'PAC grátis para pedidos acima de R$ 299 ou envio expresso via SEDEX.',
-        },
-        {
-          code: '03',
-          title: 'Troca em 30 Dias',
-          desc: 'Primeira troca descomplicada para garantir o caimento perfeito da sua peça.',
-        },
-        {
-          code: '04',
-          title: 'Estoque Real por SKU',
-          desc: 'Cada cor e tamanho exibido na vitrine reflete a disponibilidade real em tempo real.',
-        },
-      ].map((perk) => (
-        <div class="auralis-panel p-5 sm:p-6">
-          <div class="auralis-stat">
-            <span class="auralis-counter text-[0.6875rem] text-velnora-terracotta">{perk.code}</span>
-            <h3 class="auralis-caps mt-1.5 text-[0.9375rem] text-velnora-forest">{perk.title}</h3>
-            <p class="auralis-body mt-2 text-[0.8125rem] text-velnora-forest/75">{perk.desc}</p>
-          </div>
-        </div>
-      ))}
-    </div>
+  <section class="relative border-t border-velnora-plum/12 bg-velnora-ice-lavender/75 px-5 py-12 md:px-[1.875rem] md:py-16">
+    <StoreGuarantees />
   </section>
 
   <!-- ========================================================================

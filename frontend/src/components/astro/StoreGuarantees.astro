@@ -1,0 +1,126 @@
+---
+const GUARANTEES = [
+  {
+    code: '01',
+    metric: '-5%',
+    tag: 'PAGAMENTO INSTANTÂNEO',
+    title: 'OFF no Pix',
+    desc: 'Desconto automático aplicado direto no checkout com confirmação em segundos.',
+    icon: 'pix',
+  },
+  {
+    code: '02',
+    metric: 'R$ 299+',
+    tag: 'TODO O BRASIL',
+    title: 'Frete Grátis PAC',
+    desc: 'Pedidos a partir de R$ 299 ganham frete grátis, com opção expressa via SEDEX.',
+    icon: 'shipping',
+  },
+  {
+    code: '03',
+    metric: '30 dias',
+    tag: 'CAIMENTO GARANTIDO',
+    title: 'Troca Descomplicada',
+    desc: 'Primeira troca de tamanho ou devolução sem burocracia em até 30 dias corridos.',
+    icon: 'exchange',
+  },
+  {
+    code: '04',
+    metric: '100%',
+    tag: 'SINCRONIZADO',
+    title: 'Estoque Real por SKU',
+    desc: 'Cada cor e tamanho exibido na vitrine reflete a disponibilidade real em tempo real.',
+    icon: 'stock',
+  },
+] as const;
+---
+
+<div class="mx-auto max-w-[1440px]">
+  <!-- Header -->
+  <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <div>
+      <span class="auralis-counter block text-[0.6875rem] text-velnora-royal">
+        05 · GARANTIAS VELNORA
+      </span>
+      <h2 class="auralis-h2 mt-1.5 text-[1.75rem] sm:text-[2.5rem] text-velnora-plum">
+        Compra segura, entrega{' '}
+        <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-royal">
+          transparente
+        </span>
+      </h2>
+    </div>
+
+    <p class="auralis-body max-w-[42ch] text-[0.875rem] text-velnora-muted">
+      Benefícios claros do carrinho à entrega — sem surpresas no checkout e com suporte em tempo real.
+    </p>
+  </div>
+
+  <!-- 4 Architectural Guarantee Cards -->
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {GUARANTEES.map((item) => (
+      <article class="group relative flex flex-col justify-between border border-velnora-plum/12 bg-white p-6 sm:p-7 transition-all duration-300 ease-auralis hover:-translate-y-1 hover:border-velnora-royal/60">
+        <!-- Top Row: Code + Line Icon -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="auralis-counter text-[0.6875rem] text-velnora-royal">
+              {item.code}
+            </span>
+            <span class="h-px w-5 bg-velnora-plum/20" aria-hidden="true" />
+            <span class="text-[0.5625rem] uppercase tracking-[0.14em] text-velnora-muted">
+              {item.tag}
+            </span>
+          </div>
+
+          <span
+            aria-hidden="true"
+            class="flex h-9 w-9 shrink-0 items-center justify-center border border-velnora-plum/12 bg-velnora-ice-lavender/70 text-velnora-royal transition-colors duration-300 group-hover:border-velnora-royal group-hover:bg-velnora-royal group-hover:text-white"
+          >
+            {item.icon === 'pix' && (
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2L22 12L12 22L2 12L12 2Z" />
+                <path d="M9.5 9.5L14.5 14.5M14.5 9.5L9.5 14.5" stroke-linecap="round" />
+              </svg>
+            )}
+            {item.icon === 'shipping' && (
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9z" stroke-linejoin="round" />
+                <path d="M12 12l9-4.5M12 12v9M12 12L3 7.5" stroke-linejoin="round" />
+              </svg>
+            )}
+            {item.icon === 'exchange' && (
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 10a8 8 0 0 1 13.7-4.7L20 7.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 4v3.5h-3.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 14a8 8 0 0 1-13.7 4.7L4 16.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 20v-3.5h3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+            {item.icon === 'stock' && (
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3l7.5 3.5v5.5c0 4.6-3.1 7.9-7.5 9-4.4-1.1-7.5-4.4-7.5-9V6.5L12 3z" stroke-linejoin="round" />
+                <path d="M8.8 12.2l2.2 2.2 4.4-4.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+          </span>
+        </div>
+
+        <!-- Highlight Metric -->
+        <div class="mt-6 border-b border-velnora-plum/10 pb-4">
+          <p class="font-display text-[2rem] sm:text-[2.35rem] font-extralight leading-none tracking-[-0.02em] tabular-nums text-velnora-plum">
+            {item.metric}
+          </p>
+        </div>
+
+        <!-- Title & Description -->
+        <div class="mt-4">
+          <h3 class="auralis-caps text-[0.9375rem] text-velnora-obsidian">
+            {item.title}
+          </h3>
+          <p class="auralis-body mt-2 text-[0.8125rem] leading-relaxed text-velnora-muted">
+            {item.desc}
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
