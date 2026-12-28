@@ -71,7 +71,7 @@ class MockShippingProvider(ShippingProvider):
                 ShippingOptionOut(
                     code="PAC",
                     label="Entrega Standard (PAC)" + (" — Grátis" if qualifies_free else ""),
-                    carrier="BACCHI Express / Correios",
+                    carrier="VELNORA Express / Correios",
                     price=pac_final,
                     estimated_days_min=pac_days[0],
                     estimated_days_max=pac_days[1],
@@ -80,7 +80,7 @@ class MockShippingProvider(ShippingProvider):
                 ShippingOptionOut(
                     code="SEDEX",
                     label="Entrega Prioritária (SEDEX)",
-                    carrier="BACCHI Air / Correios",
+                    carrier="VELNORA Air / Correios",
                     price=sedex_final,
                     estimated_days_min=sedex_days[0],
                     estimated_days_max=sedex_days[1],

@@ -189,7 +189,7 @@ async def create_order(
     total = (subtotal - discount + shipping_cost).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
     # Collision-resistant order number safe under concurrent checkouts
-    order_number = f"BAC-{datetime.now(timezone.utc).strftime('%y%m%d')}-{secrets.token_hex(3).upper()}"
+    order_number = f"VLN-{datetime.now(timezone.utc).strftime('%y%m%d')}-{secrets.token_hex(3).upper()}"
 
     payment_payload = payment_provider.create_charge(
         order_number=order_number,

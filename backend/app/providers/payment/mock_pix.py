@@ -21,7 +21,7 @@ class MockPixProvider(PaymentProvider):
         payment_method: str,
     ) -> dict[str, Any]:
         config = load_store_config()
-        brand_name = str(config.get("brand_name", "BACCHI")).upper()[:25]
+        brand_name = str(config.get("brand_name", "VELNORA")).upper()[:25]
         rules = config.get("rules", {})
         max_installments = int(rules.get("max_installments_no_interest", 6))
 
@@ -31,7 +31,7 @@ class MockPixProvider(PaymentProvider):
 
         if payment_method == "pix":
             emv_payload = (
-                f"00020126580014BR.GOV.BCB.PIX0136bacchi-demo-{tx_hash.lower()}@pix.bacchi.br"
+                f"00020126580014BR.GOV.BCB.PIX0136velnora-demo-{tx_hash.lower()}@pix.velnora.br"
                 f"52040000530398654{len(amount_str):02d}{amount_str}"
                 f"5802BR59{len(brand_name):02d}{brand_name}6009SAO PAULO"
                 f"62{len(order_number) + 4:02d}05{len(order_number):02d}{order_number}6304{tx_hash[:4]}"

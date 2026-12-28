@@ -132,6 +132,10 @@ export default function CheckoutForm() {
   const [cardCvv, setCardCvv] = useState('');
   const [installments, setInstallments] = useState<number>(3);
 
+  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState<boolean>(false);
+  const [stepError, setStepError] = useState<string>('');
+
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -257,9 +261,47 @@ export default function CheckoutForm() {
       cardExpiry.length === 5 &&
       cardCvv.replace(/\D/g, '').length >= 3);
 
+  function goToNextFromStep1() {
+    if (!step1Done) {
+      setStepError('Preencha nome completo, e-mail válido e WhatsApp (com DDD) para continuar.');
+      return;
+    }
+    setStepError('');
+    setCurrentStep(2);
+  }
+
+  function goToNextFromStep2() {
+    if (!step2Done) {
+      setStepError('Informe um CEP válido e complete rua, número, bairro, cidade e UF para continuar.');
+      return;
+    }
+    setStepError('');
+    setCurrentStep(3);
+  }
+
+  function handleStepperClick(targetStep: 1 | 2 | 3) {
+    setStepError('');
+    if (targetStep === 1) {
+      setCurrentStep(1);
+    } else if (targetStep === 2 && (step1Done || currentStep >= 2)) {
+      setCurrentStep(2);
+    } else if (targetStep === 3 && ((step1Done && step2Done) || currentStep === 3)) {
+      setCurrentStep(3);
+    }
+  }
+
   async function handleSubmitOrder(e: Event) {
     e.preventDefault();
     if (items.length === 0) return;
+
+    if (currentStep === 1) {
+      goToNextFromStep1();
+      return;
+    }
+    if (currentStep === 2) {
+      goToNextFromStep2();
+      return;
+    }
 
     if (paymentMethod === 'credit_card') {
       const digits = cardNumber.replace(/\D/g, '');
@@ -657,107 +699,184 @@ export default function CheckoutForm() {
           </button>
         </div>
 
-        {/* Live 3-Step Progress Bar */}
-        <ol class="grid grid-cols-3 gap-2 sm:gap-4" aria-label="Etapas do checkout">
+        {/* Interactive 3-Step Progress Bar (Zero Mobile Overflow) */}
+        <ol class="grid grid-cols-3 gap-1.5 sm:gap-3" aria-label="Etapas do checkout">
           {[
-            { num: '01', label: 'Dados', done: step1Done },
-            { num: '02', label: 'Entrega', done: step2Done },
-            { num: '03', label: 'Pagamento', done: step3Done },
-          ].map((st) => (
-            <li
-              key={st.num}
-              class={`flex items-center justify-between border px-3 py-2 sm:px-4 sm:py-2.5 text-[0.6875rem] uppercase tracking-[0.12em] transition-colors ${
-                st.done
-                  ? 'border-velnora-royal/40 bg-velnora-ice-lavender text-velnora-plum'
-                  : 'border-velnora-plum/15 bg-white text-velnora-muted'
-              }`}
-            >
-              <span class="flex items-center gap-2">
-                <span class={`font-mono ${st.done ? 'text-velnora-royal font-semibold' : 'text-velnora-muted'}`}>
-                  {st.num}
-                </span>
-                <span class="truncate">{st.label}</span>
-              </span>
-              {st.done && (
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center bg-velnora-royal text-[0.625rem] text-white">
-                  ✓
-                </span>
-              )}
-            </li>
-          ))}
+            { step: 1 as const, num: '01', label: 'Dados', done: step1Done },
+            { step: 2 as const, num: '02', label: 'Entrega', done: step2Done },
+            { step: 3 as const, num: '03', label: 'Pagamento', done: step3Done && currentStep === 3 },
+          ].map((st) => {
+            const isActive = currentStep === st.step;
+            const canClick =
+              st.step === 1 ||
+              (st.step === 2 && (step1Done || currentStep >= 2)) ||
+              (st.step === 3 && ((step1Done && step2Done) || currentStep === 3));
+            return (
+              <li key={st.num} class="min-w-0">
+                <button
+                  type="button"
+                  disabled={!canClick}
+                  onClick={() => handleStepperClick(st.step)}
+                  class={`flex w-full min-w-0 items-center justify-between gap-1 overflow-hidden border px-2 py-2 sm:px-3.5 sm:py-2.5 text-[0.625rem] sm:text-[0.6875rem] uppercase tracking-[0.06em] sm:tracking-[0.12em] transition-colors ${
+                    isActive
+                      ? 'border-velnora-plum bg-velnora-plum text-white cursor-pointer'
+                      : st.done
+                      ? 'border-velnora-royal/40 bg-velnora-ice-lavender text-velnora-plum cursor-pointer'
+                      : 'border-velnora-plum/15 bg-white text-velnora-muted opacity-65 cursor-not-allowed'
+                  }`}
+                >
+                  <span class="flex min-w-0 items-center gap-1 sm:gap-2">
+                    <span
+                      class={`shrink-0 font-mono ${
+                        isActive
+                          ? 'text-velnora-lavender font-semibold'
+                          : st.done
+                          ? 'text-velnora-royal font-semibold'
+                          : 'text-velnora-muted'
+                      }`}
+                    >
+                      {st.num}
+                    </span>
+                    <span class="truncate">{st.label}</span>
+                  </span>
+                  {st.done && !isActive && (
+                    <span class="flex h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 items-center justify-center bg-velnora-royal text-[0.5625rem] text-white">
+                      ✓
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
         </ol>
       </div>
 
-      <form onSubmit={handleSubmitOrder} class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        {/* Left: Customer, ViaCEP Address, Shipping & Payment */}
-        <div class="lg:col-span-7 space-y-6">
-          {/* Step 01: Customer */}
-          <div class="border border-velnora-plum/15 bg-white p-6 sm:p-8 space-y-5">
-            <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
-              <div class="flex items-center gap-3">
-                <span class="auralis-counter text-sm text-velnora-royal">01</span>
-                <h2 class="auralis-caps text-[0.9375rem] text-velnora-plum">Dados do Cliente</h2>
-              </div>
-              {step1Done && (
-                <span class="text-[0.625rem] uppercase tracking-[0.12em] text-velnora-royal font-medium">
-                  ✓ Completo
-                </span>
-              )}
+      <form onSubmit={handleSubmitOrder} class="grid grid-cols-1 gap-6 lg:gap-8 lg:grid-cols-12 lg:items-start">
+        {/* Step-by-Step Guided Form (2nd on mobile, Left on desktop) */}
+        <div class="order-2 lg:order-1 lg:col-span-7 space-y-4">
+          {stepError && (
+            <div class="border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800">
+              {stepError}
             </div>
+          )}
 
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label class="block sm:col-span-2">
-                <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-velnora-muted">
-                  NOME COMPLETO
+          {/* ================================================================
+              STEP 01: DADOS DO CLIENTE
+             ================================================================ */}
+          {currentStep === 1 ? (
+            <div class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
+              <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
+                <div class="flex items-center gap-3">
+                  <span class="auralis-counter text-sm text-velnora-royal">01</span>
+                  <h2 class="auralis-caps text-[0.9375rem] text-velnora-plum">Dados do Cliente</h2>
+                </div>
+                <span class="text-[0.625rem] uppercase tracking-[0.12em] text-velnora-royal">
+                  Etapa 1 de 3
                 </span>
-                <input
-                  type="text"
-                  required
-                  value={customerName}
-                  onInput={(e) => setCustomerName((e.currentTarget as HTMLInputElement).value)}
-                  placeholder="Ex: Rafael Mendes"
-                  class="auralis-input"
-                />
-              </label>
-              <label class="block">
-                <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-velnora-muted">
-                  E-MAIL
-                </span>
-                <input
-                  type="email"
-                  required
-                  value={customerEmail}
-                  onInput={(e) => setCustomerEmail((e.currentTarget as HTMLInputElement).value)}
-                  placeholder="voce@email.com"
-                  class="auralis-input"
-                />
-              </label>
-              <label class="block">
-                <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-velnora-muted">
-                  WHATSAPP / TELEFONE
-                </span>
-                <input
-                  type="tel"
-                  required
-                  maxLength={15}
-                  value={customerPhone}
-                  onInput={(e) => setCustomerPhone(formatPhoneBR((e.currentTarget as HTMLInputElement).value))}
-                  placeholder="(11) 99999-9999"
-                  class="auralis-input font-mono"
-                />
-              </label>
-            </div>
-          </div>
-
-          {/* Step 02: ViaCEP Address & Shipping */}
-          <div class="border border-velnora-plum/15 bg-white p-6 sm:p-8 space-y-5">
-            <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
-              <div class="flex items-center gap-3">
-                <span class="auralis-counter text-sm text-velnora-royal">02</span>
-                <h2 class="auralis-caps text-[0.9375rem] text-velnora-plum">Entrega &amp; ViaCEP</h2>
               </div>
-              <span class="auralis-counter text-[0.625rem] text-velnora-muted">API REAL VIACEP</span>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <label class="block sm:col-span-2">
+                  <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-velnora-muted">
+                    NOME COMPLETO
+                  </span>
+                  <input
+                    type="text"
+                    required
+                    value={customerName}
+                    onInput={(e) => setCustomerName((e.currentTarget as HTMLInputElement).value)}
+                    placeholder="Ex: Rafael Mendes"
+                    class="auralis-input"
+                  />
+                </label>
+                <label class="block">
+                  <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-velnora-muted">
+                    E-MAIL
+                  </span>
+                  <input
+                    type="email"
+                    required
+                    value={customerEmail}
+                    onInput={(e) => setCustomerEmail((e.currentTarget as HTMLInputElement).value)}
+                    placeholder="voce@email.com"
+                    class="auralis-input"
+                  />
+                </label>
+                <label class="block">
+                  <span class="mb-1.5 block auralis-counter text-[0.6875rem] text-velnora-muted">
+                    WHATSAPP / TELEFONE
+                  </span>
+                  <input
+                    type="tel"
+                    required
+                    maxLength={15}
+                    value={customerPhone}
+                    onInput={(e) => setCustomerPhone(formatPhoneBR((e.currentTarget as HTMLInputElement).value))}
+                    placeholder="(11) 99999-9999"
+                    class="auralis-input font-mono"
+                  />
+                </label>
+              </div>
+
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onClick={goToNextFromStep1}
+                  class="flex w-full items-center justify-between bg-velnora-royal px-6 py-3.5 text-[0.8125rem] font-normal uppercase tracking-[0.1em] text-white transition-colors hover:bg-velnora-soft-violet cursor-pointer"
+                >
+                  <span>Continuar para Entrega</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
+          ) : (
+            <div class="flex items-center justify-between gap-3 border border-velnora-royal/30 bg-velnora-ice-lavender/65 px-5 py-4">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-4 w-4 shrink-0 items-center justify-center bg-velnora-royal text-[0.625rem] text-white">
+                    ✓
+                  </span>
+                  <span class="auralis-caps text-[0.8125rem] text-velnora-plum">
+                    01 · Dados do Cliente
+                  </span>
+                </div>
+                <p class="mt-1 truncate text-xs font-light text-velnora-muted">
+                  {customerName} · {customerEmail} · {customerPhone}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setStepError('');
+                  setCurrentStep(1);
+                }}
+                class="shrink-0 text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-velnora-royal underline underline-offset-4 hover:text-velnora-plum cursor-pointer"
+              >
+                Editar
+              </button>
+            </div>
+          )}
+
+          {/* ================================================================
+              STEP 02: ENTREGA & VIACEP
+             ================================================================ */}
+          {currentStep < 2 ? (
+            <div class="flex items-center justify-between border border-velnora-plum/15 bg-white/70 px-5 py-4 text-velnora-muted">
+              <div class="flex items-center gap-3">
+                <span class="auralis-counter text-xs">02</span>
+                <span class="auralis-caps text-[0.8125rem]">Entrega &amp; ViaCEP</span>
+              </div>
+              <span class="text-[0.625rem] uppercase tracking-[0.1em]">Próxima etapa</span>
+            </div>
+          ) : currentStep === 2 ? (
+            <div class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
+              <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
+                <div class="flex items-center gap-3">
+                  <span class="auralis-counter text-sm text-velnora-royal">02</span>
+                  <h2 class="auralis-caps text-[0.9375rem] text-velnora-plum">Entrega &amp; ViaCEP</h2>
+                </div>
+                <span class="auralis-counter text-[0.625rem] text-velnora-royal">Etapa 2 de 3</span>
+              </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-6">
               <label class="block sm:col-span-3">
@@ -895,17 +1014,75 @@ export default function CheckoutForm() {
                 </div>
               </div>
             )}
-          </div>
-
-          {/* Step 03: Payment (Pix + Full Interactive Credit Card Simulation) */}
-          <div class="border border-velnora-plum/15 bg-white p-6 sm:p-8 space-y-5">
-            <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
-              <div class="flex items-center gap-3">
-                <span class="auralis-counter text-sm text-velnora-royal">03</span>
-                <h2 class="auralis-caps text-[0.9375rem] text-velnora-plum">Pagamento</h2>
+              <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStepError('');
+                    setCurrentStep(1);
+                  }}
+                  class="border border-velnora-plum/20 bg-white px-5 py-3.5 text-[0.75rem] uppercase tracking-[0.1em] text-velnora-plum transition-colors hover:border-velnora-royal cursor-pointer"
+                >
+                  ← Voltar
+                </button>
+                <button
+                  type="button"
+                  onClick={goToNextFromStep2}
+                  class="flex flex-1 items-center justify-between bg-velnora-royal px-6 py-3.5 text-[0.8125rem] font-normal uppercase tracking-[0.1em] text-white transition-colors hover:bg-velnora-soft-violet cursor-pointer"
+                >
+                  <span>Continuar para Pagamento</span>
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
-              <span class="auralis-counter text-[0.625rem] text-velnora-muted">AMBIENTE DEMO</span>
             </div>
+          ) : (
+            <div class="flex items-center justify-between gap-3 border border-velnora-royal/30 bg-velnora-ice-lavender/65 px-5 py-4">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-4 w-4 shrink-0 items-center justify-center bg-velnora-royal text-[0.625rem] text-white">
+                    ✓
+                  </span>
+                  <span class="auralis-caps text-[0.8125rem] text-velnora-plum">
+                    02 · Entrega ({shippingMethod})
+                  </span>
+                </div>
+                <p class="mt-1 truncate text-xs font-light text-velnora-muted">
+                  {street}, {number} · {city}/{stateUf} · CEP {cep}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setStepError('');
+                  setCurrentStep(2);
+                }}
+                class="shrink-0 text-[0.6875rem] font-medium uppercase tracking-[0.1em] text-velnora-royal underline underline-offset-4 hover:text-velnora-plum cursor-pointer"
+              >
+                Editar
+              </button>
+            </div>
+          )}
+
+          {/* ================================================================
+              STEP 03: PAGAMENTO (Pix + Cartão de Crédito Simulado)
+             ================================================================ */}
+          {currentStep < 3 ? (
+            <div class="flex items-center justify-between border border-velnora-plum/15 bg-white/70 px-5 py-4 text-velnora-muted">
+              <div class="flex items-center gap-3">
+                <span class="auralis-counter text-xs">03</span>
+                <span class="auralis-caps text-[0.8125rem]">Pagamento</span>
+              </div>
+              <span class="text-[0.625rem] uppercase tracking-[0.1em]">Etapa final</span>
+            </div>
+          ) : (
+            <div class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
+              <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
+                <div class="flex items-center gap-3">
+                  <span class="auralis-counter text-sm text-velnora-royal">03</span>
+                  <h2 class="auralis-caps text-[0.9375rem] text-velnora-plum">Pagamento</h2>
+                </div>
+                <span class="auralis-counter text-[0.625rem] text-velnora-royal">Etapa 3 de 3</span>
+              </div>
 
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
@@ -1099,18 +1276,81 @@ export default function CheckoutForm() {
                 </div>
               </div>
             )}
-          </div>
+
+              {errorMsg && (
+                <div class="border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800">
+                  {errorMsg}
+                </div>
+              )}
+
+              <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStepError('');
+                    setCurrentStep(2);
+                  }}
+                  class="border border-velnora-plum/20 bg-white px-5 py-3.5 text-[0.75rem] uppercase tracking-[0.1em] text-velnora-plum transition-colors hover:border-velnora-royal cursor-pointer"
+                >
+                  ← Voltar
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  class="flex flex-1 items-center justify-between bg-velnora-royal px-6 py-3.5 text-[0.8125rem] font-normal uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-velnora-soft-violet disabled:opacity-45 cursor-pointer"
+                >
+                  <span>
+                    {submitting
+                      ? 'Gerando pedido...'
+                      : paymentMethod === 'pix'
+                      ? `Gerar QR Code Pix (${formatBRL(grandTotal)})`
+                      : `Pagar em ${installments}x (${formatBRL(grandTotal)})`}
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Right: Sticky Summary Card */}
-        <aside class="lg:col-span-5 lg:sticky lg:top-24">
-          <div class="border border-velnora-plum/15 bg-white p-6 sm:p-8 space-y-6">
-            <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-4">
-              <span class="auralis-caps text-[0.875rem] text-velnora-plum">Resumo do Pedido</span>
-              <span class="auralis-counter text-[0.6875rem] text-velnora-royal">
-                {String(items.length).padStart(2, '0')} {items.length === 1 ? 'ITEM' : 'ITENS'}
-              </span>
-            </div>
+        {/* Summary Card: FIRST on Mobile (expandable), Right Sticky Sidebar on Desktop */}
+        <aside class="order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-24">
+          <div class="border border-velnora-plum/15 bg-white">
+            {/* Mobile Compact Summary Header (click to expand/collapse items) */}
+            <button
+              type="button"
+              onClick={() => setMobileSummaryOpen((o) => !o)}
+              aria-expanded={mobileSummaryOpen}
+              class="lg:hidden flex w-full items-center justify-between gap-3 px-5 py-4 text-left cursor-pointer"
+            >
+              <div>
+                <span class="auralis-caps block text-[0.8125rem] text-velnora-plum">
+                  Resumo do Pedido ({String(items.length).padStart(2, '0')}{' '}
+                  {items.length === 1 ? 'item' : 'itens'})
+                </span>
+                <span class="mt-0.5 block text-[0.6875rem] font-light text-velnora-royal">
+                  {mobileSummaryOpen ? 'Ocultar itens ▲' : 'Ver itens e editar ▾'}
+                </span>
+              </div>
+              <div class="text-right">
+                <span class="block text-[1.25rem] font-light leading-none tabular-nums text-velnora-plum">
+                  {formatBRL(grandTotal)}
+                </span>
+                {pixDiscount > 0 && (
+                  <span class="mt-0.5 block text-[0.625rem] font-medium text-velnora-royal">
+                    -5% Pix aplicado
+                  </span>
+                )}
+              </div>
+            </button>
+
+            <div class={`${mobileSummaryOpen ? 'block border-t border-velnora-plum/15' : 'hidden'} lg:block p-5 sm:p-8 space-y-6`}>
+              <div class="hidden lg:flex items-center justify-between border-b border-velnora-plum/15 pb-4">
+                <span class="auralis-caps text-[0.875rem] text-velnora-plum">Resumo do Pedido</span>
+                <span class="auralis-counter text-[0.6875rem] text-velnora-royal">
+                  {String(items.length).padStart(2, '0')} {items.length === 1 ? 'ITEM' : 'ITENS'}
+                </span>
+              </div>
 
             {/* Free Shipping Progress Strip */}
             <div class="border border-velnora-plum/15 bg-velnora-ice-lavender/70 p-3.5 space-y-2">
@@ -1235,21 +1475,26 @@ export default function CheckoutForm() {
             <button
               type="submit"
               disabled={submitting}
-              class="flex w-full items-center justify-between bg-velnora-royal px-6 py-4 text-[0.8125rem] font-normal uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-velnora-soft-violet disabled:opacity-45 cursor-pointer"
+              class="hidden lg:flex w-full items-center justify-between bg-velnora-royal px-6 py-4 text-[0.8125rem] font-normal uppercase tracking-[0.1em] text-white transition-colors duration-300 hover:bg-velnora-soft-violet disabled:opacity-45 cursor-pointer"
             >
               <span>
                 {submitting
                   ? 'Gerando pedido...'
+                  : currentStep === 1
+                  ? 'Continuar para Entrega'
+                  : currentStep === 2
+                  ? 'Continuar para Pagamento'
                   : paymentMethod === 'pix'
                   ? 'Gerar QR Code Pix'
                   : `Pagar em ${installments}x no Cartão`}
               </span>
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">{currentStep < 3 ? '→' : '↗'}</span>
             </button>
 
             <p class="text-center auralis-counter text-[0.625rem] text-velnora-muted/75">
               AMBIENTE DEMO SEGURO · ESTOQUE RESERVADO NA APROVAÇÃO
             </p>
+            </div>
           </div>
         </aside>
       </form>

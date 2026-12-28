@@ -52,10 +52,10 @@ def _append_session_history(session_id: str, user_msg: str, ai_msg: str) -> None
 
 def _build_system_prompt() -> str:
     cfg = load_store_config()
-    brand = cfg.get("brand_name", "BACCHI")
+    brand = cfg.get("brand_name", "VELNORA")
     rules = cfg.get("rules", {})
     ai_cfg = cfg.get("ai_seller", {})
-    assistant_name = ai_cfg.get("assistant_name", "Consultor Bacchi")
+    assistant_name = ai_cfg.get("assistant_name", "Consultor VELNORA")
     tone = ai_cfg.get("tone", "Elegante, objetivo, prestativo e sem exageros")
     whatsapp = ai_cfg.get("whatsapp_fallback", "https://wa.me/5511999999999")
 
@@ -96,7 +96,7 @@ async def _run_local_fallback(
     if any(k in norm for k in ["troca", "trocar", "reembolso", "devolucao", "devolver", "atraso", "atrasado", "estorno"]):
         return ChatResponseOut(
             reply=(
-                f"Compreendo perfeitamente e vamos resolver isso com prioridade. Na {cfg.get('brand_name', 'BACCHI')}, "
+                f"Compreendo perfeitamente e vamos resolver isso com prioridade. Na {cfg.get('brand_name', 'VELNORA')}, "
                 f"você tem até {rules.get('exchange_policy_days', 30)} dias corridos para trocas ou devoluções.\n\n"
                 f"Para agilizar seu atendimento com nossa equipe de pós-venda, fale diretamente pelo WhatsApp: {whatsapp}"
             ),
@@ -215,7 +215,7 @@ async def _run_local_fallback(
     else:
         reply = (
             "No momento não encontrei um SKU exato em estoque para essa combinação. "
-            "Posso sugerir outra cor, tamanho ou faixa de preço da coleção BACCHI?"
+            "Posso sugerir outra cor, tamanho ou faixa de preço da coleção VELNORA?"
         )
 
     return ChatResponseOut(
