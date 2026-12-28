@@ -86,24 +86,24 @@ const CAPABILITIES = [
       />
     </svg>
 
-    <div class="relative z-10 grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12 xl:p-14">
+    <div class="relative z-10 grid grid-cols-1 gap-6 p-5 sm:p-9 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12 xl:p-14">
       <!-- Left Column: Copy + Direct Prompt Input + Quick Chips -->
-      <div class="lg:col-span-7 space-y-6">
-        <div class="space-y-3">
-          <h2 class="auralis-h2 text-[1.75rem] sm:text-[2.5rem] xl:text-[2.85rem] text-velnora-cream">
+      <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+        <div class="space-y-2 sm:space-y-3">
+          <h2 class="auralis-h2 text-[1.55rem] sm:text-[2.5rem] xl:text-[2.85rem] text-velnora-cream">
             Seu consultor de estilo e{' '}
             <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-terracotta-bright">
               medidas
             </span>
           </h2>
 
-          <p class="auralis-body max-w-[52ch] text-[0.875rem] sm:text-[0.9375rem] text-velnora-cream/80">
+          <p class="auralis-body max-w-[52ch] text-[0.8125rem] sm:text-[0.9375rem] line-clamp-2 sm:line-clamp-none text-velnora-cream/80">
             Informe sua altura, peso ou ocasião. A IA VELNORA consulta a tabela oficial em centímetros, recomenda apenas tamanhos disponíveis agora e simula o frete na hora.
           </p>
         </div>
 
         <!-- Direct Prompt Form -->
-        <form data-ai-banner-form class="space-y-3">
+        <form data-ai-banner-form class="space-y-2.5 sm:space-y-3">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-stretch">
             <label for="velnora-ai-banner-input" class="sr-only">
               Pergunte ao Consultor IA VELNORA
@@ -112,12 +112,12 @@ const CAPABILITIES = [
               id="velnora-ai-banner-input"
               type="text"
               autocomplete="off"
-              placeholder="Ex: Tenho 1,78m e 76kg, qual tamanho de jaqueta veste melhor?"
-              class="flex-1 border border-velnora-cream/25 bg-velnora-cream/10 px-4 py-3 text-[0.875rem] font-light text-velnora-cream placeholder:text-velnora-cream/50 outline-none transition-colors focus:border-velnora-terracotta-bright focus:bg-velnora-cream/15"
+              placeholder="Ex: Tenho 1,78m e 76kg, qual tamanho veste melhor?"
+              class="flex-1 border border-velnora-cream/25 bg-velnora-cream/10 px-3.5 py-2.5 sm:px-4 sm:py-3 text-[0.8125rem] sm:text-[0.875rem] font-light text-velnora-cream placeholder:text-velnora-cream/50 outline-none transition-colors focus:border-velnora-terracotta-bright focus:bg-velnora-cream/15"
             />
             <button
               type="submit"
-              class="auralis-btn-terracotta shrink-0 justify-center gap-2 px-6 py-3 text-[0.8125rem] uppercase tracking-[0.1em] cursor-pointer"
+              class="auralis-btn-terracotta shrink-0 justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 text-[0.75rem] sm:text-[0.8125rem] uppercase tracking-[0.1em] cursor-pointer"
             >
               <span>Consultar IA</span>
               <span aria-hidden="true">↗</span>
@@ -125,8 +125,8 @@ const CAPABILITIES = [
           </div>
 
           <!-- Quick Prompt Chips -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="auralis-counter mr-1 text-[0.625rem] text-velnora-cream/55">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span class="hidden sm:inline auralis-counter mr-1 text-[0.625rem] text-velnora-cream/55">
               ATALHOS:
             </span>
             {QUICK_PROMPTS.map((item) => (
@@ -134,7 +134,7 @@ const CAPABILITIES = [
                 type="button"
                 data-open-ai
                 data-open-ai-prompt={item.prompt}
-                class="border border-velnora-cream/20 bg-velnora-cream/5 px-3 py-1.5 text-[0.75rem] font-light text-velnora-cream/85 transition-colors hover:border-velnora-terracotta-bright hover:bg-velnora-cream/15 hover:text-velnora-cream cursor-pointer"
+                class="border border-velnora-cream/20 bg-velnora-cream/5 px-2.5 py-1 sm:px-3 sm:py-1.5 text-[0.6875rem] sm:text-[0.75rem] font-light text-velnora-cream/85 transition-colors hover:border-velnora-terracotta-bright hover:bg-velnora-cream/15 hover:text-velnora-cream cursor-pointer"
               >
                 {item.label} ↗
               </button>
@@ -142,8 +142,8 @@ const CAPABILITIES = [
           </div>
         </form>
 
-        <!-- Micro-Trust Strip -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-velnora-cream/15 pt-4 text-[0.6875rem] uppercase tracking-[0.12em] text-velnora-cream/70">
+        <!-- Micro-Trust Strip (Desktop / Tablet) -->
+        <div class="hidden sm:flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-velnora-cream/15 pt-4 text-[0.6875rem] uppercase tracking-[0.12em] text-velnora-cream/70">
           {CAPABILITIES.map((cap) => (
             <span class="inline-flex items-center gap-2">
               <span class="h-1.5 w-1.5 rounded-full bg-velnora-terracotta-bright" aria-hidden="true" />
@@ -153,8 +153,8 @@ const CAPABILITIES = [
         </div>
       </div>
 
-      <!-- Right Column: Editorial Live Chat Preview Card -->
-      <div class="lg:col-span-5">
+      <!-- Right Column: Editorial Live Chat Preview Card (Desktop) -->
+      <div class="hidden lg:block lg:col-span-5">
         <div class="border border-velnora-cream/20 bg-velnora-forest/75 p-4 sm:p-5 backdrop-blur-md">
           <!-- Preview Header -->
           <div class="flex items-center justify-between border-b border-velnora-cream/15 pb-3">
