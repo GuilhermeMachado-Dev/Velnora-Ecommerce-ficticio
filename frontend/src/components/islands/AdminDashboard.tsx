@@ -1026,28 +1026,28 @@ export default function AdminDashboard({ initialOrders, initialInventory }: Prop
                         </div>
                       </div>
 
-                      <div class="grid grid-cols-3 gap-3 border-t border-velnora-light-lavender/15 pt-4">
-                        <div>
-                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-light-lavender/65">
+                      <div class="grid grid-cols-3 gap-2 sm:gap-3 border-t border-velnora-light-lavender/15 pt-4">
+                        <div class="min-w-0">
+                          <p class="text-[0.5625rem] sm:text-[0.625rem] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-velnora-light-lavender/65">
                             Saíram
                           </p>
-                          <p class="mt-1 text-[1.25rem] font-light tabular-nums text-white">
+                          <p class="mt-1 text-[0.9375rem] sm:text-[1.25rem] font-light tabular-nums whitespace-nowrap text-white">
                             {analytics.bestSeller.units} un.
                           </p>
                         </div>
-                        <div>
-                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-light-lavender/65">
+                        <div class="min-w-0">
+                          <p class="text-[0.5625rem] sm:text-[0.625rem] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-velnora-light-lavender/65">
                             Receita
                           </p>
-                          <p class="mt-1 text-[1.125rem] font-light tabular-nums text-white">
+                          <p class="mt-1 text-[0.9375rem] sm:text-[1.125rem] font-light tabular-nums whitespace-nowrap text-white">
                             {formatBRL(analytics.bestSeller.revenue)}
                           </p>
                         </div>
-                        <div>
-                          <p class="text-[0.625rem] uppercase tracking-[0.1em] text-velnora-lavender">
+                        <div class="min-w-0">
+                          <p class="truncate text-[0.5625rem] sm:text-[0.625rem] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-velnora-lavender">
                             Lucro ({profitMargin}%)
                           </p>
-                          <p class="mt-1 text-[1.125rem] font-medium tabular-nums text-velnora-lavender">
+                          <p class="mt-1 text-[0.9375rem] sm:text-[1.125rem] font-medium tabular-nums whitespace-nowrap text-velnora-lavender">
                             {formatBRL(analytics.bestSeller.revenue * (profitMargin / 100))}
                           </p>
                         </div>
