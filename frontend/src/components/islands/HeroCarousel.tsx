@@ -107,7 +107,7 @@ export default function HeroCarousel({ products }: Props) {
       </svg>
 
       {/* Main Stage Content */}
-      <div class="relative z-10 p-4 sm:p-9 lg:p-12 xl:p-14">
+      <div class="relative z-10 mx-auto max-w-[1440px] px-5 pt-5 pb-7 sm:px-6 sm:pt-8 sm:pb-10 md:px-[1.875rem] lg:pt-10 lg:pb-12">
         {/* Top Interactive Carousel Navigation Strip */}
         <div class="flex flex-col gap-3 border-b border-velnora-cream/15 pb-3 sm:pb-4 lg:flex-row lg:items-center lg:justify-between">
           <div class="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-3">
