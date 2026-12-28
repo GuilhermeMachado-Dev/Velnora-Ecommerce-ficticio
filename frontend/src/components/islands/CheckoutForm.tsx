@@ -152,6 +152,26 @@ export default function CheckoutForm() {
     hydrateCart();
   }, []);
 
+  // Smoothly align viewport with the newly active step when advancing/going back
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (currentStep === 1 && !step1Done && !step2Done) return;
+    const raf = window.requestAnimationFrame(() => {
+      const el = document.querySelector(`[data-checkout-step="${currentStep}"]`);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [currentStep]);
+
+  // When an order is created (Pix / Card Auth / Confirmed), scroll smoothly to the top
+  useEffect(() => {
+    if (!createdOrder || typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [createdOrder?.id, createdOrder?.status]);
+
   async function lookupCepAndShipping(rawCep: string) {
     const digits = rawCep.replace(/\D/g, '');
     if (digits.length !== 8) return;
@@ -764,7 +784,7 @@ export default function CheckoutForm() {
               STEP 01: DADOS DO CLIENTE
              ================================================================ */}
           {currentStep === 1 ? (
-            <div class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
+            <div data-checkout-step="1" class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
               <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
                 <div class="flex items-center gap-3">
                   <span class="auralis-counter text-sm text-velnora-royal">01</span>
@@ -869,7 +889,7 @@ export default function CheckoutForm() {
               <span class="text-[0.625rem] uppercase tracking-[0.1em]">Próxima etapa</span>
             </div>
           ) : currentStep === 2 ? (
-            <div class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
+            <div data-checkout-step="2" class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
               <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
                 <div class="flex items-center gap-3">
                   <span class="auralis-counter text-sm text-velnora-royal">02</span>
@@ -1075,7 +1095,7 @@ export default function CheckoutForm() {
               <span class="text-[0.625rem] uppercase tracking-[0.1em]">Etapa final</span>
             </div>
           ) : (
-            <div class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
+            <div data-checkout-step="3" class="border border-velnora-plum/20 bg-white p-5 sm:p-8 space-y-5 auralis-enter">
               <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-3">
                 <div class="flex items-center gap-3">
                   <span class="auralis-counter text-sm text-velnora-royal">03</span>
