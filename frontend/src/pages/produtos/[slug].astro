@@ -10,7 +10,6 @@ import {
   type ProductDetail,
   type ProductListItem,
 } from '../../lib/api';
-import { getCraftRows } from '../../lib/productCraft';
 
 const { slug } = Astro.params;
 
@@ -36,8 +35,6 @@ if (slug) {
 if (!product) {
   Astro.response.status = 404;
 }
-
-const craftRows = product ? getCraftRows(product.slug, product.category) : [];
 ---
 
 <BaseLayout
@@ -85,50 +82,6 @@ const craftRows = product ? getCraftRows(product.slug, product.category) : [];
       ) : (
         <>
           <VariantSelector client:load product={product} />
-
-          {craftRows.length > 0 && (
-            <div class="mt-16 sm:mt-24 border border-velnora-plum/15 bg-velnora-ice-lavender/75 p-6 sm:p-10 lg:p-12">
-              <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <span class="auralis-counter block text-[0.6875rem] text-velnora-royal">
-                    PADRÃO TÉCNICO VELNORA
-                  </span>
-                  <h2 class="auralis-h2 mt-1.5 text-[1.75rem] sm:text-[2.65rem] text-velnora-plum">
-                    Detalhes construídos para{' '}
-                    <span class="font-serif italic lowercase tracking-normal text-[1.12em] text-velnora-royal">
-                      durar
-                    </span>
-                  </h2>
-                </div>
-                <p class="auralis-body max-w-[38ch] text-[0.8125rem] text-velnora-muted">
-                  Acabamento, gramatura e construção revisados peça a peça antes do despacho.
-                </p>
-              </div>
-
-              <div class="space-y-2.5">
-                {craftRows.map((row, idx) => (
-                  <div class="grid grid-cols-1 gap-2 border border-velnora-plum/15 bg-white px-5 py-4 sm:grid-cols-12 sm:items-center">
-                    <div class="sm:col-span-5 flex items-baseline gap-3">
-                      <span class="auralis-counter text-[0.6875rem] text-velnora-royal">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span class="text-[0.9375rem] font-normal uppercase tracking-[0.04em] text-velnora-obsidian">
-                        {row.label}
-                      </span>
-                    </div>
-                    <div class="sm:col-span-5 auralis-body text-[0.875rem] text-velnora-muted">
-                      {row.detail}
-                    </div>
-                    <div class="sm:col-span-2 sm:text-right pt-1 sm:pt-0">
-                      <span class="inline-block border border-velnora-plum/15 bg-velnora-pearl px-2.5 py-1 text-[0.625rem] uppercase tracking-[0.12em] text-velnora-plum">
-                        {row.tag}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
 
           {related.length > 0 && (
             <div class="mt-16 sm:mt-24 border-t border-velnora-plum/15 pt-12">
