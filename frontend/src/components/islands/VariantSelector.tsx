@@ -456,7 +456,7 @@ export default function VariantSelector({ product }: Props) {
             {/* Size Selector */}
             <div>
               <div class="mb-2.5 flex items-center justify-between">
-                <span class="auralis-counter text-[0.6875rem] text-velnora-muted">TAMANHO (SKU REAL)</span>
+                <span class="auralis-counter text-[0.6875rem] text-velnora-muted">TAMANHO DISPONÍVEL</span>
                 {activeVariant && (
                   <span class="text-[0.75rem] font-light uppercase tracking-[0.08em] text-velnora-muted">
                     {activeVariant.stock_quantity > 0
@@ -538,7 +538,7 @@ export default function VariantSelector({ product }: Props) {
                 >
                   <span>
                     {!activeVariant || maxStock <= 0
-                      ? 'SKU Indisponível'
+                      ? 'Tamanho Indisponível'
                       : addedFeedback
                       ? '✓ Adicionado à Sacola'
                       : safeQty > 1

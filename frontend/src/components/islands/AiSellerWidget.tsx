@@ -188,7 +188,7 @@ export default function AiSellerWidget() {
                 {msg.recommended_skus && msg.recommended_skus.length > 0 && (
                   <div class="mt-2.5 w-full space-y-2">
                     <p class="auralis-counter text-[0.625rem] text-velnora-terracotta">
-                      SKUS EM ESTOQUE REAL ({msg.recommended_skus.length})
+                      PEÇAS EM ESTOQUE ({msg.recommended_skus.length})
                     </p>
                     <div class="grid grid-cols-1 gap-2">
                       {msg.recommended_skus.map((sku) => {
@@ -261,7 +261,7 @@ export default function AiSellerWidget() {
               <div class="flex items-start">
                 <div class="flex items-center gap-2.5 border border-velnora-forest/15 bg-white px-4 py-3 text-xs text-velnora-forest">
                   <span class="auralis-dot" aria-hidden="true" />
-                  <span class="font-mono text-[0.6875rem]">Consultando banco de SKUs...</span>
+                  <span class="font-mono text-[0.6875rem]">Consultando estoque disponível...</span>
                 </div>
               </div>
             )}

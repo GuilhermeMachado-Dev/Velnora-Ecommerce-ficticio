@@ -423,7 +423,7 @@ export default function CheckoutForm() {
                 </h1>
                 <p class="auralis-body mx-auto mt-2 max-w-[48ch] text-sm text-velnora-light-lavender/80">
                   {isPaid
-                    ? 'Sua compra foi confirmada e a baixa atômica no banco de dados de SKUs foi concluída.'
+                    ? 'Sua compra foi confirmada e a reserva das suas peças no estoque foi concluída.'
                     : isCard
                     ? 'Simule a autorização ou recusa do emissor para testar o fluxo completo de cartão de crédito.'
                     : 'Escaneie o QR Code Pix abaixo ou use o botão de demonstração para simular o webhook de aprovação.'}
@@ -1108,7 +1108,7 @@ export default function CheckoutForm() {
             <div class="flex items-center justify-between border-b border-velnora-plum/15 pb-4">
               <span class="auralis-caps text-[0.875rem] text-velnora-plum">Resumo do Pedido</span>
               <span class="auralis-counter text-[0.6875rem] text-velnora-royal">
-                {String(items.length).padStart(2, '0')} SKU(S)
+                {String(items.length).padStart(2, '0')} {items.length === 1 ? 'ITEM' : 'ITENS'}
               </span>
             </div>
 

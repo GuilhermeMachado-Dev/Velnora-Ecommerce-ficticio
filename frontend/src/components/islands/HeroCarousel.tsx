@@ -25,7 +25,7 @@ const TICKER_ITEMS = [
   '5% OFF NO PIX',
   'ALGODÃO PIMA 280G',
   'FRETE GRÁTIS ACIMA DE R$ 299',
-  'ESTOQUE REAL POR SKU',
+  'ESTOQUE EM TEMPO REAL',
   'ATÉ 6X SEM JUROS',
   'CONSULTOR DE MEDIDAS IA 24/7',
 ];
@@ -257,7 +257,7 @@ export default function HeroCarousel({ products }: Props) {
                 </div>
 
                 <div class="hidden sm:flex items-center justify-between border-t border-velnora-cream/15 pt-4 text-xs text-velnora-cream/75">
-                  <span>Ambiente seguro · Baixa real de SKU</span>
+                  <span>Ambiente seguro · Estoque em tempo real</span>
                   <span class="text-velnora-lavender">★★★★★ 4.9</span>
                 </div>
               </div>
@@ -445,7 +445,7 @@ export default function HeroCarousel({ products }: Props) {
               </h1>
 
               <p class="auralis-body max-w-[48ch] text-[0.8125rem] sm:text-[1.0625rem] line-clamp-2 sm:line-clamp-none text-velnora-cream/80">
-                Silhuetas de precisão, tecidos nobres de alta gramatura e consultoria de medidas por IA sincronizada ao estoque real de cada SKU.
+                Silhuetas de precisão, tecidos nobres de alta gramatura e consultoria de medidas por IA sincronizada ao estoque real de cada peça.
               </p>
 
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 pt-1">
