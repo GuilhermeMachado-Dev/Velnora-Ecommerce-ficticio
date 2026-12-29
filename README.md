@@ -1,32 +1,51 @@
-# BACCHI — Loja Oficial & Vendedor Consultivo IA
+# VELNORA — Loja Fictícia & Vendedor Consultivo IA
 
-E-commerce contemporâneo de moda e streetwear construído sobre o **Auralis Design System** (atmosfera *cool slate*, iluminação difusa, film grain 13%, geometria arquitetônica reta, *Ink Cards* de alto contraste, tipografia **Google Sans Flex** + **Onest** e indicador `LiveDot` `#6fff85`).
+E-commerce contemporâneo de moda e alfaiataria urbana construído sobre o **VELNORA Design System v1.0** — combinando **Ameixa Profunda (`#30243D`)**, **Midnight (`#17121F`)**, **Royal Violet (`#6245A3`)**, **Lavanda (`#A995DC`)**, **Ice Lavender (`#EDE7F7`)** e **Cinza Perolado (`#F4F2F6`)**, com tipografia **Google Sans Flex + Instrument Serif + Onest** e geometria arquitetônica limpa.
+
+> Documentação completa da identidade visual e variações temáticas em [`docs/VELNORA-PALETA-DE-CORES.md`](docs/VELNORA-PALETA-DE-CORES.md).
+
+---
 
 ## Arquitetura
 
-- **Front-end (`/frontend`)**: Astro 5 (SSR via `@astrojs/vercel`), Preact Islands, Nano Stores (`cartStore`, `chatStore`), Tailwind CSS e tokens Auralis em `frontend/src/styles/design-system.css` + fontes self-hosted em `frontend/public/fonts/auralis`.
+- **Front-end (`/frontend`)**: Astro 5 (SSR via `@astrojs/vercel`), Preact Islands, Nano Stores (`cartStore`, `chatStore`), Tailwind CSS e fontes self-hosted em `frontend/public/fonts/`.
 - **Back-end (`/backend`)**: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.0 (async) e Alembic.
-- **Banco de Dados & Cache**: PostgreSQL 16 + Redis 7 via `docker-compose.yml` — com fallback local automático para SQLite async (`aiosqlite`) e rate-limit em memória quando Docker não estiver ativo.
+- **Deploy Integrado (`/vercel.json`)**: configurado com **Vercel Services** (front-end Astro + back-end FastAPI no mesmo domínio, com rewrite `/api/*` e service binding interno `INTERNAL_API_URL`).
+- **Banco de Dados & Cache**: PostgreSQL 16 + Redis 7 via `docker-compose.yml` — com fallback automático para SQLite async (`aiosqlite`) em desenvolvimento local e `/tmp` na Vercel quando `DATABASE_URL` não estiver definida.
 - **Vendedor Consultivo IA**: LangChain (`langchain-google-genai`) + Gemini Flash com *Tool Calling* somente leitura conectado ao estoque real por SKU, tabela oficial de medidas (`size_guide_json`) e simulador de frete, com fallback determinístico local.
-- **Providers Plug-and-Play**: `PaymentProvider` (`MockPixProvider`) e `ShippingProvider` (`MockShippingProvider`), prontos para troca por Asaas/Pagar.me e Melhor Envio em produção.
+- **Providers Plug-and-Play**: `MockPixProvider` e `MockShippingProvider`, prontos para integração com gateways reais (Asaas/Pagar.me e Melhor Envio).
+
+---
 
 ## Funcionalidades Principais
 
-- **Vitrine E-Commerce (`/`)**: barra de anúncio comercial, navegação por departamentos, hero com produtos reais em destaque, seção *Compre por Categoria*, catálogo interativo com filtros (categoria, tamanho, preço, busca e ordenação) e **compra rápida em 1 clique**.
-- **Página de Produto (`/produtos/[slug]`)**: galeria dinâmica por cor, bloqueio visual de tamanhos esgotados (SKU real), simulador de frete inline por CEP, tabela técnica de medidas e detalhes de construção.
-- **Sacola & Checkout Express (`/checkout`)**: barra dinâmica de Frete Grátis (R$ 299+), desconto automático de 5% no Pix, autopreenchimento real via **ViaCEP**, geração de QR Code Pix e baixa atômica de estoque em transação SQL.
+- **Vitrine Editorial (`/`)**:
+  - **Hero Carrossel Automático Full-Bleed** (Pagamento & Benefícios, Promoções do Dia e Peças em Destaque) com ticker infinito e versão compacta dedicada ao mobile.
+  - **Departamentos em Bento Grid Assimétrico** com crossfade de fotos no hover.
+  - **Catálogo em 4 Seções Independentes** (*Jaquetas & Hoodies*, *Camisetas*, *Calçados*, *Acessórios & Bolsas*) com filtros de tamanho dinâmicos da API, busca, faixa de preço, swatches de cor interativos e **compra rápida por tamanho em 1 clique**.
+  - **Consultor IA Full-Bleed**, **Garantias em faixa Ice Lavender**, **FAQ com chamada de contato Light Lavender** e **Rodapé Midnight** com Lista VIP e marca d'água VELNORA.
+- **Página de Produto (`/produtos/[slug]`)**:
+  - Galeria interativa com **zoom por clique**, navegação por setas e grade completa de tamanhos por cor (sinalizando tamanhos esgotados sem buracos).
+  - **Bottom Sheets deslizantes** (estilo mobile-first) para **Tabela de Medidas** (com destaque automático no tamanho selecionado) e **Detalhes do Produto** (ficha técnica + cuidados por categoria).
+  - Seletor de quantidade limitado ao estoque real, simulador de frete inline e barra fixa de compra no mobile.
+- **Checkout Express Guiado em 3 Etapas (`/checkout`)**:
+  - Fluxo passo a passo (**01 Dados → 02 Entrega & ViaCEP → 03 Pagamento**) com scroll suave entre etapas e resumo expansível no topo no mobile.
+  - Autopreenchimento real via **ViaCEP**, desconto automático de **5% no Pix** com QR Code, **simulação interativa de Cartão de Crédito** (cartão visual em tempo real, parcelamento em até 6x sem juros, simulação de aprovação e recusa) e **baixa atômica de estoque** em transação SQL com pedidos prefixo **`VLN-`**.
 - **Painel Admin Protegido (`/admin`)**:
-  - Tela de autenticação com sessão assinada **HMAC-SHA256** (`HttpOnly` cookie + Bearer).
-  - **Dashboard Interativa**: total de peças saindo, clientes únicos/recorrentes, faturamento e **simulador de margem de lucro**, destaque da **peça mais vendida**, ranking interativo por **estado (UF)** com filtro cruzado, saída por categoria e modo de prévia simulada.
-  - **Pedidos Reais & Estoque Live por SKU**: acompanhamento de pedidos e ajuste instantâneo de estoque por variante.
-- **Consultor IA Flutuante**: disponível em todas as páginas com cards clicáveis de SKUs em estoque real.
+  - Login editorial Midnight com sessão assinada **HMAC-SHA256** (`HttpOnly` cookie + Bearer) e proteção contra *brute-force*.
+  - **Dashboard Interativa**: peças saindo, clientes, faturamento, simulador de margem de lucro, peça campeã de vendas e ranking por estado (UF).
+  - **Pedidos Reais & Estoque Live por SKU** com filtros rápidos (*Todos*, *Estoque baixo ≤ 3*, *Esgotados*).
+
+---
 
 ## Segurança Implementada
 
-- **Autenticação Admin (`backend/app/core/security.py`)**: rotas `/api/admin/*` e `GET /api/checkout/{order_id}` protegidas por sessão HMAC-SHA256 com comparação em tempo constante e limite contra *brute-force* no login (`10 tentativas / 5 min` por IP).
-- **Proteção de Pagamento Simulado**: `simulate-payment` controlado por `ALLOW_DEMO_PAYMENT_SIMULATION` e restrito a sessões autenticadas em produção.
-- **CORS & Headers HTTP**: origens explicitamente configuradas via `CORS_ORIGINS` (sem wildcards), headers `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS` (produção), `CSP` em `vercel.json` e ocultação automática de `/docs` e `/openapi.json` em produção.
-- **Rate Limiting & Memória**: limites por IP em `/api/chat`, `/api/checkout/shipping-quote` e `/api/checkout/orders`, histórico da IA limitado por **LRU + TTL** (`500` sessões / `30 min`) e validação estrita de e-mail, UF, CEP e limite de itens no checkout.
+- **Autenticação Admin (`backend/app/core/security.py`)**: rotas `/api/admin/*` e `GET /api/checkout/{order_id}` protegidas por sessão HMAC-SHA256 com comparação em tempo constante e limite contra *brute-force* (`10 tentativas / 5 min` por IP).
+- **Proteção de Pagamento Simulado**: `simulate-payment` controlado por `ALLOW_DEMO_PAYMENT_SIMULATION`.
+- **CORS & Headers HTTP**: origens via `CORS_ORIGINS`, headers `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `HSTS` (produção), `CSP` em `vercel.json` e ocultação automática de `/docs` em produção.
+- **Rate Limiting & Memória**: limites por IP em `/api/chat`, `/api/checkout/shipping-quote` e `/api/checkout/orders`, histórico da IA com **LRU + TTL** e validação estrita no checkout.
+
+---
 
 ## Setup e Execução Local
 
@@ -34,7 +53,7 @@ E-commerce contemporâneo de moda e streetwear construído sobre o **Auralis Des
 ```bash
 docker compose up -d
 ```
-> Sem Docker, o back-end usa automaticamente `sqlite+aiosqlite:///./bacchi_demo.db`.
+> Sem Docker, o back-end usa automaticamente SQLite async local.
 
 ### 2. Back-end (FastAPI na porta 8000)
 ```powershell
@@ -56,14 +75,20 @@ npm.cmd run dev
 ```
 
 ## Endereços Locais
-- **Loja Oficial:** `http://localhost:4321`
-- **Painel Admin:** `http://localhost:4321/admin` *(padrão local: `admin` / `bacchi-admin-2026` — altere em `backend/.env`)*
+- **Loja:** `http://localhost:4321`
+- **Painel Admin:** `http://localhost:4321/admin`
 - **Swagger da API (apenas dev):** `http://localhost:8000/docs`
 
-## Variáveis Obrigatórias em Produção
-Consulte `backend/.env.example` e configure no provedor de deploy:
+---
+
+## Variáveis de Ambiente em Produção (Vercel)
+Consulte `backend/.env.example` e configure no painel da Vercel:
 - `APP_ENV=production`
 - `ADMIN_USERNAME`, `ADMIN_PASSWORD` (senha forte) e `ADMIN_SECRET_KEY` (64+ caracteres aleatórios)
 - `CORS_ORIGINS` (domínio oficial da loja)
-- `ALLOW_DEMO_PAYMENT_SIMULATION=false` (ao ativar gateway real com webhook assinado)
-- `DATABASE_URL` (PostgreSQL) e `GEMINI_API_KEY`
+- `ALLOW_DEMO_PAYMENT_SIMULATION=true` *(para ambiente demonstrativo; mude para `false` ao ativar gateway real)*
+- `DATABASE_URL` (PostgreSQL — ex.: Neon ou Supabase) e `GEMINI_API_KEY`
+
+---
+
+Desenvolvido por **[Senara Soluções](https://senarasolucoes.com.br/)** · [@use.senara](https://www.instagram.com/use.senara/)

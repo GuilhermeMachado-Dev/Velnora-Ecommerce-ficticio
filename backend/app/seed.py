@@ -69,10 +69,10 @@ CATALOG_SEED: list[dict[str, Any]] = [
         "description": (
             "Bomber arquitetural confeccionada em nylon balístico italiano acetinado com forro interno em cetim "
             "vermelho-escorpião. Zíper metálico gunmetal bidirecional, bolso utilitário na manga e bordado tonal "
-            "do emblema BACCHI nas costas."
+            "do emblema VELNORA nas costas."
         ),
         "category": "jaquetas",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "100% Nylon Balístico Italiano 280g · Forro Cetim Crimson",
         "featured": True,
         "size_guide_json": JACKETS_SIZE_GUIDE,
@@ -178,7 +178,7 @@ CATALOG_SEED: list[dict[str, Any]] = [
             "ombros, ferragens escovadas em preto fosco e pesponto oculto carmesim na gola interna."
         ),
         "category": "jaquetas",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "100% Couro Legítimo Full-Grain · Ferragens Zamac Black",
         "featured": True,
         "size_guide_json": JACKETS_SIZE_GUIDE,
@@ -255,10 +255,10 @@ CATALOG_SEED: list[dict[str, Any]] = [
         "name": "Moletom Heavyweight Nocturne 520g",
         "description": (
             "Hoodie de gramatura ultra-pesada 520gsm em algodão egípcio peluciado. Capuz duplo estruturado sem "
-            "cordão, barra canelada firme e assinatura do escorpião BACCHI em bordado de alto relevo no peito."
+            "cordão, barra canelada firme e assinatura VELNORA em bordado de alto relevo no peito."
         ),
         "category": "jaquetas",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "100% Algodão Egípcio Heavyweight 520gsm",
         "featured": True,
         "size_guide_json": TOPS_SIZE_GUIDE,
@@ -338,7 +338,7 @@ CATALOG_SEED: list[dict[str, Any]] = [
             "e estampa minimalista do Escorpião Carmesim em silk emborrachado de alta definição."
         ),
         "category": "camisetas",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "100% Algodão Pima Peruano 280gsm",
         "featured": True,
         "size_guide_json": TOPS_SIZE_GUIDE,
@@ -444,7 +444,7 @@ CATALOG_SEED: list[dict[str, Any]] = [
             "amassa, etiqueta metálica vermelha na barra e toque frio de alta respirabilidade."
         ),
         "category": "camisetas",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "78% Algodão Mercerizado · 22% Poliamida Técnica",
         "featured": False,
         "size_guide_json": TOPS_SIZE_GUIDE,
@@ -511,7 +511,7 @@ CATALOG_SEED: list[dict[str, Any]] = [
             "carmesim. Ideal para sobreposições com jaquetas ou uso solo em produções noturnas."
         ),
         "category": "camisetas",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "95% Algodão Modal · 5% Elastano Premium",
         "featured": False,
         "size_guide_json": TOPS_SIZE_GUIDE,
@@ -575,10 +575,10 @@ CATALOG_SEED: list[dict[str, Any]] = [
         "name": "Bota Combat Monolith Sole",
         "description": (
             "Coturno de presença monolítica com solado tratorado Vibram de 4.5cm e cabedal em couro box preto "
-            "polido. Zíper lateral oculto para calce rápido e puxador traseiro com detalhe vermelho BACCHI."
+            "polido. Zíper lateral oculto para calce rápido e puxador traseiro com detalhe assinatura VELNORA."
         ),
         "category": "calcados",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "Couro Box Italiano · Solado Tratorado de Borracha Alta Densidade",
         "featured": True,
         "size_guide_json": FOOTWEAR_SIZE_GUIDE,
@@ -671,7 +671,7 @@ CATALOG_SEED: list[dict[str, Any]] = [
             "Entressola escultórica com amortecimento de alta densidade e assinatura vermelha no calcanhar."
         ),
         "category": "calcados",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "Nobuck Premium + Mesh Balístico · Entressola EVA Sculpted",
         "featured": True,
         "size_guide_json": FOOTWEAR_SIZE_GUIDE,
@@ -777,7 +777,7 @@ CATALOG_SEED: list[dict[str, Any]] = [
             "rápido. Compartimento acolchoado interno forrado em vermelho escarlate e bolso antifurto traseiro."
         ),
         "category": "acessorios",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "Couro Granulado Impermeável · Fivela Magnética Alumínio Anodizado",
         "featured": True,
         "size_guide_json": BAG_SIZE_GUIDE,
@@ -815,10 +815,10 @@ CATALOG_SEED: list[dict[str, Any]] = [
         "name": "Anel Signet Escorpião Prata Negra",
         "description": (
             "Joia autoral fundida em prata 925 com banho de ródio negro escovado e gravação em baixo-relevo do "
-            "escorpião BACCHI com ponto esmaltado em vermelho carmesim."
+            "assinatura VELNORA com ponto esmaltado de precisão."
         ),
         "category": "acessorios",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "Prata 925 Maciça · Banho Ródio Negro · Esmalte Carmesim",
         "featured": False,
         "size_guide_json": RING_SIZE_GUIDE,
@@ -898,7 +898,7 @@ CATALOG_SEED: list[dict[str, Any]] = [
             "com leve reflexo carmesim e proteção UV400. Acompanha case rígido em couro preto."
         ),
         "category": "acessorios",
-        "brand": "BACCHI",
+        "brand": "VELNORA",
         "material": "Acetato Italiano Mazzucchelli · Lentes Nylon UV400",
         "featured": False,
         "size_guide_json": {
@@ -995,7 +995,7 @@ async def seed_database() -> None:
         )
 
     print(
-        f"[BACCHI SEED] +{created_products} products, +{created_variants} variants created. "
+        f"[VELNORA SEED] +{created_products} products, +{created_variants} variants created. "
         f"Totals: {total_products} products, {total_variants} SKUs ({out_of_stock} sold-out for demo)."
     )
 

@@ -116,8 +116,8 @@ def load_store_config() -> dict[str, Any]:
         if candidate.exists():
             return json.loads(candidate.read_text(encoding="utf-8"))
     return {
-        "brand_name": "BACCHI",
-        "brand_subtitle": "Bacchi Studio",
+        "brand_name": "VELNORA",
+        "brand_subtitle": "VELNORA Studio",
         "tagline": "Moda Contemporânea & Streetwear Arquitetônico",
         "currency": "BRL",
         "rules": {
@@ -127,7 +127,7 @@ def load_store_config() -> dict[str, Any]:
             "exchange_policy_days": 30,
         },
         "ai_seller": {
-            "assistant_name": "Consultor Bacchi",
+            "assistant_name": "Consultor VELNORA",
             "tone": "Elegante, objetivo, consultivo, direto e sofisticado — sem exageros ou clichês",
             "whatsapp_fallback": "https://wa.me/5511999999999",
         },

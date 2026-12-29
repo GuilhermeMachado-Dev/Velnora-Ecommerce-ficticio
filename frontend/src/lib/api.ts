@@ -207,4 +207,4 @@ export const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export const FALLBACK_IMAGE =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect fill='%23111115' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' fill='%23ee0b1f' font-family='sans-serif' font-size='28' font-weight='600' text-anchor='middle'%3EBACCHI%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect fill='%2317121F' width='800' height='600'/%3E%3Ctext x='50%25' y='50%25' fill='%23A995DC' font-family='sans-serif' font-size='28' font-weight='400' letter-spacing='10' text-anchor='middle'%3EVELNORA%3C/text%3E%3C/svg%3E";

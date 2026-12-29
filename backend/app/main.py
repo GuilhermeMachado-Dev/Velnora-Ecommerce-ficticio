@@ -24,8 +24,8 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title=f"{store_config.get('brand_name', 'BACCHI')} E-Commerce API",
-    description="API do E-Commerce BACCHI + Vendedor Consultivo IA",
+    title=f"{store_config.get('brand_name', 'VELNORA')} E-Commerce API",
+    description="API do E-Commerce VELNORA + Vendedor Consultivo IA",
     version="0.4.0",
     lifespan=lifespan,
     docs_url=None if settings.is_production else "/docs",
@@ -70,7 +70,7 @@ async def health_check() -> dict:
     await ensure_db_initialized()
     return {
         "status": "ok",
-        "brand": store_config.get("brand_name", "BACCHI"),
+        "brand": store_config.get("brand_name", "VELNORA"),
         "database_driver": "sqlite" if settings.resolved_database_url.startswith("sqlite") else "postgresql",
         "cache_backend": await cache_service.backend_name(),
         "ai_configured": bool(settings.gemini_api_key),

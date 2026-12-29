@@ -12,7 +12,7 @@ const BY_SLUG: Record<string, CraftRow[]> = {
     { label: 'Nylon Balístico Italiano 280g', detail: 'Tecido acetinado de alta tenacidade, resistente a abrasão e com corte arquitetural.', tag: 'Têxtil' },
     { label: 'Forro Cetim Crimson', detail: 'Forro integral em cetim vermelho-escorpião para deslizar fácil sobre outras camadas.', tag: 'Forro' },
     { label: 'Zíper Gunmetal Bidirecional', detail: 'Ferragem metálica escovada que abre por cima e por baixo para ajustar o caimento.', tag: 'Ferragem' },
-    { label: 'Bordado Tonal nas Costas', detail: 'Emblema BACCHI bordado tom sobre tom e bolso utilitário com zíper na manga.', tag: 'Acabamento' },
+    { label: 'Bordado Tonal nas Costas', detail: 'Emblema VELNORA bordado tom sobre tom e bolso utilitário com zíper na manga.', tag: 'Acabamento' },
   ],
   'jaqueta-couro-moto-veneno': [
     { label: 'Couro Full-Grain Bovino', detail: 'Camada superior íntegra da pele, que ganha pátina e caráter com o uso.', tag: 'Couro' },
@@ -24,7 +24,7 @@ const BY_SLUG: Record<string, CraftRow[]> = {
     { label: 'Algodão Egípcio 520gsm', detail: 'Fibra longa em gramatura ultra-pesada, peluciada por dentro para toque macio.', tag: 'Têxtil' },
     { label: 'Capuz Duplo Estruturado', detail: 'Duas camadas de malha que mantêm a forma do capuz sem precisar de cordão.', tag: 'Modelagem' },
     { label: 'Barra Canelada Firme', detail: 'Ribana de alta recuperação nos punhos e na barra que não laceia com o tempo.', tag: 'Acabamento' },
-    { label: 'Bordado em Alto Relevo', detail: 'Assinatura do escorpião BACCHI bordada em relevo no peito.', tag: 'Detalhe' },
+    { label: 'Bordado em Alto Relevo', detail: 'Assinatura VELNORA bordada em alto relevo no peito.', tag: 'Detalhe' },
   ],
   'camiseta-oversized-scorpion-crest': [
     { label: 'Algodão Pima Peruano 280g', detail: 'Fio extra-longo pré-encolhido, com toque sedoso e pouca formação de bolinhas.', tag: 'Têxtil' },
@@ -48,13 +48,13 @@ const BY_SLUG: Record<string, CraftRow[]> = {
     { label: 'Couro Box Italiano', detail: 'Cabedal em couro box preto polido, firme e fácil de manter brilhando.', tag: 'Couro' },
     { label: 'Solado Tratorado 4.5cm', detail: 'Borracha de alta densidade com cravos profundos para aderência em qualquer piso.', tag: 'Solado' },
     { label: 'Zíper Lateral Oculto', detail: 'Calce rápido sem desamarrar, escondido na costura lateral do cano.', tag: 'Função' },
-    { label: 'Puxador Vermelho BACCHI', detail: 'Alça traseira reforçada com detalhe na cor assinatura da marca.', tag: 'Detalhe' },
+    { label: 'Puxador Assinatura VELNORA', detail: 'Alça traseira reforçada com detalhe na cor assinatura da marca.', tag: 'Detalhe' },
   ],
   'sneaker-low-top-phantom-v2': [
     { label: 'Nobuck Premium', detail: 'Couro lixado de toque aveludado nas áreas de estrutura do cabedal.', tag: 'Couro' },
     { label: 'Mesh Balístico', detail: 'Painéis de tela técnica resistente que garantem ventilação durante o dia.', tag: 'Têxtil' },
     { label: 'Entressola EVA Sculpted', detail: 'Amortecimento de alta densidade com desenho escultórico e leve.', tag: 'Conforto' },
-    { label: 'Assinatura no Calcanhar', detail: 'Detalhe vermelho BACCHI aplicado no contraforte traseiro.', tag: 'Detalhe' },
+    { label: 'Assinatura no Calcanhar', detail: 'Detalhe assinatura VELNORA aplicado no contraforte traseiro.', tag: 'Detalhe' },
   ],
   'bolsa-crossbody-tactical-leather': [
     { label: 'Couro Granulado Impermeável', detail: 'Couro com textura granulada e tratamento que repele água e manchas.', tag: 'Couro' },
@@ -65,7 +65,7 @@ const BY_SLUG: Record<string, CraftRow[]> = {
   'anel-signet-escorpiao-prata-negra': [
     { label: 'Prata 925 Maciça', detail: 'Peça fundida inteira em prata de lei, sem partes ocas.', tag: 'Metal' },
     { label: 'Banho de Ródio Negro', detail: 'Camada de ródio escovado que escurece a prata e protege contra oxidação.', tag: 'Acabamento' },
-    { label: 'Baixo-Relevo do Escorpião', detail: 'Emblema BACCHI gravado em baixo-relevo na face do signet.', tag: 'Ourivesaria' },
+    { label: 'Baixo-Relevo Assinatura', detail: 'Emblema VELNORA gravado em baixo-relevo na face do signet.', tag: 'Ourivesaria' },
     { label: 'Esmalte Carmesim', detail: 'Ponto esmaltado à mão em vermelho e aro polido internamente para conforto.', tag: 'Detalhe' },
   ],
   'oculos-sol-noctis-acetato': [
@@ -91,7 +91,7 @@ const BY_CATEGORY: Record<string, CraftRow[]> = {
   ],
   acessorios: [
     { label: 'Materiais Nobres', detail: 'Metais, couros e acetatos escolhidos para durar.', tag: 'Ateliê' },
-    { label: 'Acabamento Manual', detail: 'Detalhes finalizados à mão com a assinatura carmesim BACCHI.', tag: 'Detalhe' },
+    { label: 'Acabamento Manual', detail: 'Detalhes finalizados à mão com a assinatura VELNORA.', tag: 'Detalhe' },
   ],
 };
 

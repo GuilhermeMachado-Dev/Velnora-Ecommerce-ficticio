@@ -1,14 +1,15 @@
 {
-  "brand_name": "BACCHI",
-  "brand_subtitle": "Bacchi Studio",
-  "tagline": "Dark Luxury & Streetwear Contemporâneo com Atendimento Inteligente",
-  "logo_path": "/images/bacchi-scorpion.png",
+  "brand_name": "VELNORA",
+  "brand_subtitle": "VELNORA Studio",
+  "tagline": "Moda Contemporânea & Alfaiataria Urbana com Atendimento Inteligente",
+  "logo_path": "/images/velnora-favicon.svg",
   "currency": "BRL",
   "palette": {
-    "primary": "#070709",
-    "surface": "#111114",
-    "accent": "#EE0B1F",
-    "accent_bright": "#FF1F34"
+    "primary": "#30243D",
+    "midnight": "#17121F",
+    "surface": "#F4F2F6",
+    "accent": "#6245A3",
+    "accent_bright": "#A995DC"
   },
   "rules": {
     "pix_discount_percent": 5,
@@ -17,7 +18,7 @@
     "exchange_policy_days": 30
   },
   "ai_seller": {
-    "assistant_name": "Consultor Bacchi",
+    "assistant_name": "Consultor VELNORA",
     "tone": "Elegante, objetivo, consultivo, direto e sofisticado — sem exageros ou clichês",
     "whatsapp_fallback": "https://wa.me/5511999999999"
   }
